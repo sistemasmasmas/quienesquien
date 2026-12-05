@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:layout_margin="25dp"
+    >
+
+
+    <LinearLayout
+        android:id="@+id/linearDialog"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/button_selector_amarillo"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:layout_centerVertical="true"
+        android:layout_centerHorizontal="true"
+        android:weightSum="1">
+
+        <TextView
+            android:id="@+id/tvPregunta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="?android:attr/textAppearanceLarge"
+            android:textColor="@android:color/white"
+            android:textSize="30sp"
+            android:layout_gravity="center"
+            android:gravity="center_horizontal"
+            android:text="Pregunta?"
+            android:paddingLeft="30dp"
+            android:paddingRight="30dp"
+            android:layout_weight="0.73" />
+
+
+        <ImageView
+            android:id="@+id/personaje"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:src="@drawable/personaje2"
+            android:layout_gravity="center"
+            android:background="@drawable/button_states_ficha_verde" />
+
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+
+            <Button
+                android:id="@+id/btnNo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/button_states_rosa"
+                android:text="@string/no"
+                android:textColor="@android:color/white"
+                android:textSize="25sp"
+                android:layout_gravity="center"
+                android:layout_margin="10dp"
+                android:paddingLeft="20dp"
+                android:paddingRight="20dp"
+                />
+
+            <Button
+                android:id="@+id/btnSi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/button_states_verde"
+                android:text="@string/si"
+                android:textColor="@android:color/white"
+                android:textSize="25sp"
+                android:layout_margin="10dp"
+                android:layout_gravity="center"
+                android:paddingLeft="20dp"
+                android:paddingRight="20dp"/>
+
+        </LinearLayout>
+
+
+
+
+        </LinearLayout>
+
+
+</RelativeLayout>

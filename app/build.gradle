@@ -1,0 +1,54 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.sistemasmas.quienesquien'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.sistemasmas.quienesquien'
+        minSdk 21
+        targetSdk 34
+        // GitHub Actions pasa un número que sube solo en cada compilación,
+        // así el celular acepta la versión nueva encima de la anterior.
+        versionCode (System.getenv('VERSION_CODE') ?: '2') as int
+        versionName "2.0." + (System.getenv('VERSION_CODE') ?: 'dev')
+    }
+
+    signingConfigs {
+        // Clave fija para que cada APK nuevo se instale encima del anterior
+        // sin tener que desinstalar (es solo de prueba, no para Play Store).
+        debug {
+            storeFile file('debug.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.core:core:1.13.1'
+}

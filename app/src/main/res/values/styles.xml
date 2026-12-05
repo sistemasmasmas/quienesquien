@@ -1,0 +1,42 @@
+<resources>
+
+    <!-- Base application theme. -->
+    <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
+        <!-- Customize your theme here. -->
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+        <item name="colorAccent">@color/colorAccent</item>
+    </style>
+
+    <!-- Alert dialog -->
+    <style name="PauseDialog" parent="@android:style/Theme.Dialog">
+        <item name="android:windowAnimationStyle">@style/PauseDialogAnimation</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+    </style>
+
+    <style name="PauseDialogAnimation">
+        <item name="android:windowEnterAnimation">@anim/anticipate_overshoot</item>
+    </style>
+
+    <!-- Alert dialog 2-->
+    <style name="PauseDialog2" parent="@android:style/Theme.Dialog">
+        <item name="android:windowAnimationStyle">@style/PauseDialogAnimation2</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+    </style>
+
+    <style name="PauseDialogAnimation2">
+        <item name="android:windowEnterAnimation">@anim/bottom_anim_enter</item>
+    </style>
+
+
+    <!-- TOAST -->
+    <style name="MyToast">
+        <item name="android:textColor">@color/blanco</item>
+        <item name="android:colorBackground">@color/colorAccent</item>
+        <item name="android:radius">30dp</item>
+        <item name="android:alpha">255</item>
+        <item name="android:fontFamily">Fonts/Sketch 3D.otf</item>
+    </style>
+
+
+</resources>

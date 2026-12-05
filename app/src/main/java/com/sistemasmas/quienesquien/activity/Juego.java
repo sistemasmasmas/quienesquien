@@ -1,0 +1,2131 @@
+package com.sistemasmas.quienesquien.activity;
+
+import com.sistemasmas.quienesquien.ui.ConfettiView;
+
+import com.sistemasmas.quienesquien.ui.StyleableToast;
+
+/*import com.google.firebase.database.DataSnapshot;
+import com.sistemasmas.quienesquien.bo.Personaje;
+import com.sistemasmas.quienesquien.bo.Preguntas;
+import com.sistemasmas.quienesquien.dao.PersonajeDao;
+import com.sistemasmas.quienesquien.dao.PersonajeDaoImpl;
+import com.sistemasmas.quienesquien.dao.PreguntasDao;
+import com.sistemasmas.quienesquien.dao.PreguntasDaoImpl;
+import com.sistemasmas.quienesquien.dto.PersonajesFiltrados;
+import com.sistemasmas.quienesquien.service.PersonajeContrincanteService;
+import com.sistemasmas.quienesquien.service.PersonajeContrincanteServiceImpl;
+import com.sistemasmas.quienesquien.service.PersonajeService;
+
+import android.animation.AnimatorInflater;
+import android.animation.AnimatorSet;
+import android.app.Activity;
+import android.app.Dialog;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.Signature;
+import android.content.res.Resources;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.shapes.Shape;
+import android.media.AudioManager;
+import android.media.Image;
+import android.media.SoundPool;
+import android.os.Bundle;
+import android.os.Handler;
+import android.preference.PreferenceManager;
+import androidx.core.content.ContextCompat;
+import android.util.Base64;
+import android.util.Log;
+import android.view.Display;
+import android.view.View;
+import android.view.Window;
+import android.view.WindowManager;
+import android.view.animation.Animation;
+import android.view.animation.AnimationUtils;
+import android.widget.Button;
+import android.widget.ImageButton;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import com.sistemasmas.quienesquien.AudioService;
+import com.sistemasmas.quienesquien.EstadoSonido;
+import com.sistemasmas.quienesquien.Preferences;
+import com.sistemasmas.quienesquien.R;
+import com.sistemasmas.quienesquien.service.PersonajeServiceImpl;
+
+
+
+import java.lang.reflect.Array;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Random;
+import java.util.Set;
+import java.util.concurrent.TimeUnit;
+
+
+import static android.widget.Toast.LENGTH_LONG;
+import static com.sistemasmas.quienesquien.R.id.btnJugar;
+import static com.sistemasmas.quienesquien.R.id.btnMonedas;
+import static com.sistemasmas.quienesquien.R.id.personaje;
+import static com.sistemasmas.quienesquien.R.id.personaje_1_frente;
+
+
+public class Juego extends Activity {
+
+    //ANIMACION FLIP
+    boolean isBackVisible[] = new boolean[25];
+    boolean isBackVisibleContrincante[] = new boolean[25];
+    AnimatorSet setLeftIn[] = new AnimatorSet[25];
+    AnimatorSet setRightOut[] = new AnimatorSet[25];
+    AnimatorSet setLeftInFast[] = new AnimatorSet[25];
+    AnimatorSet setRightOutFast[] = new AnimatorSet[25];
+    Animation animVibrar;
+    AnimatorSet shakeAnim;
+    Animation animAnticipateOvershoot;
+
+    private LinearLayout linearBotones;
+
+    //IMAGENES
+    private ImageView[] imagenFrente, imagenFrenteContrincante;
+    private ImageView[] imagenAtras, imagenAtrasContrincante;
+
+    private Button btnPreguntar, btnAdivinar;
+    private ImageButton btnOpciones, btnBack, btnMonedas;
+
+    private Dialog dialogPreguntar = null;
+    private Dialog dialogOpciones = null;
+    private Dialog dialogPregunta = null;
+    private Dialog dialogRespuesta = null;
+    private Dialog dialogJugador = null;
+    private Dialog dialogTableroContrincante = null;
+    private Dialog dialogResultado = null;
+    private Dialog dialogSalir = null;
+    private Dialog dialogAdivinar = null;
+    private Dialog dialogAdivinaContrincante = null;
+    private Typeface type, comfortaa;
+
+    //MUSICA Y SONIDO
+    private SoundPool soundPool;
+    private int sonidoBtn, sonidoCaras;
+    private int reproduciendo;
+    private int sonidos;
+    Intent i;
+    SharedPreferences settings;
+    SharedPreferences.Editor editor;
+
+    int modoJuego;
+    int resId;
+    int resIdAdivinar;
+
+    private PersonajeService personajeService;
+    private PersonajeContrincanteService personajeContrincanteService;
+    Personaje personaje1, personajeContrincante;
+    Preguntas pregunta1, preguntaContrincante;
+    boolean cumpleCaracteristica, cumpleCaracteristicaContrincante;
+    private int preguntaSeleccionada, preguntaSeleccionadaContrincante;
+    private List<Integer> listaDePersonajesATachar1, listaDePersonajesATacharContrincante, listadePreguntasNoRealizadas1, listaDePersonajesValidos1;
+    PersonajesFiltrados personajesFiltrados1, personajesFiltradosContrincante, personajesValidos1;
+    //List<Personaje> listaPersonajesValidos;
+    private PreguntasDao preguntasDao = new PreguntasDaoImpl();
+
+    //PARA LOS PERSONAJES RANDOM
+    int nroPersonaje1, nroPersonajeContrincante;
+
+    //POR SI QUIERO QUE LOS PERSONAJES CAMBIEN DE LUGAR
+    ArrayList<Integer> list = new ArrayList<Integer>();
+
+    private boolean giroAutomatico;
+    private int resultado = 0;
+    private int[] array1, array2;
+    private boolean empiezaJ1=true;
+    private boolean adivinar;
+    private boolean primeraVez=true;
+    private boolean primeraVezAdivinar=true;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.juego);
+
+
+        //BOTONES
+        btnPreguntar = (Button) findViewById(R.id.btnPreguntar);
+        btnAdivinar = (Button) findViewById(R.id.btnAdivinar);
+        btnOpciones = (ImageButton) findViewById(R.id.btnOpciones);
+        btnBack = (ImageButton) findViewById(R.id.btnBack);
+        btnMonedas = (ImageButton) findViewById(R.id.btnMonedas);
+        linearBotones = (LinearLayout) findViewById(R.id.linearBotones);
+
+        //FUENTE
+        type = Typeface.createFromAsset(getAssets(), "Fonts/DK Harimau Dua.otf");
+        btnPreguntar.setTypeface(type);
+        btnAdivinar.setTypeface(type);
+        //btnOpciones.setTypeface(type);
+
+        //CARGO ESTADO DE LA MUSICA Y DEL SONIDO
+        final SharedPreferences settings = getSharedPreferences(Preferences.PREFS_NAME, 0);
+        reproduciendo = settings.getInt(Preferences.PREFS_MUSICA, EstadoSonido.MUSICA_ON);
+        sonidos = settings.getInt(Preferences.PREFS_SOUND, EstadoSonido.SOUND_ON);
+        this.setVolumeControlStream(AudioManager.STREAM_MUSIC);
+        soundPool = new SoundPool(5, AudioManager.STREAM_MUSIC, 0);
+        sonidoBtn = soundPool.load(getBaseContext(), R.raw.multiple_click, 0);
+        sonidoCaras = soundPool.load(getBaseContext(), R.raw.double_pop, 0);
+        //CARGO EL ESTADO PARA VER SI SE DAN VUELTA AUTOMATICAMENTE O MANUALMENTE
+        giroAutomatico = settings.getBoolean(Preferences.PREFS_GIRO, false);
+        //CARGO EL ESTADO PARA VER QUIEN EMPIEZA
+        empiezaJ1=settings.getBoolean(Preferences.PREFS_EMPIEZA, true);
+
+
+        //LISTAS PERSONAJES A TACHAR
+        personajesFiltrados1 = new PersonajesFiltrados();
+        personajesFiltradosContrincante = new PersonajesFiltrados();
+        personajesValidos1 = new PersonajesFiltrados();
+
+        //CREO UN PERSONAJESERVICE PARA CADA JUGADOR
+        personajeService = new PersonajeServiceImpl();
+        personajeContrincanteService = new PersonajeContrincanteServiceImpl();
+
+        personajeService.cargarPersonajesTablero(2);
+        personajeContrincanteService.cargarPersonajesTablero(2);
+
+        //listaPersonajesValidos = personajeService.cargarPersonajes();
+
+
+        //personajesValidos1=personajeService.cargarPersonajes();
+        //Toast.makeText(this, ""+listaPersonajesValidos, Toast.LENGTH_SHORT).show();
+
+        //CREO UN ARRAY DE ENTEROS PARA CARGAR LOS ID DE LOS PERSONAJES A TACHAR
+        listaDePersonajesATachar1 = new ArrayList<Integer>();
+        listaDePersonajesATacharContrincante = new ArrayList<Integer>();
+        listaDePersonajesValidos1 = new ArrayList<Integer>();
+
+        listadePreguntasNoRealizadas1 = new ArrayList<Integer>();
+        /*for(int i=0;i<preguntasDao.cargarPreguntas().size();i++){
+            listadePreguntasNoRealizadas1.add(preguntasDao.cargarPreguntas().get(i).getId());
+        }*/
+
+        //ANIMACION BOTONES
+        animAnticipateOvershoot = AnimationUtils.loadAnimation(getApplicationContext(), R.anim.anticipate_overshoot);
+
+
+        int delay = 10;
+        int duration = 500;
+        //ANIMACION FLIP
+        for (int i = 1; i < 25; i++) {
+            setRightOut[i] = (AnimatorSet) AnimatorInflater.loadAnimator(getApplicationContext(),
+                    R.animator.flip_right_out);
+            setLeftIn[i] = (AnimatorSet) AnimatorInflater.loadAnimator(getApplicationContext(),
+                    R.animator.flight_left_in);
+
+            //ANIMACION FLIP BIEN RAPIDA (PARA EL TABLERO DEL CONTRINCANTE, PARA QUE SI YA ESTABAN DADOS VUELTA APAREZCAN ASI)
+            setRightOutFast[i] = (AnimatorSet) AnimatorInflater.loadAnimator(getApplicationContext(),
+                    R.animator.flip_right_out_fast);
+            setLeftInFast[i] = (AnimatorSet) AnimatorInflater.loadAnimator(getApplicationContext(),
+                    R.animator.flight_left_in_fast);
+        }
+
+
+        //ANIMACION VIBRAR
+        animVibrar = AnimationUtils.loadAnimation(Juego.this, R.anim.shake);
+
+
+        //IMAGENES
+        imagenFrente = new ImageView[25];
+        imagenAtras = new ImageView[25];
+
+
+        //POR SI QUIERO QUE LOS PERSONAJES CAMBIEN DE LUGAR
+        //GENERO 24 NUMEROS RAONDOM (EL 25 ES ENTRE QUE VALORES VARIARA EL NUMERO)
+       /* for (int i=1; i<25; i++) {
+            list.add(new Integer(i));
+        }
+        Collections.shuffle(list);*/
+
+
+        //IDENTIFICO TODAS LAS IMAGENES
+        Resources res = getResources(); //if you are in an activity
+        for (int i = 1; i < 25; i++) {
+            //randomInt[i] = randomGenerator.nextInt(25);
+            //IMAGENES FRONTALES
+            String idNameFrente = "personaje_" + i + "_frente";
+            imagenFrente[i] = (ImageView) findViewById(res.getIdentifier(idNameFrente, "id", getPackageName()));
+            //IMAGENES TRASERAS
+            String idNameAtras = "personaje_" + i + "_atras";
+            imagenAtras[i] = (ImageView) findViewById(res.getIdentifier(idNameAtras, "id", getPackageName()));
+            //PARA QUE ESTEN TODAS DESHABILITADAS
+            imagenAtras[i].setEnabled(false);
+            imagenFrente[i].setEnabled(false);
+        }
+        //POR SI QUIERO QUE LOS PERSONAJES CAMBIEN DE LUGAR
+        //24 NROS RANDOM
+        /*for (int i = 1; i < 24; i++) {
+            //SETEO LAS IMAGENES
+            String resIdPersonaje = "personaje"+list.get(i);
+            imagenFrente[i].setImageResource(res.getIdentifier(resIdPersonaje, "drawable", getPackageName()));
+        }*/
+
+        btnPreguntar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                //CARGO PREFERENCIAS PARA DETERMINAR SI REPRODUCE EL SONIDO DEL BOTON O NO
+                int s = settings.getInt(Preferences.PREFS_SOUND, EstadoSonido.SOUND_ON);
+                if (s == EstadoSonido.SOUND_OFF) {
+                } else {
+                    soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                }
+                preguntar();
+
+
+            }
+        });
+
+        btnAdivinar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                    //SI TOQUE ADIVINAR, Y VUELVO A TOCAR EL BOTON (QUE AHORA SE LLAMA CANCELAR), CANCELA
+                    if(adivinar==false) {
+                        btnBack.setVisibility(View.INVISIBLE);
+                        btnMonedas.setVisibility(View.INVISIBLE);
+                        btnOpciones.setVisibility(View.INVISIBLE);
+                        btnPreguntar.setVisibility(View.INVISIBLE);
+                        btnAdivinar.setText(getString(R.string.cancelar));
+
+                        adivinar = true;
+                        for (int i = 0; i < listaDePersonajesValidos1.size(); i++) {
+                            q = listaDePersonajesValidos1.get(i);
+                            imagenAtras[q].setEnabled(true);
+                            imagenFrente[q].setEnabled(true);
+                        }
+
+                    }else{
+                        {
+                            btnBack.setVisibility(View.VISIBLE);
+                            btnMonedas.setVisibility(View.VISIBLE);
+                            btnOpciones.setVisibility(View.VISIBLE);
+                            btnPreguntar.setVisibility(View.VISIBLE);
+                            btnAdivinar.setText(getString(R.string.adivinar));
+                            adivinar=false;
+                            for (int i = 0; i < listaDePersonajesValidos1.size(); i++) {
+                                q = listaDePersonajesValidos1.get(i);
+                                imagenAtras[q].setEnabled(false);
+                                imagenFrente[q].setEnabled(false);
+                            }
+                        }
+                    }
+
+                    if(primeraVezAdivinar==true){
+                        StyleableToast st = new StyleableToast
+                                .Builder(Juego.this)
+                                .text(getResources().getString(R.string.clic_personaje))
+                                .typeface(type)
+                                .textColor(Color.WHITE)
+                                .backgroundColor(ContextCompat.getColor(Juego.this, R.color.naranja))
+                                .duration(LENGTH_LONG)
+                                .icon(R.drawable.salvavida)
+                                .spinIcon()
+                                .textBold()
+                                .alpha(255)
+                                .build();
+                        st.show();
+                        primeraVezAdivinar=false;
+                    }
+
+
+                //PARA DETERMINAR SI REPRODUCE EL SONIDO DEL BOTON O NO
+                if (sonidos == EstadoSonido.SOUND_OFF) {
+                } else {
+                    soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                }
+            }
+        });
+
+        btnOpciones.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                //PARA DETERMINAR SI REPRODUCE EL SONIDO DEL BOTON O NO
+                if (sonidos == EstadoSonido.SOUND_OFF) {
+                } else {
+                    soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                }
+                opciones();
+            }
+        });
+
+        btnBack.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                //PARA DETERMINAR SI REPRODUCE EL SONIDO DEL BOTON O NO
+                if (sonidos == EstadoSonido.SOUND_OFF) {
+                } else {
+                    soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                }
+                dialogSalir();
+            }
+        });
+
+
+        //OTENGO CUAL ES EL MODO DE JUEGO QUE SELECCIONE EN LA PANTALLA INICIAL
+       /* Intent mIntent = getIntent();
+        modoJuego = mIntent.getIntExtra("modo_de_juego", 1);*/
+
+        ocultarBotones();
+        //MUESTRO DIALOG CON MI JUGADOR
+        Handler handler = new Handler();
+        handler.postDelayed(new Runnable() {
+            public void run() {
+                miJugador();
+            }
+        }, 500);
+
+
+    }
+
+    //DIALOG DE MI JUGADOR
+    public void miJugador() {
+        dialogJugador = new Dialog(Juego.this, R.style.PauseDialog);
+        dialogJugador.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        //QUE SE MANTENGA A PANTALLA COMPLETA
+        dialogJugador.getWindow().setFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
+        dialogJugador.setCancelable(false);
+        dialogJugador.setContentView(R.layout.dialog_jugador);
+        Display dm = getWindowManager().getDefaultDisplay();
+        final int width = dm.getWidth();
+        final int height = dm.getHeight();
+        dialogJugador.getWindow().setLayout(width, height);
+
+
+        TextView titulo = (TextView) dialogJugador.findViewById(R.id.tvTitulo);
+        final ImageView personaje = (ImageView) dialogJugador.findViewById(R.id.personaje);
+        Button btnAceptar = (Button) dialogJugador.findViewById(R.id.btnAceptar);
+        Button btnCambiar = (Button) dialogJugador.findViewById(R.id.btnCambiar);
+        titulo.setTypeface(type);
+        btnCambiar.setTypeface(type);
+        btnAceptar.setTypeface(type);
+
+        //MUESTRO MI PERSONAJE ALEATORIO
+        personaje1 = personajeService.personajeRandom();
+        nroPersonaje1 = personaje1.getId();
+        //Toast.makeText(this, ""+nroPersonaje, Toast.LENGTH_SHORT).show();
+        resId = this.getResources().getIdentifier("personaje" + nroPersonaje1, "drawable", this.getPackageName());
+        personaje.setImageResource(resId);
+
+        //CREO EL PERSONAJE ALEATORIO DEL CONTRINCANTE
+        personajeContrincante = personajeContrincanteService.personajeRandom();
+        nroPersonajeContrincante = personajeContrincante.getId();
+
+        //PARA CAMBIAR MI PERSONAJE SI NO ME GUSTA
+        btnCambiar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                personaje1 = personajeService.personajeRandom();
+                int nroPersonaje = personaje1.getId();
+                resId = getApplicationContext().getResources().getIdentifier("personaje" + nroPersonaje, "drawable", getApplicationContext().getPackageName());
+                personaje.setImageResource(resId);
+
+            }
+        });
+
+        btnAceptar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                dialogJugador.dismiss();
+                //MOSTRAR BOTONES DE ABAJO DEL TABLERO
+                mostrarBotonPreguntar();
+
+                if(primeraVez==true) {
+                    StyleableToast st = new StyleableToast
+                            .Builder(Juego.this)
+                            .text(getResources().getString(R.string.haz_pregunta))
+                            .typeface(type)
+                            .textColor(Color.WHITE)
+                            .backgroundColor(ContextCompat.getColor(Juego.this, R.color.naranja))
+                            .duration(LENGTH_LONG)
+                            .icon(R.drawable.salvavida)
+                            .spinIcon()
+                            .textBold()
+                            .alpha(255)
+                            .build();
+                    st.show();
+                }
+
+                //SI NO EMPIEZA EL JUGADOR1, QUE EMPIECE EL CONTRINCANTE
+                if(empiezaJ1==false){
+                    dialogPreguntaContrincante();
+                    empiezaJ1=true;
+                }else{
+                    //SI ES TRUE LO PONGO EN FALSE PARA QUE EN EL PROXIMO JUEGO EMPIECE EL CONTRINCANTE
+                    empiezaJ1=false;
+                }
+                settings = getApplicationContext().getSharedPreferences(Preferences.PREFS_NAME, 0);
+                editor = settings.edit();
+                editor.putBoolean(Preferences.PREFS_EMPIEZA, empiezaJ1);
+                editor.commit();
+
+            }
+        });
+
+        dialogJugador.show();
+
+    }
+
+
+    //AL HACER CLIC EN UNA CARA LA DE VUELTA
+    int p;
+    List<Integer> carasClickeadas1 = new ArrayList<Integer>();
+
+    public void onClick(View v) {
+        switch (v.getId()) {
+            case R.id.personaje_1_atras:
+            case R.id.personaje_1_frente:
+                p = 1;
+                break;
+            case R.id.personaje_2_atras:
+            case R.id.personaje_2_frente:
+                p = 2;
+                break;
+            case R.id.personaje_3_atras:
+            case R.id.personaje_3_frente:
+                p = 3;
+                break;
+            case R.id.personaje_4_atras:
+            case R.id.personaje_4_frente:
+                p = 4;
+                break;
+            case R.id.personaje_5_atras:
+            case R.id.personaje_5_frente:
+                p = 5;
+                break;
+            case R.id.personaje_6_atras:
+            case R.id.personaje_6_frente:
+                p = 6;
+                break;
+            case R.id.personaje_7_atras:
+            case R.id.personaje_7_frente:
+                p = 7;
+                break;
+            case R.id.personaje_8_atras:
+            case R.id.personaje_8_frente:
+                p = 8;
+                break;
+            case R.id.personaje_9_atras:
+            case R.id.personaje_9_frente:
+                p = 9;
+                break;
+            case R.id.personaje_10_atras:
+            case R.id.personaje_10_frente:
+                p = 10;
+                break;
+            case R.id.personaje_11_atras:
+            case R.id.personaje_11_frente:
+                p = 11;
+                break;
+            case R.id.personaje_12_atras:
+            case R.id.personaje_12_frente:
+                p = 12;
+                break;
+            case R.id.personaje_13_atras:
+            case R.id.personaje_13_frente:
+                p = 13;
+                break;
+            case R.id.personaje_14_atras:
+            case R.id.personaje_14_frente:
+                p = 14;
+                break;
+            case R.id.personaje_15_atras:
+            case R.id.personaje_15_frente:
+                p = 15;
+                break;
+            case R.id.personaje_16_atras:
+            case R.id.personaje_16_frente:
+                p = 16;
+                break;
+            case R.id.personaje_17_atras:
+            case R.id.personaje_17_frente:
+                p = 17;
+                break;
+            case R.id.personaje_18_atras:
+            case R.id.personaje_18_frente:
+                p = 18;
+                break;
+            case R.id.personaje_19_atras:
+            case R.id.personaje_19_frente:
+                p = 19;
+                break;
+            case R.id.personaje_20_atras:
+            case R.id.personaje_20_frente:
+                p = 20;
+                break;
+            case R.id.personaje_21_atras:
+            case R.id.personaje_21_frente:
+                p = 21;
+                break;
+            case R.id.personaje_22_atras:
+            case R.id.personaje_22_frente:
+                p = 22;
+                break;
+            case R.id.personaje_23_atras:
+            case R.id.personaje_23_frente:
+                p = 23;
+                break;
+            case R.id.personaje_24_atras:
+            case R.id.personaje_24_frente:
+                p = 24;
+                break;
+
+        }
+        //SI HAGO CLICK EN LOS PERSONAJES CUANDO PREGUNTO (NO CUANDO QUIERO ADIVINAR)
+
+        if(adivinar==false){
+        //PARA DAR VUELTA LA FICHA
+        if (!isBackVisible[p]) {
+            setRightOut[p].setTarget(imagenFrente[p]);
+            setLeftIn[p].setTarget(imagenAtras[p]);
+            setRightOut[p].start();
+            setLeftIn[p].start();
+            for (int i = 0; i < 25; i++) {
+                if (p == i) {
+                    isBackVisible[p] = true;
+                }
+            }
+            //AGREGO A LA LISTA LAS CARAS QUE SE VAN CLICKEANDO
+            carasClickeadas1.add(p);
+            compararPersonajesAtacharYdadosVuelta();
+        }}else{
+            //SI ESTOY ADIVINANDO, UNA VEZ QUE OPTE POR UNA CARA YA NO PUEDO TOCAR OTRA
+                for(int i=1;i<25;i++){
+                    imagenAtras[i].setEnabled(false);
+                    imagenFrente[i].setEnabled(false);
+                    adivinar=false;
+                }
+            resIdAdivinar = this.getResources().getIdentifier("personaje" + p, "drawable", this.getPackageName());
+            dialogAdivinar();
+            }
+
+            //PARA QUE NO CUENTE OTROS CLICKS UNA VEZ QUE YA LA DI VUELTA
+            imagenAtras[p].setEnabled(false);
+
+        //PARA DETERMINAR SI REPRODUCE EL SONIDO DEL BOTON O NO
+        if (sonidos == EstadoSonido.SOUND_OFF) {
+        } else {
+            soundPool.play(sonidoCaras, 1, 1, 1, 0, 1);
+        }
+
+
+
+    }
+
+
+    //DIALOG PREGUNTAS
+    public void preguntar() {
+        dialogPreguntar = new Dialog(Juego.this, R.style.PauseDialog2);
+        dialogPreguntar.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        //QUE SE MANTENGA A PANTALLA COMPLETA
+        dialogPreguntar.getWindow().setFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
+        dialogPreguntar.setCancelable(false);
+        dialogPreguntar.setContentView(R.layout.dialog_preguntas);
+        Display dm = getWindowManager().getDefaultDisplay();
+        final int width = dm.getWidth();
+        final int height = dm.getHeight();
+        dialogPreguntar.getWindow().setLayout(width, height);
+
+        TextView titulo = (TextView) dialogPreguntar.findViewById(R.id.titulo);
+        Button cerrarX = (Button) dialogPreguntar.findViewById(R.id.cerrarX);
+
+        if (personajesFiltrados1.getListaPreguntasNoRealizadas() != null) {
+            for (int i = 0; i < personajesFiltrados1.getListaPreguntasNoRealizadas().size(); i++) {
+                if (!listadePreguntasNoRealizadas1.contains(personajesFiltrados1.getListaPreguntasNoRealizadas().get(i).getId())) {
+                    listadePreguntasNoRealizadas1.add(personajesFiltrados1.getListaPreguntasNoRealizadas().get(i).getId());
+                }
+            }
+
+            //Toast.makeText(this, "" + listadePreguntasNoRealizadas1, Toast.LENGTH_LONG).show();
+        }
+
+        Resources res = getResources();
+        final Button pregunta[] = new Button[28];
+        for (int i = 1; i < 28; i++) {
+            final int l = i;
+            String textoP = "pregunta" + i;
+            pregunta[i] = (Button) dialogPreguntar.findViewById(res.getIdentifier(textoP, "id", getPackageName()));
+            pregunta[i].setTypeface(type);
+
+            if (listadePreguntasNoRealizadas1.size() > 0) {
+                if (!listadePreguntasNoRealizadas1.contains(i)) {
+                    pregunta[i].setVisibility(View.GONE);
+                }
+            }
+
+
+            pregunta[i].setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    //Toast.makeText(Juego.this, ""+personajesATachar1.getListaPreguntasNoRealizadas(), Toast.LENGTH_SHORT).show();
+                    realizarPregunta(view);
+                    //UNA VEZ HECHA LA PREGUNTA VUELVO EL LISTADO DE PREGUNTAS A MOSTRAR A CERO, ASI AGREGO TODAS LAS QUE TRAER EL METODO GETLISTAPREGUNTASNOREALIZADAS()
+                    listadePreguntasNoRealizadas1.clear();
+                    //Toast.makeText(Juego.this, "a " + listadePreguntasNoRealizadas1, Toast.LENGTH_SHORT).show();
+
+                }
+            });
+        }
+
+
+        titulo.setTypeface(type);
+        cerrarX.setTypeface(type);
+
+        cerrarX.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                dialogPreguntar.dismiss();
+                //PARA DETERMINAR SI REPRODUCE EL SONIDO DEL BOTON O NO
+                if (sonidos == EstadoSonido.SOUND_OFF) {
+                } else {
+                    soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                }
+            }
+        });
+
+
+        dialogPreguntar.show();
+    }
+
+    //AL HACER CLIC EN LA PREGUNTA MUESTRE UN DIALOG CON LA RESPUESTA
+    public void realizarPregunta(View v) {
+        preguntaSeleccionada = v.getId();
+        switch (v.getId()) {
+            case R.id.pregunta1:
+                //ES PARA QUE CUANDO RESPONDA MUESTRE CUAL FUE LA PREGUNTA
+                preguntaSeleccionada = 1;
+                //VERIFICO SI CUMPLE LA CARACTERISTICA
+                cumpleCaracteristica = personajeContrincante.getCaracteristicas().isEstaSonriendo();
+                //SI NO LA CUMPLE LOS BORRO
+                if (cumpleCaracteristica == false) {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorEstaSonriendo(false);
+                } else {
+                    //SI LA CUMPLE BORRO LOS QUE NO LA CUMPLEN
+                    personajesFiltrados1 = personajeService.buscarPersonajePorEstaSonriendo(true);
+                }
+                break;
+            case R.id.pregunta2:
+                preguntaSeleccionada = 2;
+                cumpleCaracteristica = personajeContrincante.getCaracteristicas().isEstaSerio();
+                if (cumpleCaracteristica == false) {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorEstaSerio(false);
+                } else {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorEstaSerio(true);
+                }
+                break;
+            case R.id.pregunta3:
+                preguntaSeleccionada = 3;
+                cumpleCaracteristica = personajeContrincante.getCaracteristicas().isEsHombre();
+                if (cumpleCaracteristica == false) {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorEsHombre(false);
+                } else {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorEsHombre(true);
+                }
+                break;
+            case R.id.pregunta4:
+                preguntaSeleccionada = 4;
+                cumpleCaracteristica = personajeContrincante.getCaracteristicas().isEsMujer();
+                if (cumpleCaracteristica == false) {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorEsMujer(false);
+                } else {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorEsMujer(true);
+                }
+                break;
+            case R.id.pregunta5:
+                preguntaSeleccionada = 5;
+                cumpleCaracteristica = personajeContrincante.getCaracteristicas().isTienePielClara();
+                if (cumpleCaracteristica == false) {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorTienePielClara(false);
+                } else {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorTienePielClara(true);
+                }
+                break;
+            case R.id.pregunta6:
+                preguntaSeleccionada = 6;
+                cumpleCaracteristica = personajeContrincante.getCaracteristicas().isTienePielOscura();
+                if (cumpleCaracteristica == false) {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorTienePielOscura(false);
+                } else {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorTienePielOscura(true);
+                }
+                break;
+            case R.id.pregunta7:
+                preguntaSeleccionada = 7;
+                cumpleCaracteristica = personajeContrincante.getCaracteristicas().isLlevaGafas();
+                if (cumpleCaracteristica == false) {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorLlevaGafas(false);
+                } else {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorLlevaGafas(true);
+                }
+                break;
+            case R.id.pregunta8:
+                preguntaSeleccionada = 8;
+                cumpleCaracteristica = personajeContrincante.getCaracteristicas().isLlevaSombrero();
+                if (cumpleCaracteristica == false) {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorLlevaSombrero(false);
+                } else {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorLlevaSombrero(true);
+                }
+                break;
+            case R.id.pregunta9:
+                preguntaSeleccionada = 9;
+                cumpleCaracteristica = personajeContrincante.getCaracteristicas().isTieneOjosAbiertos();
+                if (cumpleCaracteristica == false) {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorTieneOjosAbiertos(false);
+                } else {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorTieneOjosAbiertos(true);
+                }
+                break;
+            case R.id.pregunta10:
+                preguntaSeleccionada = 10;
+                cumpleCaracteristica = personajeContrincante.getCaracteristicas().isTieneOjosCerrados();
+                if (cumpleCaracteristica == false) {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorTieneOjosCerrados(false);
+                } else {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorTieneOjosCerrados(true);
+                }
+                break;
+            case R.id.pregunta11:
+                preguntaSeleccionada = 11;
+                cumpleCaracteristica = personajeContrincante.getCaracteristicas().isTienePeloNegro();
+                if (cumpleCaracteristica == false) {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorTienePeloNegro(false);
+                } else {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorTienePeloNegro(true);
+                }
+                break;
+            case R.id.pregunta12:
+                preguntaSeleccionada = 12;
+                cumpleCaracteristica = personajeContrincante.getCaracteristicas().isTienePeloMarron();
+                if (cumpleCaracteristica == false) {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorTienePeloMarron(false);
+                } else {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorTienePeloMarron(true);
+                }
+                break;
+            case R.id.pregunta13:
+                preguntaSeleccionada = 13;
+                cumpleCaracteristica = personajeContrincante.getCaracteristicas().isTienePeloAmarillo();
+                if (cumpleCaracteristica == false) {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorTienePeloAmarillo(false);
+                } else {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorTienePeloAmarillo(true);
+                }
+                break;
+            case R.id.pregunta14:
+                preguntaSeleccionada = 14;
+                cumpleCaracteristica = personajeContrincante.getCaracteristicas().isTienePeloGris();
+                if (cumpleCaracteristica == false) {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorTienePeloGris(false);
+                } else {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorTienePeloGris(true);
+                }
+                break;
+            case R.id.pregunta15:
+                preguntaSeleccionada = 15;
+                cumpleCaracteristica = personajeContrincante.getCaracteristicas().isTienePeloCorto();
+                if (cumpleCaracteristica == false) {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorTienePeloCorto(false);
+                } else {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorTienePeloCorto(true);
+                }
+                break;
+            case R.id.pregunta16:
+                preguntaSeleccionada = 16;
+                cumpleCaracteristica = personajeContrincante.getCaracteristicas().isTienePeloLargo();
+                if (cumpleCaracteristica == false) {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorTienePeloLargo(false);
+                } else {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorTienePeloLargo(true);
+                }
+                break;
+            case R.id.pregunta17:
+                preguntaSeleccionada = 17;
+                cumpleCaracteristica = personajeContrincante.getCaracteristicas().isEsCalvo();
+                if (cumpleCaracteristica == false) {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorEsCalvo(false);
+                } else {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorEsCalvo(true);
+                }
+                break;
+            case R.id.pregunta18:
+                preguntaSeleccionada = 18;
+                cumpleCaracteristica = personajeContrincante.getCaracteristicas().isTieneBocaPequenia();
+                if (cumpleCaracteristica == false) {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorTieneBocaPequenia(false);
+                } else {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorTieneBocaPequenia(true);
+                }
+                break;
+            case R.id.pregunta19:
+                preguntaSeleccionada = 19;
+                cumpleCaracteristica = personajeContrincante.getCaracteristicas().isTieneBocaGrande();
+                if (cumpleCaracteristica == false) {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorTieneBocaGrande(false);
+                } else {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorTieneBocaGrande(true);
+                }
+                break;
+            case R.id.pregunta20:
+                preguntaSeleccionada = 20;
+                cumpleCaracteristica = personajeContrincante.getCaracteristicas().isLlevaBarba();
+                if (cumpleCaracteristica == false) {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorLlevaBarba(false);
+                } else {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorLlevaBarba(true);
+                }
+                break;
+            case R.id.pregunta21:
+                preguntaSeleccionada = 21;
+                cumpleCaracteristica = personajeContrincante.getCaracteristicas().isLlevaBigote();
+                if (cumpleCaracteristica == false) {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorLlevaBigote(false);
+                } else {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorLlevaBigote(true);
+                }
+                break;
+            case R.id.pregunta22:
+                preguntaSeleccionada = 22;
+                cumpleCaracteristica = personajeContrincante.getCaracteristicas().isTieneNarizAncha();
+                if (cumpleCaracteristica == false) {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorTieneNarizAncha(false);
+                } else {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorTieneNarizAncha(true);
+                }
+                break;
+            case R.id.pregunta23:
+                preguntaSeleccionada = 23;
+                cumpleCaracteristica = personajeContrincante.getCaracteristicas().isTieneNarizLarga();
+                if (cumpleCaracteristica == false) {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorTieneNarizLarga(false);
+                } else {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorTieneNarizLarga(true);
+                }
+                break;
+            case R.id.pregunta24:
+                preguntaSeleccionada = 24;
+                cumpleCaracteristica = personajeContrincante.getCaracteristicas().isTieneLabiosRojos();
+                if (cumpleCaracteristica == false) {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorTieneLabiosRojos(false);
+                } else {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorTieneLabiosRojos(true);
+                }
+                break;
+            case R.id.pregunta25:
+                preguntaSeleccionada = 25;
+                cumpleCaracteristica = personajeContrincante.getCaracteristicas().isSeLeVenLosDientes();
+                if (cumpleCaracteristica == false) {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorSeLeVenLosDientes(false);
+                } else {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorSeLeVenLosDientes(true);
+                }
+                break;
+            case R.id.pregunta26:
+                preguntaSeleccionada = 26;
+                cumpleCaracteristica = personajeContrincante.getCaracteristicas().isTieneRulos();
+                if (cumpleCaracteristica == false) {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorTieneRulos(false);
+                } else {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorTieneRulos(true);
+                }
+                break;
+            case R.id.pregunta27:
+                preguntaSeleccionada = 27;
+                cumpleCaracteristica = personajeContrincante.getCaracteristicas().isTieneAritos();
+                if (cumpleCaracteristica == false) {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorTieneAritos(false);
+                } else {
+                    personajesFiltrados1 = personajeService.buscarPersonajePorTieneAritos(true);
+                }
+                break;
+
+
+        }
+
+        //CARGO EL ARRAY DE ENTEROS CON EL ID DE LOS PERSONAJES A TACHAR DE LA LISTA
+        for (Personaje personajeContrincante : personajesFiltrados1.getListaPersonajesTachados()) {
+            //SI EL PERSONAJE A TACHAR NO ESTABA EN LA LISTA A TACHAR (X UNA PREGUNTA ANTERIOR) LO AGREGO
+            if (!listaDePersonajesATachar1.contains(personajeContrincante.getId())) {
+                listaDePersonajesATachar1.add(personajeContrincante.getId());
+            }
+        }
+
+        //VUELVO A PONER VACIA LA LISTA DE PERSONAJES VALIDOS PARA QUE NO SE DUPLIQUE EN LA PROXIMA PREGUNTA
+        listaDePersonajesValidos1.removeAll(listaDePersonajesValidos1);
+        //CARGO EL ARRAY DE ENTEROS CON EL ID DE LOS PERSONAJES VALIDOS
+        for (Personaje personajeContrincante : personajesFiltrados1.getListaPersonajesValidos()){
+            listaDePersonajesValidos1.add(personajeContrincante.getId());
+        }
+
+
+        dialogPreguntar.dismiss();
+        //MUESTRO LA RESPUESTA
+        respuesta();
+    }
+
+
+    //DIALOG CON RESPUESTA
+    int q;
+
+    public void respuesta() {
+        dialogRespuesta = new Dialog(Juego.this, R.style.PauseDialog);
+        dialogRespuesta.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        //QUE SE MANTENGA A PANTALLA COMPLETA
+        dialogRespuesta.getWindow().setFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
+        dialogRespuesta.setCancelable(false);
+        dialogRespuesta.setContentView(R.layout.dialog_respuesta);
+        Display dm = getWindowManager().getDefaultDisplay();
+        final int width = dm.getWidth();
+        final int height = dm.getHeight();
+        dialogRespuesta.getWindow().setLayout(width, height);
+
+        LinearLayout linearDialog = (LinearLayout) dialogRespuesta.findViewById(R.id.linearDialog);
+
+
+        //RESPONDE SI CUMPLE O NO CON LA CARACTERISTICA QUE SE PREGUNTA
+        String respuesta;
+        if (cumpleCaracteristica == true) {
+            respuesta = "SI";
+            linearDialog.setBackgroundResource(R.drawable.button_selector_verde);
+
+        } else {
+            respuesta = "NO";
+            linearDialog.setBackgroundResource(R.drawable.button_selector_rosa);
+        }
+
+        TextView tvRespuesta = (TextView) dialogRespuesta.findViewById(R.id.tvRespuesta);
+        TextView tvPregunto = (TextView) dialogRespuesta.findViewById(R.id.tvPregunto);
+        // Button cerrarX=(Button) dialogRespuesta.findViewById(R.id.cerrarX);
+        Button btnAceptar = (Button) dialogRespuesta.findViewById(R.id.btnAceptar);
+        tvRespuesta.setText("" + respuesta);
+
+        //PARA MOSTRAR EL TEXTO DE LA PREGUNTA ELEGIDA
+        String textoPregunta = "";
+        Resources res = getResources();
+        String texto = "pregunta" + preguntaSeleccionada;
+        int idPreg = res.getIdentifier(texto, "string", getPackageName());
+        tvPregunto.setText(getString(idPreg));
+
+        tvRespuesta.setTypeface(type);
+        tvPregunto.setTypeface(type);
+        btnAceptar.setTypeface(type);
+
+
+        btnAceptar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                dialogRespuesta.dismiss();
+
+                if(primeraVez==true) {
+                    mostrarBotones();
+                }
+
+                //PARA DETERMINAR SI REPRODUCE EL SONIDO DEL BOTON O NO
+                if (sonidos == EstadoSonido.SOUND_OFF) {
+                } else {
+                    soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                }
+
+                //DOY VUELTA LAS TARJETAS QUE NO CUMPLEN LA CARACTERISTICA
+                for (int k = 0; k < listaDePersonajesATachar1.size(); k++) {
+                    //OBTENGO LOS NUMEROS DE PERSONAJES QUE HAY QUE DAR VUELTA
+                    q = listaDePersonajesATachar1.get(k);
+                    if (giroAutomatico) {
+                        if (!isBackVisible[q]) {
+                            setRightOut[q].setTarget(imagenFrente[q]);
+                            setLeftIn[q].setTarget(imagenAtras[q]);
+                            setRightOut[q].start();
+                            setLeftIn[q].start();
+                            for (int i = 0; i < 25; i++) {
+                                if (q == i) {
+                                    isBackVisible[q] = true;
+                                }
+                            }
+
+                            //AGREGO LAS QUE SE DAN VUELTAS A "CARAS CLICKEADAS"
+                            carasClickeadas1.add(q);
+
+                            compararPersonajesAtacharYdadosVuelta();
+
+                            //PARA DETERMINAR SI REPRODUCE EL SONIDO DEL BOTON O NO
+                            if (sonidos == EstadoSonido.SOUND_OFF) {
+                            } else {
+                                soundPool.play(sonidoCaras, 1, 1, 1, 0, 1);
+                            }
+
+                        }
+                    } else {
+                        //HABILITAR FICHAS PARA PODER DARLAS VUELTA
+                        imagenAtras[q].setEnabled(true);
+                    }
+
+                }
+
+
+                //ESPERAR 10 SEGUNDOS Y HACER VIBRAR LAS FICHAS QUE AUN NO DIERON VUELTA
+                Handler handler = new Handler();
+                handler.postDelayed(new Runnable() {
+                    public void run() {
+                        for (int k = 0; k < listaDePersonajesATachar1.size(); k++) {
+                            q = listaDePersonajesATachar1.get(k);
+                            //VIBRAR FICHAS QUE NO DIERON VUELTA
+                            imagenFrente[q].startAnimation(animVibrar);
+                        }
+                    }
+                }, 10000);
+            }
+        });
+
+        dialogRespuesta.show();
+
+
+    }
+
+    public void compararPersonajesAtacharYdadosVuelta(){
+        //PARA VER SI LOS PERSONAJES QUE HABIA QUE TACHAR Y LOS TACHADOS SON IGUALES
+        //CONVIERTO LAS LISTAS EN ARRAYS PARA PODER COMPARARLAS
+        array1=new int[carasClickeadas1.size()];
+        for(int i = 0;i<carasClickeadas1.size();i++)
+        {
+            array1[i] = carasClickeadas1.get(i);
+        }
+        array2=new int[listaDePersonajesATachar1.size()];
+        for(int i = 0;i<listaDePersonajesATachar1.size();i++)
+        {
+            array2[i] = listaDePersonajesATachar1.get(i);
+        }
+        //ORDENO LOS ARRAYS PARA COMPARARLOS BIEN
+        Arrays.sort(array1);
+        Arrays.sort(array2);
+        //ESPERO 2 SEGUNDOS Y MUESTRO DIALOG CON PREGUNTA
+        if(Arrays.equals(array1,array2))
+        {
+            if(primeraVez==true) {
+                StyleableToast st = new StyleableToast
+                        .Builder(Juego.this)
+                        .text(getResources().getString(R.string.respondele))
+                        .typeface(type)
+                        .textColor(Color.WHITE)
+                        .backgroundColor(ContextCompat.getColor(Juego.this, R.color.naranja))
+                        .duration(LENGTH_LONG)
+                        .icon(R.drawable.salvavida)
+                        .spinIcon()
+                        .textBold()
+                        .alpha(255)
+                        .build();
+                st.show();
+                Handler handler = new Handler();
+                handler.postDelayed(new Runnable() {
+                    public void run() {
+                        adivinarOPreguntarContrincante();
+                    }
+                }, 4000);
+            }else{
+                Handler handler = new Handler();
+                handler.postDelayed(new Runnable() {
+                    public void run() {
+                        adivinarOPreguntarContrincante();
+                    }
+                }, 2000);
+                    }
+
+            }
+
+}
+
+    public void opciones() {
+        // con este tema personalizado evitamos los bordes por defecto
+        dialogOpciones = new Dialog(Juego.this, R.style.PauseDialog);
+        //deshabilitamos el tÃ­tulo por defecto
+        dialogOpciones.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        //QUE SE MANTENGA A PANTALLA COMPLETA
+        dialogOpciones.getWindow().setFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
+        //obligamos al usuario a pulsar los botones para cerrarlo
+        dialogOpciones.setCancelable(false);
+        //establecemos el contenido de nuestro dialog
+        dialogOpciones.setContentView(R.layout.dialog_opciones);
+
+        TextView tvSonido = (TextView) dialogOpciones.findViewById(R.id.tvSonido);
+        final Button btnSonido = (Button) dialogOpciones.findViewById(R.id.btnSonido);
+        TextView tvMusica = (TextView) dialogOpciones.findViewById(R.id.tvMusica);
+        final Button btnMusica = (Button) dialogOpciones.findViewById(R.id.btnMusica);
+        Button cerrarX = (Button) dialogOpciones.findViewById(R.id.cerrarX);
+        TextView tvGiroAutomatico = (TextView) dialogOpciones.findViewById(R.id.tvGiroAutomatico);
+        final Button btnGiroAutomatico = (Button) dialogOpciones.findViewById(R.id.btnGiroAutomatico);
+
+        tvSonido.setTypeface(type);
+        btnSonido.setTypeface(type);
+        tvMusica.setTypeface(type);
+        btnMusica.setTypeface(type);
+        cerrarX.setTypeface(type);
+        tvGiroAutomatico.setTypeface(type);
+        btnGiroAutomatico.setTypeface(type);
+
+
+        //SETEO
+        if (sonidos == 0) {
+            btnSonido.setBackgroundResource(R.drawable.button_states_verde);
+            btnSonido.setText(getString(R.string.on));
+        } else {
+            btnSonido.setBackgroundResource(R.drawable.button_states_rosa);
+            btnSonido.setText(getString(R.string.off));
+        }
+
+        if (reproduciendo == 0) {
+            btnMusica.setBackgroundResource(R.drawable.button_states_verde);
+            btnMusica.setText(getString(R.string.on));
+        } else {
+            btnMusica.setBackgroundResource(R.drawable.button_states_rosa);
+            btnMusica.setText(getString(R.string.off));
+        }
+
+        if (giroAutomatico == true) {
+            btnGiroAutomatico.setBackgroundResource(R.drawable.button_states_verde);
+            btnGiroAutomatico.setText(getString(R.string.on));
+        } else {
+            btnGiroAutomatico.setBackgroundResource(R.drawable.button_states_rosa);
+            btnGiroAutomatico.setText(getString(R.string.off));
+        }
+
+        //PARA FRENAR LA MUSICA Y GUARDAR ESTADO
+        settings = this.getApplicationContext().getSharedPreferences(Preferences.PREFS_NAME, 0);
+        editor = settings.edit();
+        i = new Intent(this, AudioService.class);
+        btnMusica.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View arg0) {
+                if (reproduciendo == 1) {
+                    i.putExtra("action", AudioService.START);
+                    AudioService.send(getApplicationContext(), i);
+                    reproduciendo = 0;
+                    btnMusica.setBackgroundResource(R.drawable.button_states_verde);
+                    btnMusica.setText(getString(R.string.on));
+                } else {
+                    i.putExtra("action", AudioService.STOP);
+                    AudioService.send(getApplicationContext(), i);
+                    reproduciendo = 1;
+                    btnMusica.setBackgroundResource(R.drawable.button_states_rosa);
+                    btnMusica.setText(getString(R.string.off));
+                }
+                editor.putInt(Preferences.PREFS_MUSICA, reproduciendo);
+                editor.commit();
+
+                //PARA DETERMINAR SI REPRODUCE EL SONIDO DEL BOTON O NO
+                if (sonidos == EstadoSonido.SOUND_OFF) {
+                } else {
+                    soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                }
+            }
+
+
+        });
+
+        //PARA SILENCIAR SONIDOS
+        btnSonido.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (sonidos == 0) {
+                    editor.putInt(Preferences.PREFS_SOUND, 1);
+                    editor.commit();
+                    sonidos = 1;
+                    btnSonido.setBackgroundResource(R.drawable.button_states_rosa);
+                    btnSonido.setText(getString(R.string.off));
+                } else {
+                    editor.putInt(Preferences.PREFS_SOUND, 0);
+                    editor.commit();
+                    sonidos = 0;
+                    btnSonido.setBackgroundResource(R.drawable.button_states_verde);
+                    btnSonido.setText(getString(R.string.on));
+                }
+
+                //PARA DETERMINAR SI REPRODUCE EL SONIDO DEL BOTON O NO
+                if (sonidos == EstadoSonido.SOUND_OFF) {
+                } else {
+                    soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                }
+
+            }
+        });
+
+        btnGiroAutomatico.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (giroAutomatico == false) {
+                    btnGiroAutomatico.setBackgroundResource(R.drawable.button_states_verde);
+                    btnGiroAutomatico.setText(getString(R.string.on));
+                    giroAutomatico=true;
+                    StyleableToast st = new StyleableToast
+                            .Builder(getApplicationContext())
+                            .text(getResources().getString(R.string.giro_autom_on))
+                            .typeface(type)
+                            .textColor(Color.WHITE)
+                            .backgroundColor(ContextCompat.getColor(Juego.this, R.color.naranja))
+                            .duration(LENGTH_LONG)
+                            .icon(R.drawable.salvavida)
+                            .spinIcon()
+                            .textBold()
+                            .alpha(255)
+                            .build();
+                    st.show();
+                } else {
+                    btnGiroAutomatico.setBackgroundResource(R.drawable.button_states_rosa);
+                    btnGiroAutomatico.setText(getString(R.string.off));
+                    giroAutomatico=false;
+                    StyleableToast st = new StyleableToast
+                            .Builder(getApplicationContext())
+                            .text(getResources().getString(R.string.giro_autom_off))
+                            .typeface(type)
+                            .textColor(Color.WHITE)
+                            .backgroundColor(ContextCompat.getColor(Juego.this, R.color.naranja))
+                            .duration(LENGTH_LONG)
+                            .icon(R.drawable.salvavida)
+                            .spinIcon()
+                            .textBold()
+                            .alpha(255)
+                            .build();
+                    st.show();
+                }
+                editor.putBoolean(Preferences.PREFS_GIRO, giroAutomatico);
+                editor.commit();
+                //PARA DETERMINAR SI REPRODUCE EL SONIDO DEL BOTON O NO
+                if (sonidos == EstadoSonido.SOUND_OFF) {
+                } else {
+                    soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                }
+            }
+        });
+
+        cerrarX.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                dialogOpciones.dismiss();
+                //PARA DETERMINAR SI REPRODUCE EL SONIDO DEL BOTON O NO
+                if (sonidos == EstadoSonido.SOUND_OFF) {
+                } else {
+                    soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                }
+            }
+        });
+        dialogOpciones.show();
+    }
+
+//VER TEMA DE LOS PERSONAJES QUE ADIVINA EL CONTRINCANTE...HACER ALGO DE RANDOM SEGUN LA CANT DE PERSONAJES VALIDOS PARA EL CONTRINCANTE
+    public void adivinarOPreguntarContrincante(){
+        //ELIJO UN NUMERO DEL 1 AL 10
+        Random rn = new Random();
+        int random =rn.nextInt(10) + 1;
+
+        //si me queda un personaje o al contrincante le queda un personaje, que adivine
+        if(listaDePersonajesATachar1.size()==23 || listaDePersonajesATacharContrincante.size()==23){
+            adivinaContrincante();
+        }
+        //cuando le quedan dos personajes, que adivine el 70% de las veces
+        if(listaDePersonajesATacharContrincante.size()==22){
+            if(random>3){
+                adivinaContrincante();
+            }else{
+                dialogPreguntaContrincante();
+            }
+        }
+        //cuando me queden 2 personajes, que adivine el 50% de las veces
+        if(listaDePersonajesATachar1.size()==22){
+            if(random>5){
+                adivinaContrincante();
+            }else{
+                dialogPreguntaContrincante();
+            }
+        }
+
+        //cuando me queden o le queden 3 personajes, que adivine el 20% de las veces
+        if(listaDePersonajesATachar1.size() == 21 || listaDePersonajesATacharContrincante.size()==21){
+            if(random>8){
+                adivinaContrincante();
+            }else{
+                dialogPreguntaContrincante();
+            }
+        }
+        //si le quedan más de 21 personajes que pregunte siempre
+        if(listaDePersonajesATachar1.size()<21){
+            dialogPreguntaContrincante();
+        }
+
+    }
+
+
+    //DIALOG ADIVINA CONTRINCANTE
+    public void adivinaContrincante() {
+        dialogAdivinaContrincante = new Dialog(Juego.this, R.style.PauseDialog);
+        dialogAdivinaContrincante.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        //QUE SE MANTENGA A PANTALLA COMPLETA
+        dialogAdivinaContrincante.getWindow().setFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
+        dialogAdivinaContrincante.setCancelable(false);
+        dialogAdivinaContrincante.setContentView(R.layout.dialog_pregunta);
+        Display dm = getWindowManager().getDefaultDisplay();
+        final int width = dm.getWidth();
+        final int height = dm.getHeight();
+        dialogAdivinaContrincante.getWindow().setLayout(width, height);
+
+        TextView tvPregunta = (TextView) dialogAdivinaContrincante.findViewById(R.id.tvPregunta);
+        final ImageView personaje = (ImageView) dialogAdivinaContrincante.findViewById(R.id.personaje);
+        Button btnSi = (Button) dialogAdivinaContrincante.findViewById(R.id.btnSi);
+        Button btnNo = (Button) dialogAdivinaContrincante.findViewById(R.id.btnNo);
+        tvPregunta.setTypeface(type);
+        btnSi.setTypeface(type);
+        btnNo.setTypeface(type);
+
+        final Personaje personajeRandomAAdivinar = personajeContrincanteService.personajeRandomAAdivinar();
+        int idImagen = this.getResources().getIdentifier("personaje" + personajeRandomAAdivinar.getId(), "drawable", this.getPackageName());
+        //PONGO LA FOTO DEL PERSONAJE A ADIVINAR X EL CONTRINCANTE
+        personaje.setImageResource(idImagen);
+        //PREGUNTA ALEATORIA DEL CONTRINCANTE
+        tvPregunta.setText(getString(R.string.adivina_contrincante));
+
+        //LE RESPONDO QUE NO
+        btnNo.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if(personajeRandomAAdivinar==personaje1){
+                    resultado=2;
+                    resultado();
+                }
+                dialogAdivinaContrincante.dismiss();
+            }
+        });
+
+        //LE RESPONDO QUE SI
+        btnSi.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if(personajeRandomAAdivinar==personaje1){
+                    resultado=2;
+                    resultado();
+                }
+                dialogAdivinaContrincante.dismiss();
+            }
+        });
+
+        dialogAdivinaContrincante.show();
+
+    }
+
+
+
+
+    //DIALOG PREGUNTA CONTRINCANTE
+    public void dialogPreguntaContrincante() {
+        dialogPregunta = new Dialog(Juego.this, R.style.PauseDialog);
+        dialogPregunta.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        //QUE SE MANTENGA A PANTALLA COMPLETA
+        dialogPregunta.getWindow().setFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
+        dialogPregunta.setCancelable(false);
+        dialogPregunta.setContentView(R.layout.dialog_pregunta);
+        Display dm = getWindowManager().getDefaultDisplay();
+        final int width = dm.getWidth();
+        final int height = dm.getHeight();
+        dialogPregunta.getWindow().setLayout(width, height);
+
+
+        TextView tvPregunta = (TextView) dialogPregunta.findViewById(R.id.tvPregunta);
+        final ImageView personaje = (ImageView) dialogPregunta.findViewById(R.id.personaje);
+        Button btnSi = (Button) dialogPregunta.findViewById(R.id.btnSi);
+        Button btnNo = (Button) dialogPregunta.findViewById(R.id.btnNo);
+        tvPregunta.setTypeface(type);
+        btnSi.setTypeface(type);
+        btnNo.setTypeface(type);
+
+        //PONGO LA FOTO DE MI PERSONAJE
+        personaje.setImageResource(resId);
+        //PREGUNTA ALEATORIA DEL CONTRINCANTE
+        preguntaContrincante = personajeContrincanteService.preguntaRandom(personaje1);
+        String textoPreguntaContrincante = preguntaContrincante.getPregunta();
+        preguntaSeleccionadaContrincante = preguntaContrincante.getId();
+        tvPregunta.setText(textoPreguntaContrincante);
+
+        switch (preguntaSeleccionadaContrincante) {
+            case 1:
+                //VERIFICO SI CUMPLE LA CARACTERISTICA
+                cumpleCaracteristicaContrincante = personaje1.getCaracteristicas().isEstaSonriendo();
+                //SI NO LA CUMPLE LOS BORRO
+                if (cumpleCaracteristicaContrincante == false) {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorEstaSonriendo(false);
+                } else {
+                    //SI LA CUMPLE BORRO LOS QUE NO LA CUMPLEN
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorEstaSonriendo(true);
+                }
+                break;
+            case 2:
+                cumpleCaracteristicaContrincante = personaje1.getCaracteristicas().isEstaSerio();
+                if (cumpleCaracteristicaContrincante == false) {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorEstaSerio(false);
+                } else {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorEstaSerio(true);
+                }
+                break;
+            case 3:
+                cumpleCaracteristicaContrincante = personaje1.getCaracteristicas().isEsHombre();
+                if (cumpleCaracteristicaContrincante == false) {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorEsHombre(false);
+                } else {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorEsHombre(true);
+                }
+                break;
+            case 4:
+                cumpleCaracteristicaContrincante = personaje1.getCaracteristicas().isEsMujer();
+                if (cumpleCaracteristicaContrincante == false) {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorEsMujer(false);
+                } else {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorEsMujer(true);
+                }
+                break;
+            case 5:
+                cumpleCaracteristicaContrincante = personaje1.getCaracteristicas().isTienePielClara();
+                if (cumpleCaracteristicaContrincante == false) {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorTienePielClara(false);
+                } else {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorTienePielClara(true);
+                }
+                break;
+            case 6:
+                cumpleCaracteristicaContrincante = personaje1.getCaracteristicas().isTienePielOscura();
+                if (cumpleCaracteristicaContrincante == false) {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorTienePielOscura(false);
+                } else {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorTienePielOscura(true);
+                }
+                break;
+            case 7:
+                cumpleCaracteristicaContrincante = personaje1.getCaracteristicas().isLlevaGafas();
+                if (cumpleCaracteristicaContrincante == false) {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorLlevaGafas(false);
+                } else {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorLlevaGafas(true);
+                }
+                break;
+            case 8:
+                cumpleCaracteristicaContrincante = personaje1.getCaracteristicas().isLlevaSombrero();
+                if (cumpleCaracteristicaContrincante == false) {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorLlevaSombrero(false);
+                } else {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorLlevaSombrero(true);
+                }
+                break;
+            case 9:
+                cumpleCaracteristicaContrincante = personaje1.getCaracteristicas().isTieneOjosAbiertos();
+                if (cumpleCaracteristicaContrincante == false) {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorTieneOjosAbiertos(false);
+                } else {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorTieneOjosAbiertos(true);
+                }
+                break;
+            case 10:
+                cumpleCaracteristicaContrincante = personaje1.getCaracteristicas().isTieneOjosCerrados();
+                if (cumpleCaracteristicaContrincante == false) {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorTieneOjosCerrados(false);
+                } else {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorTieneOjosCerrados(true);
+                }
+                break;
+            case 11:
+                cumpleCaracteristicaContrincante = personaje1.getCaracteristicas().isTienePeloNegro();
+                if (cumpleCaracteristicaContrincante == false) {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorTienePeloNegro(false);
+                } else {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorTienePeloNegro(true);
+                }
+                break;
+            case 12:
+                cumpleCaracteristicaContrincante = personaje1.getCaracteristicas().isTienePeloMarron();
+                if (cumpleCaracteristicaContrincante == false) {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorTienePeloMarron(false);
+                } else {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorTienePeloMarron(true);
+                }
+                break;
+            case 13:
+                cumpleCaracteristicaContrincante = personaje1.getCaracteristicas().isTienePeloAmarillo();
+                if (cumpleCaracteristicaContrincante == false) {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorTienePeloAmarillo(false);
+                } else {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorTienePeloAmarillo(true);
+                }
+                break;
+            case 14:
+                cumpleCaracteristicaContrincante = personaje1.getCaracteristicas().isTienePeloGris();
+                if (cumpleCaracteristicaContrincante == false) {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorTienePeloGris(false);
+                } else {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorTienePeloGris(true);
+                }
+                break;
+            case 15:
+                cumpleCaracteristicaContrincante = personaje1.getCaracteristicas().isTienePeloCorto();
+                if (cumpleCaracteristicaContrincante == false) {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorTienePeloCorto(false);
+                } else {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorTienePeloCorto(true);
+                }
+                break;
+            case 16:
+                cumpleCaracteristicaContrincante = personaje1.getCaracteristicas().isTienePeloLargo();
+                if (cumpleCaracteristicaContrincante == false) {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorTienePeloLargo(false);
+                } else {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorTienePeloLargo(true);
+                }
+                break;
+            case 17:
+                cumpleCaracteristicaContrincante = personaje1.getCaracteristicas().isEsCalvo();
+                if (cumpleCaracteristicaContrincante == false) {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorEsCalvo(false);
+                } else {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorEsCalvo(true);
+                }
+                break;
+            case 18:
+                cumpleCaracteristicaContrincante = personaje1.getCaracteristicas().isTieneBocaPequenia();
+                if (cumpleCaracteristicaContrincante == false) {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorTieneBocaPequenia(false);
+                } else {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorTieneBocaPequenia(true);
+                }
+                break;
+            case 19:
+                cumpleCaracteristicaContrincante = personaje1.getCaracteristicas().isTieneBocaGrande();
+                if (cumpleCaracteristicaContrincante == false) {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorTieneBocaGrande(false);
+                } else {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorTieneBocaGrande(true);
+                }
+                break;
+            case 20:
+                cumpleCaracteristicaContrincante = personaje1.getCaracteristicas().isLlevaBarba();
+                if (cumpleCaracteristicaContrincante == false) {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorLlevaBarba(false);
+                } else {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorLlevaBarba(true);
+                }
+                break;
+            case 21:
+                cumpleCaracteristicaContrincante = personaje1.getCaracteristicas().isLlevaBigote();
+                if (cumpleCaracteristicaContrincante == false) {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorLlevaBigote(false);
+                } else {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorLlevaBigote(true);
+                }
+                break;
+            case 22:
+                cumpleCaracteristicaContrincante = personaje1.getCaracteristicas().isTieneNarizAncha();
+                if (cumpleCaracteristicaContrincante == false) {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorTieneNarizAncha(false);
+                } else {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorTieneNarizAncha(true);
+                }
+                break;
+            case 23:
+                cumpleCaracteristicaContrincante = personaje1.getCaracteristicas().isTieneNarizLarga();
+                if (cumpleCaracteristicaContrincante == false) {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorTieneNarizLarga(false);
+                } else {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorTieneNarizLarga(true);
+                }
+                break;
+            case 24:
+                cumpleCaracteristicaContrincante = personaje1.getCaracteristicas().isTieneLabiosRojos();
+                if (cumpleCaracteristicaContrincante == false) {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorTieneLabiosRojos(false);
+                } else {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorTieneLabiosRojos(true);
+                }
+                break;
+            case 25:
+                cumpleCaracteristicaContrincante = personaje1.getCaracteristicas().isSeLeVenLosDientes();
+                if (cumpleCaracteristicaContrincante == false) {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorSeLeVenLosDientes(false);
+                } else {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorSeLeVenLosDientes(true);
+                }
+                break;
+            case 26:
+                cumpleCaracteristicaContrincante = personaje1.getCaracteristicas().isTieneRulos();
+                if (cumpleCaracteristicaContrincante == false) {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorTieneRulos(false);
+                } else {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorTieneRulos(true);
+                }
+                break;
+            case 27:
+                cumpleCaracteristicaContrincante = personaje1.getCaracteristicas().isTieneAritos();
+                if (cumpleCaracteristicaContrincante == false) {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorTieneAritos(false);
+                } else {
+                    personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorTieneAritos(true);
+                }
+                break;
+
+
+        }
+
+        //CARGO EL ARRAY DE ENTEROS CON EL ID DE LOS PERSONAJES A TACHAR DE LA LISTA DEL CONTRINCANTE
+        for (Personaje personaje1 : personajesFiltradosContrincante.getListaPersonajesTachados()) {
+            //SI EL PERSONAJE A TACHAR NO ESTABA EN LA LISTA A TACHAR (X UNA PREGUNTA ANTERIOR) LO AGREGO
+            if (!listaDePersonajesATacharContrincante.contains(personaje1.getId())) {
+                listaDePersonajesATacharContrincante.add(personaje1.getId());
+            }
+        }
+        //Toast.makeText(this, "" + listaDePersonajesATacharContrincante, Toast.LENGTH_SHORT).show();
+
+        btnNo.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                dialogTableroContrincante();
+                dialogPregunta.dismiss();
+            }
+        });
+
+        btnSi.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                dialogTableroContrincante();
+                dialogPregunta.dismiss();
+            }
+        });
+
+        dialogPregunta.show();
+
+    }
+
+
+    //DIALOG CONTRINCANTE
+    public void dialogTableroContrincante() {
+        dialogTableroContrincante = new Dialog(Juego.this, R.style.PauseDialog2);
+        dialogTableroContrincante.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialogTableroContrincante.getWindow().setFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
+        dialogTableroContrincante.setCancelable(false);
+        dialogTableroContrincante.setContentView(R.layout.dialog_contrincante);
+        Display dm = getWindowManager().getDefaultDisplay();
+        final int width = dm.getWidth();
+        final int height = dm.getHeight();
+        dialogTableroContrincante.getWindow().setLayout(width, height);
+
+        primeraVez=false;
+
+        /*if(primeraVez==true) {
+            //TOAST
+            StyleableToast st = new StyleableToast
+                    .Builder(this)
+                    .text(getResources().getString(R.string.tablero_oponente))
+                    .typeface(type)
+                    .textColor(Color.WHITE)
+                    .backgroundColor(ContextCompat.getColor(Juego.this, R.color.naranja))
+                    .duration(LENGTH_LONG)
+                    .icon(R.drawable.salvavida)
+                    .spinIcon()
+                    .textBold()
+                    .alpha(255)
+                    .build();
+            st.show();
+        }*/
+
+
+        //Button cerrarX = (Button) dialogContrincante.findViewById(R.id.cerrarX);
+        TextView tvTitulo = (TextView) dialogTableroContrincante.findViewById(R.id.tvTitulo);
+
+        //cerrarX.setTypeface(type);
+        tvTitulo.setTypeface(type);
+        //SI PERDI CIERRO EL TABLERO DESPUES DE UN SEGUNDO
+
+
+        //IMAGENES
+        imagenFrenteContrincante = new ImageView[25];
+        imagenAtrasContrincante = new ImageView[25];
+        //IDENTIFICO TODAS LAS IMAGENES
+        Resources res = getResources(); //if you are in an activity
+        for (int i = 1; i < 25; i++) {
+            //IMAGENES FRONTALES
+            String idNameFrente = "personaje_" + i + "_frente";
+            imagenFrenteContrincante[i] = (ImageView) dialogTableroContrincante.findViewById(res.getIdentifier(idNameFrente, "id", getPackageName()));
+            //IMAGENES TRASERAS
+            String idNameAtras = "personaje_" + i + "_atras";
+            imagenAtrasContrincante[i] = (ImageView) dialogTableroContrincante.findViewById(res.getIdentifier(idNameAtras, "id", getPackageName()));
+            //PARA QUE ESTEN TODAS DESHABILITADAS
+            imagenAtrasContrincante[i].setEnabled(false);
+            imagenFrenteContrincante[i].setEnabled(false);
+            //SI YA DIO VUELTA EL PERSONAJE POR UNA PREGUNTA ANTEIROR, QUE APAREZCA DADO VUELTA
+            if (isBackVisibleContrincante[i]) {
+                setRightOutFast[i].setTarget(imagenFrenteContrincante[i]);
+                setLeftInFast[i].setTarget(imagenAtrasContrincante[i]);
+                setRightOutFast[i].start();
+                setLeftInFast[i].start();
+            }
+        }
+
+        //DOY VUELTA LOS PERSONAJES QUE NO CUMPLEN LA CARACTERISTICA
+        int n;
+        for (int k = 0; k < listaDePersonajesATacharContrincante.size(); k++) {
+            //OBTENGO LOS NUMEROS DE PERSONAJES QUE HAY QUE DAR VUELTA
+            n = listaDePersonajesATacharContrincante.get(k);
+            if (!isBackVisibleContrincante[n]) {
+                for (int i = 0; i < 25; i++) {
+                    if (n == i) {
+                        setRightOut[n].setTarget(imagenFrenteContrincante[n]);
+                        setLeftIn[n].setTarget(imagenAtrasContrincante[n]);
+                        setRightOut[n].start();
+                        setLeftIn[n].start();
+
+                        isBackVisibleContrincante[n] = true;
+
+
+                    }
+                }
+            }
+            //PARA DETERMINAR SI REPRODUCE EL SONIDO DEL BOTON O NO
+            if (sonidos == EstadoSonido.SOUND_OFF) {
+            } else {
+                soundPool.play(sonidoCaras, 1, 1, 1, 0, 1);
+            }
+
+        }
+
+        /*if (listaDePersonajesATacharContrincante.size() == 23) {
+                     resultado=2;
+        }*/
+
+
+
+        Handler handler = new Handler();
+        handler.postDelayed(new Runnable() {
+            public void run() {
+                dialogTableroContrincante.dismiss();
+                if(resultado==2){
+                    resultado();
+                }
+            }
+        }, 2500
+        );
+
+        /*cerrarX.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                dialogContrincante.dismiss();
+                //PARA DETERMINAR SI REPRODUCE EL SONIDO DEL BOTON O NO
+                if (sonidos == EstadoSonido.SOUND_OFF) {
+                } else {
+                    soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                }
+            }
+        });*/
+
+        dialogTableroContrincante.show();
+
+    }
+
+    public void resultado() {
+        dialogResultado = new Dialog(Juego.this, R.style.PauseDialog);
+        dialogResultado.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        //QUE SE MANTENGA A PANTALLA COMPLETA
+        dialogResultado.getWindow().setFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
+        dialogResultado.setCancelable(false);
+        dialogResultado.setContentView(R.layout.dialog_resultado);
+        Display dm = getWindowManager().getDefaultDisplay();
+        final int width = dm.getWidth();
+        final int height = dm.getHeight();
+        dialogResultado.getWindow().setLayout(width, height);
+
+        TextView tvResultado = (TextView) dialogResultado.findViewById(R.id.tvResultado);
+        Button btnJugarDeNuevo = (Button) dialogResultado.findViewById(R.id.btnJugarDeNuevo);
+        Button btnContinuarVideo = (Button) dialogResultado.findViewById(R.id.btnContinuarVideo);
+        ImageView personaje = (ImageView) dialogResultado.findViewById(R.id.personaje);
+        LinearLayout linearDialog = (LinearLayout) dialogResultado.findViewById(R.id.linearDialog);
+
+
+
+        //PONGO LA CARA ADIVINADA
+        int resIdContrincante = this.getResources().getIdentifier("personaje" + nroPersonajeContrincante, "drawable", this.getPackageName());
+        int resIdJugador1 = this.getResources().getIdentifier("personaje" + nroPersonaje1, "drawable", this.getPackageName());
+
+
+        if(resultado==2){
+            tvResultado.setText(getResources().getString(R.string.perdiste));
+            personaje.setVisibility(View.GONE);
+            btnContinuarVideo.setVisibility(View.VISIBLE);
+            linearDialog.setBackgroundResource(R.drawable.button_selector_rosa);
+        }else{
+            tvResultado.setText(getResources().getString(R.string.adivinaste));
+            personaje.setImageResource(resIdContrincante);
+            linearDialog.setBackgroundResource(R.drawable.button_selector_verde);
+
+            final ConfettiView viewKonfetti = (ConfettiView) dialogResultado.findViewById(R.id.viewKonfetti);
+            viewKonfetti.burst(Color.YELLOW, Color.GREEN, Color.MAGENTA);
+        }
+
+        tvResultado.setTypeface(type);
+        btnJugarDeNuevo.setTypeface(type);
+        btnContinuarVideo.setTypeface(type);
+
+
+        btnJugarDeNuevo.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent atras = new Intent(Juego.this, Juego.class);
+                atras.putExtra("modo_de_juego", modoJuego);
+                startActivity(atras);
+                overridePendingTransition(R.anim.slide_out_back, R.anim.slide_in_back);
+                Juego.this.finish();
+
+                dialogResultado.dismiss();
+                //PARA DETERMINAR SI REPRODUCE EL SONIDO DEL BOTON O NO
+                if (sonidos == EstadoSonido.SOUND_OFF) {
+                } else {
+                    soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                }
+
+            }
+        });
+
+        dialogResultado.show();
+
+
+    }
+
+    public void dialogSalir() {
+        dialogSalir = new Dialog(Juego.this, R.style.PauseDialog);
+        dialogSalir.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        //QUE SE MANTENGA A PANTALLA COMPLETA
+        dialogSalir.getWindow().setFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
+        dialogSalir.setCancelable(false);
+        dialogSalir.setContentView(R.layout.dialog_abandonar);
+        Display dm = getWindowManager().getDefaultDisplay();
+        final int width = dm.getWidth();
+        final int height = dm.getHeight();
+        dialogSalir.getWindow().setLayout(width, height);
+
+        TextView tvSalir = (TextView) dialogSalir.findViewById(R.id.tvSalir);
+        Button btnSi = (Button) dialogSalir.findViewById(R.id.btnSi);
+        Button btnNo = (Button) dialogSalir.findViewById(R.id.btnNo);
+
+
+        tvSalir.setTypeface(type);
+        btnSi.setTypeface(type);
+        btnNo.setTypeface(type);
+
+
+        btnSi.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent atras = new Intent(Juego.this, ModosDeJuego.class);
+                atras.putExtra("modo_de_juego", modoJuego);
+                startActivity(atras);
+                overridePendingTransition(R.anim.slide_out_back, R.anim.slide_in_back);
+                Juego.this.finish();
+
+                dialogSalir.dismiss();
+                //PARA DETERMINAR SI REPRODUCE EL SONIDO DEL BOTON O NO
+                if (sonidos == EstadoSonido.SOUND_OFF) {
+                } else {
+                    soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                }
+
+            }
+        });
+
+        btnNo.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                dialogSalir.dismiss();
+                //PARA DETERMINAR SI REPRODUCE EL SONIDO DEL BOTON O NO
+                if (sonidos == EstadoSonido.SOUND_OFF) {
+                } else {
+                    soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                }
+
+            }
+        });
+
+        dialogSalir.show();
+    }
+
+    //DIALOG ADIVINAR
+    public void dialogAdivinar() {
+        dialogAdivinar = new Dialog(Juego.this, R.style.PauseDialog);
+        dialogAdivinar.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        //QUE SE MANTENGA A PANTALLA COMPLETA
+        dialogAdivinar.getWindow().setFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
+        dialogAdivinar.setCancelable(false);
+        dialogAdivinar.setContentView(R.layout.dialog_pregunta);
+        Display dm = getWindowManager().getDefaultDisplay();
+        final int width = dm.getWidth();
+        final int height = dm.getHeight();
+        dialogAdivinar.getWindow().setLayout(width, height);
+
+        TextView tvPregunta = (TextView) dialogAdivinar.findViewById(R.id.tvPregunta);
+        final ImageView personaje = (ImageView) dialogAdivinar.findViewById(R.id.personaje);
+        Button btnSi = (Button) dialogAdivinar.findViewById(R.id.btnSi);
+        Button btnNo = (Button) dialogAdivinar.findViewById(R.id.btnNo);
+        tvPregunta.setTypeface(type);
+        btnSi.setTypeface(type);
+        btnNo.setTypeface(type);
+        tvPregunta.setText(getString(R.string.deseas_adivinar));
+        personaje.setImageResource(resIdAdivinar);
+
+
+        StyleableToast st = new StyleableToast
+                .Builder(Juego.this)
+                .text(getResources().getString(R.string.respondele))
+                .typeface(type)
+                .textColor(Color.WHITE)
+                .backgroundColor(ContextCompat.getColor(Juego.this, R.color.naranja))
+                .duration(LENGTH_LONG)
+                .icon(R.drawable.salvavida)
+                .spinIcon()
+                .textBold()
+                .alpha(255)
+                .build();
+        st.show();
+
+
+        //PARA CAMBIAR EL PERSONAJE SI NO ME GUSTA
+        btnNo.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                btnAdivinar.setText(getString(R.string.adivinar));
+                btnAdivinar.setVisibility(View.VISIBLE);
+                btnBack.setVisibility(View.VISIBLE);
+                btnMonedas.setVisibility(View.VISIBLE);
+                btnOpciones.setVisibility(View.VISIBLE);
+                btnPreguntar.setVisibility(View.VISIBLE);
+                dialogAdivinar.dismiss();
+            }
+        });
+
+        btnSi.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                //AGREGO A LA LISTA LAS CARAS QUE SE VAN CLICKEANDO
+                carasClickeadas1.add(p);
+
+                if(p==nroPersonajeContrincante){
+                    resultado();
+                }
+                else{
+                    //SI NO ADIVINO, DOY VUELTA LA TARJETA
+                    setRightOut[p].setTarget(imagenFrente[p]);
+                    setLeftIn[p].setTarget(imagenAtras[p]);
+                    setRightOut[p].start();
+                    setLeftIn[p].start();
+                    isBackVisible[p] = true;
+                    //HACER CUADRO DE PERDISTE, Y QUE TENGA POSIBILIDAD DE CONTINUAR
+                    resultado=2;
+                    resultado();
+                }
+                dialogAdivinar.dismiss();
+            }
+        });
+
+        dialogAdivinar.show();
+
+    }
+
+
+    //MODO PANTALLA COMPLETA
+    //PARA QUE SE VEA PANTALLA COMPLETA
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.KITKAT) {
+            if (hasFocus) {
+                getWindow().getDecorView().
+                        setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                                | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                                | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                                | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION // hide nav bar
+                                | View.SYSTEM_UI_FLAG_FULLSCREEN // hide status bar
+                                | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
+            }
+        }
+    }
+
+
+    public void mostrarBotones(){
+        btnPreguntar.setVisibility(View.VISIBLE);
+        btnAdivinar.setVisibility(View.VISIBLE);
+        btnOpciones.setVisibility(View.VISIBLE);
+        btnBack.setVisibility(View.VISIBLE);
+        btnMonedas.setVisibility(View.VISIBLE);
+
+        btnOpciones.startAnimation(animAnticipateOvershoot);
+        btnBack.startAnimation(animAnticipateOvershoot);
+        btnAdivinar.startAnimation(animAnticipateOvershoot);
+        btnMonedas.startAnimation(animAnticipateOvershoot);
+        btnPreguntar.startAnimation(animAnticipateOvershoot);
+    }
+
+    public void mostrarBotonPreguntar(){
+        btnPreguntar.setVisibility(View.VISIBLE);
+        btnPreguntar.startAnimation(animAnticipateOvershoot);
+    }
+
+    public void ocultarBotones(){
+        btnPreguntar.setVisibility(View.INVISIBLE);
+        btnAdivinar.setVisibility(View.INVISIBLE);
+        btnOpciones.setVisibility(View.INVISIBLE);
+        btnBack.setVisibility(View.INVISIBLE);
+        btnMonedas.setVisibility(View.INVISIBLE);
+    }
+
+    @Override
+    protected void onResume() {
+        // TODO Auto-generated method stub
+        super.onResume();
+        //MUSICA
+        if (reproduciendo == 0) {
+            Intent i = new Intent(this, AudioService.class);
+            i.putExtra("action", AudioService.START);
+            AudioService.send(getApplicationContext(), i);
+        }
+
+    }
+
+    @Override
+    protected void onPause() {
+        // TODO Auto-generated method stub
+        super.onPause();
+        //MUSICA
+        if (reproduciendo == 0) {
+            Intent i = new Intent(this, AudioService.class);
+            i.putExtra("action", AudioService.PAUSE);
+            AudioService.send(getApplicationContext(), i);
+        }
+
+    }
+
+    @Override
+    public void onBackPressed() {
+        //super.onBackPressed();
+        dialogSalir();
+
+    }
+}
+

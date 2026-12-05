@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:layout_margin="25dp"
+    >
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:background="@drawable/button_selector_blanco"
+        >
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_gravity="center_horizontal"
+            >
+
+            <Button
+                android:id="@+id/btnCompartir"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/button_states_verde"
+                android:layout_marginRight="5dp"
+                android:text="@string/compartir"
+                android:textSize="20sp"
+                android:textColor="@android:color/white"/>
+
+            <Button
+                android:id="@+id/btnCalificar"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:text="@string/calificar"
+                android:background="@drawable/button_states_turquesa"
+                android:layout_marginRight="5dp"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                />
+
+            <Button
+                android:id="@+id/btnSugerencias"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:text="@string/sugerencias"
+                android:background="@drawable/button_states_naranja"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                />
+
+        </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:scrollbarThumbVertical="@drawable/custom_scroll_style">
+
+    <LinearLayout
+        android:id="@+id/linearDialog"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:layout_centerVertical="true"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentStart="true"
+        android:weightSum="1">
+
+
+
+        <TextView
+            android:id="@+id/tvInfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="?android:attr/textAppearanceLarge"
+            android:textColor="@android:color/black"
+            android:textSize="25sp"
+            android:layout_gravity="center"
+            android:gravity="center_horizontal"
+            android:padding="10dp"
+            android:text="@string/info"
+            android:layout_weight="5.12" />
+
+
+
+
+    </LinearLayout>
+    </ScrollView>
+
+        <!--<Button
+            android:id="@+id/btnAceptar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/button_states_rosa"
+            android:text="@string/aceptar"
+            android:textColor="@android:color/white"
+            android:textSize="25sp"
+            android:layout_marginBottom="5dp"
+            android:layout_gravity="center" />-->
+
+    </LinearLayout>
+
+
+    <Button
+        android:id="@+id/cerrarX"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="X"
+        android:textSize="20sp"
+        android:textColor="@color/blanco"
+        android:background="@drawable/button_states_amarillo"
+        android:textAlignment="center"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentStart="true"
+        android:layout_marginLeft="491dp"
+        android:layout_marginStart="491dp" />
+
+
+</RelativeLayout>

@@ -1,0 +1,751 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="4dp"
+    tools:context=".MainActivity"
+    android:background="@drawable/fondo"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:orientation="horizontal"
+        android:layout_weight="1"
+        >
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_margin="2dp"
+            android:layout_weight="1"
+            >
+
+            <ImageView
+                android:id="@+id/personaje_1_frente"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/personaje1"
+                android:background="@drawable/button_states_ficha_verde"
+                android:onClick="onClick"
+                />
+
+            <ImageView
+                android:id="@+id/personaje_1_atras"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_centerHorizontal="true"
+                android:alpha="0"
+                android:background="@drawable/button_states_ficha_verde"
+                android:onClick="onClick"
+                />
+
+        </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_margin="2dp"
+        android:layout_weight="1">
+
+        <ImageView
+            android:id="@+id/personaje_2_frente"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@drawable/personaje2"
+            android:background="@drawable/button_states_ficha_verde"
+            android:layout_alignParentTop="true"
+            android:layout_toRightOf="@+id/imageView"
+            android:layout_toEndOf="@+id/imageView"
+            android:onClick="onClick"/>
+
+        <ImageView
+            android:id="@+id/personaje_2_atras"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_centerHorizontal="true"
+            android:alpha="0"
+            android:background="@drawable/button_states_ficha_verde"
+            android:onClick="onClick"/>
+
+    </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_margin="2dp"
+            android:layout_weight="1">
+
+            <ImageView
+                android:id="@+id/personaje_3_frente"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/personaje3"
+                android:background="@drawable/button_states_ficha_verde"
+                android:onClick="onClick"/>
+
+            <ImageView
+                android:id="@+id/personaje_3_atras"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_centerHorizontal="true"
+                android:alpha="0"
+                android:background="@drawable/button_states_ficha_verde"
+                android:onClick="onClick"
+                />
+
+        </FrameLayout>
+
+
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_margin="2dp"
+        android:layout_weight="1">
+
+        <ImageView
+            android:id="@+id/personaje_4_frente"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@drawable/personaje4"
+            android:background="@drawable/button_states_ficha_verde"
+            android:onClick="onClick"
+            />
+
+        <ImageView
+            android:id="@+id/personaje_4_atras"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_centerHorizontal="true"
+            android:alpha="0"
+            android:background="@drawable/button_states_ficha_verde"
+            android:onClick="onClick"/>
+
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_margin="2dp"
+        android:layout_weight="1">
+
+        <ImageView
+            android:id="@+id/personaje_5_frente"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@drawable/personaje5"
+            android:background="@drawable/button_states_ficha_verde"
+            android:layout_alignParentTop="true"
+            android:layout_toRightOf="@+id/imageView"
+            android:layout_toEndOf="@+id/imageView"
+            android:onClick="onClick"/>
+
+        <ImageView
+            android:id="@+id/personaje_5_atras"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_centerHorizontal="true"
+            android:alpha="0"
+            android:background="@drawable/button_states_ficha_verde"
+            android:onClick="onClick"/>
+
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_margin="2dp"
+        android:layout_weight="1">
+
+        <ImageView
+            android:id="@+id/personaje_6_frente"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@drawable/personaje6"
+            android:background="@drawable/button_states_ficha_verde"
+            android:onClick="onClick"/>
+
+        <ImageView
+            android:id="@+id/personaje_6_atras"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_centerHorizontal="true"
+            android:alpha="0"
+            android:background="@drawable/button_states_ficha_verde"
+            android:onClick="onClick"/>
+
+    </FrameLayout>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:orientation="horizontal"
+        android:layout_weight="1">
+
+
+
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="2dp"
+            android:layout_weight="1">
+
+            <ImageView
+                android:id="@+id/personaje_7_frente"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/personaje7"
+                android:background="@drawable/button_states_ficha_verde"
+                android:onClick="onClick"/>
+
+            <ImageView
+                android:id="@+id/personaje_7_atras"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_centerHorizontal="true"
+                android:alpha="0"
+                android:background="@drawable/button_states_ficha_verde"
+                android:onClick="onClick"/>
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="2dp"
+            android:layout_weight="1">
+
+            <ImageView
+                android:id="@+id/personaje_8_frente"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/personaje8"
+                android:background="@drawable/button_states_ficha_verde"
+                android:layout_alignParentTop="true"
+                android:layout_toRightOf="@+id/imageView"
+                android:layout_toEndOf="@+id/imageView"
+                android:onClick="onClick"/>
+
+            <ImageView
+                android:id="@+id/personaje_8_atras"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_centerHorizontal="true"
+                android:alpha="0"
+                android:background="@drawable/button_states_ficha_verde"
+                android:onClick="onClick"/>
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="2dp"
+            android:layout_weight="1">
+
+            <ImageView
+                android:id="@+id/personaje_9_frente"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/personaje9"
+                android:background="@drawable/button_states_ficha_verde"
+                android:onClick="onClick"/>
+
+            <ImageView
+                android:id="@+id/personaje_9_atras"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_centerHorizontal="true"
+                android:alpha="0"
+                android:background="@drawable/button_states_ficha_verde"
+                android:onClick="onClick"/>
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="2dp"
+            android:layout_weight="1">
+
+            <ImageView
+                android:id="@+id/personaje_10_frente"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/personaje10"
+                android:background="@drawable/button_states_ficha_verde"
+                android:onClick="onClick"/>
+
+            <ImageView
+                android:id="@+id/personaje_10_atras"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_centerHorizontal="true"
+                android:alpha="0"
+                android:background="@drawable/button_states_ficha_verde"
+                android:onClick="onClick"/>
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="2dp"
+            android:layout_weight="1">
+
+            <ImageView
+                android:id="@+id/personaje_11_frente"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/personaje11"
+                android:background="@drawable/button_states_ficha_verde"
+                android:layout_alignParentTop="true"
+                android:layout_toRightOf="@+id/imageView"
+                android:layout_toEndOf="@+id/imageView"
+                android:onClick="onClick"/>
+
+            <ImageView
+                android:id="@+id/personaje_11_atras"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_centerHorizontal="true"
+                android:alpha="0"
+                android:background="@drawable/button_states_ficha_verde"
+                android:onClick="onClick"/>
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="2dp"
+            android:layout_weight="1">
+
+            <ImageView
+                android:id="@+id/personaje_12_frente"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/personaje12"
+                android:background="@drawable/button_states_ficha_verde"
+                android:onClick="onClick"/>
+
+            <ImageView
+                android:id="@+id/personaje_12_atras"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_centerHorizontal="true"
+                android:alpha="0"
+                android:background="@drawable/button_states_ficha_verde"
+                android:onClick="onClick"/>
+
+        </FrameLayout>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:orientation="horizontal"
+        android:layout_weight="1">
+
+
+
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="2dp"
+            android:layout_weight="1">
+
+            <ImageView
+                android:id="@+id/personaje_13_frente"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/personaje13"
+                android:background="@drawable/button_states_ficha_verde"
+                android:onClick="onClick"/>
+
+            <ImageView
+                android:id="@+id/personaje_13_atras"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_centerHorizontal="true"
+                android:alpha="0"
+                android:background="@drawable/button_states_ficha_verde"
+                android:onClick="onClick"/>
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="2dp"
+            android:layout_weight="1">
+
+            <ImageView
+                android:id="@+id/personaje_14_frente"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/personaje14"
+                android:background="@drawable/button_states_ficha_verde"
+                android:layout_alignParentTop="true"
+                android:layout_toRightOf="@+id/imageView"
+                android:layout_toEndOf="@+id/imageView"
+                android:onClick="onClick"/>
+
+            <ImageView
+                android:id="@+id/personaje_14_atras"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_centerHorizontal="true"
+                android:alpha="0"
+                android:background="@drawable/button_states_ficha_verde"
+                android:onClick="onClick"/>
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="2dp"
+            android:layout_weight="1">
+
+            <ImageView
+                android:id="@+id/personaje_15_frente"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/personaje15"
+                android:background="@drawable/button_states_ficha_verde"
+                android:onClick="onClick"/>
+
+            <ImageView
+                android:id="@+id/personaje_15_atras"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_centerHorizontal="true"
+                android:alpha="0"
+                android:background="@drawable/button_states_ficha_verde"
+                android:onClick="onClick"/>
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="2dp"
+            android:layout_weight="1">
+
+            <ImageView
+                android:id="@+id/personaje_16_frente"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/personaje16"
+                android:background="@drawable/button_states_ficha_verde"
+                android:onClick="onClick"/>
+
+            <ImageView
+                android:id="@+id/personaje_16_atras"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_centerHorizontal="true"
+                android:alpha="0"
+                android:background="@drawable/button_states_ficha_verde"
+                android:onClick="onClick"/>
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="2dp"
+            android:layout_weight="1">
+
+            <ImageView
+                android:id="@+id/personaje_17_frente"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/personaje17"
+                android:background="@drawable/button_states_ficha_verde"
+                android:layout_alignParentTop="true"
+                android:layout_toRightOf="@+id/imageView"
+                android:layout_toEndOf="@+id/imageView"
+                android:onClick="onClick"/>
+
+            <ImageView
+                android:id="@+id/personaje_17_atras"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_centerHorizontal="true"
+                android:alpha="0"
+                android:background="@drawable/button_states_ficha_verde"
+                android:onClick="onClick"/>
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="2dp"
+            android:layout_weight="1">
+
+            <ImageView
+                android:id="@+id/personaje_18_frente"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/personaje18"
+                android:background="@drawable/button_states_ficha_verde"
+                android:onClick="onClick"/>
+
+            <ImageView
+                android:id="@+id/personaje_18_atras"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_centerHorizontal="true"
+                android:alpha="0"
+                android:background="@drawable/button_states_ficha_verde"
+                android:onClick="onClick"/>
+
+        </FrameLayout>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:orientation="horizontal"
+        android:layout_weight="1">
+
+
+
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="2dp"
+            android:layout_weight="1">
+
+            <ImageView
+                android:id="@+id/personaje_19_frente"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/personaje19"
+                android:background="@drawable/button_states_ficha_verde"
+                android:onClick="onClick"/>
+
+            <ImageView
+                android:id="@+id/personaje_19_atras"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_centerHorizontal="true"
+                android:alpha="0"
+                android:background="@drawable/button_states_ficha_verde"
+                android:onClick="onClick"/>
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="2dp"
+            android:layout_weight="1">
+
+            <ImageView
+                android:id="@+id/personaje_20_frente"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/personaje20"
+                android:background="@drawable/button_states_ficha_verde"
+                android:layout_alignParentTop="true"
+                android:layout_toRightOf="@+id/imageView"
+                android:layout_toEndOf="@+id/imageView"
+                android:onClick="onClick"/>
+
+            <ImageView
+                android:id="@+id/personaje_20_atras"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_centerHorizontal="true"
+                android:alpha="0"
+                android:background="@drawable/button_states_ficha_verde"
+                android:onClick="onClick"/>
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="2dp"
+            android:layout_weight="1">
+
+            <ImageView
+                android:id="@+id/personaje_21_frente"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/personaje21"
+                android:background="@drawable/button_states_ficha_verde"
+                android:onClick="onClick"/>
+
+            <ImageView
+                android:id="@+id/personaje_21_atras"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_centerHorizontal="true"
+                android:alpha="0"
+                android:background="@drawable/button_states_ficha_verde"
+                android:onClick="onClick"/>
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="2dp"
+            android:layout_weight="1">
+
+            <ImageView
+                android:id="@+id/personaje_22_frente"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/personaje22"
+                android:background="@drawable/button_states_ficha_verde"
+                android:onClick="onClick"/>
+
+            <ImageView
+                android:id="@+id/personaje_22_atras"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_centerHorizontal="true"
+                android:alpha="0"
+                android:background="@drawable/button_states_ficha_verde"
+                android:onClick="onClick"/>
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="2dp"
+            android:layout_weight="1">
+
+            <ImageView
+                android:id="@+id/personaje_23_frente"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/personaje23"
+                android:background="@drawable/button_states_ficha_verde"
+                android:layout_alignParentTop="true"
+                android:layout_toRightOf="@+id/imageView"
+                android:layout_toEndOf="@+id/imageView"
+                android:onClick="onClick"/>
+
+            <ImageView
+                android:id="@+id/personaje_23_atras"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_centerHorizontal="true"
+                android:alpha="0"
+                android:background="@drawable/button_states_ficha_verde"
+                android:onClick="onClick"/>
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="2dp"
+            android:layout_weight="1">
+
+            <ImageView
+                android:id="@+id/personaje_24_frente"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/personaje24"
+                android:background="@drawable/button_states_ficha_verde"
+                android:onClick="onClick"/>
+
+            <ImageView
+                android:id="@+id/personaje_24_atras"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_centerHorizontal="true"
+                android:alpha="0"
+                android:background="@drawable/button_states_ficha_verde"
+                android:onClick="onClick"/>
+
+        </FrameLayout>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/linearBotones"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:orientation="horizontal"
+        android:layout_weight="0.8">
+
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_weight="1.5"
+            android:text="@string/opciones"
+            android:background="@drawable/button_states_verde"
+            android:layout_margin="2dp"
+            android:textSize="25sp"
+            android:src="@drawable/home"/>
+
+        <ImageButton
+            android:id="@+id/btnOpciones"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_weight="1.5"
+            android:text="@string/opciones"
+            android:background="@drawable/button_states_amarillo"
+            android:layout_margin="2dp"
+            android:textSize="25sp"
+            android:src="@drawable/settings"/>
+
+        <ImageButton
+            android:id="@+id/btnMonedas"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_weight="1.5"
+            android:text="@string/opciones"
+            android:background="@drawable/button_states_naranja"
+            android:layout_margin="2dp"
+            android:textSize="25sp"
+            android:src="@drawable/coin"/>
+
+        <Button
+            android:id="@+id/btnAdivinar"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_weight="1.2"
+            android:text="@string/adivinar"
+            android:background="@drawable/button_states_celeste"
+            android:layout_margin="2dp"
+            android:textSize="25sp"
+            android:visibility="visible"/>
+
+        <Button
+            android:id="@+id/btnPreguntar"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_weight="1.2"
+            android:text="@string/preguntar"
+            android:background="@drawable/button_states_rosa"
+            android:layout_marginBottom="2dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginLeft="4dp"
+            android:layout_marginRight="4dp"
+            android:textSize="25sp"
+            android:visibility="visible"/>
+
+
+    </LinearLayout>
+
+
+
+</LinearLayout>

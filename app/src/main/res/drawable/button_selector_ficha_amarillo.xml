@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+  <item>
+    <layer-list>
+      <item>
+        <shape android:shape="rectangle">
+          <corners android:radius="15.000000dip"/>
+          <solid android:color="@color/amarillo_oscuro"/>
+        </shape>
+      </item>
+      <item android:bottom="6.000000dip">
+        <shape>
+          <solid android:color="@color/amarillo"/>
+          <corners android:radius="15.000000dip"/>
+          <padding android:bottom="6.000000dip"/>
+        </shape>
+      </item>
+    </layer-list>
+  </item>
+</selector>

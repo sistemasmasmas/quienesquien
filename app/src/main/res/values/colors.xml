@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#3F51B5</color>
+    <color name="colorPrimaryDark">#303F9F</color>
+    <color name="colorAccent">#ff4081</color>
+
+    <color name="verde">#2ecc71</color>
+    <color name="verde_oscuro">#27ae60</color>
+    <color name="rosa">#ff5270</color>
+    <color name="turquesa">#11CBD7</color>
+    <color name="amarillo">#ffd401</color>
+    <color name="amarillo_oscuro">#ecc400</color>
+    <color name="azul_oscuro">#143441</color>
+    <color name="violeta">#A569BD</color>
+    <color name="transparente">#33FF0000</color>
+    <color name="blanco">#ecf0f1</color>
+    <color name="naranja">#FF9000</color>
+    <color name="celeste">#54ACD2</color>
+    <color name="gris">#838383</color>
+
+
+
+</resources>

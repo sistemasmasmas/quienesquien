@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:layout_margin="25dp"
+    >
+
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/recuadro_blanco"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentEnd="true"
+        android:layout_marginRight="111dp"
+        android:layout_marginEnd="111dp"
+        android:layout_marginTop="15dp">
+
+
+        <TextView
+            android:id="@+id/titulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="?android:attr/textAppearanceLarge"
+            android:textColor="@android:color/black"
+            android:textSize="25sp"
+            android:gravity="center_horizontal"
+            android:text="@string/preguntar"
+            android:layout_gravity="center_horizontal"/>
+
+
+        <ScrollView
+        android:id="@+id/cuerpo"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:scrollbarThumbVertical="@drawable/custom_scroll_style"
+        >
+
+        <LinearLayout
+            android:id="@+id/botonera"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:layout_margin="7dp"
+            android:layout_gravity="center_horizontal"
+            >
+
+            <Button
+                android:id="@+id/pregunta1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.52"
+                android:background="@drawable/button_states_rosa"
+                android:text="@string/pregunta1"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                android:layout_gravity="center_horizontal"
+                />
+
+            <Button
+                android:id="@+id/pregunta2"
+                 android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/button_states_rosa"
+                android:text="@string/pregunta2"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                android:layout_gravity="center_horizontal"/>
+
+            <Button
+                android:id="@+id/pregunta3"
+                 android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/button_states_rosa"
+                android:text="@string/pregunta3"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                android:layout_gravity="center_horizontal"/>
+
+            <Button
+                android:id="@+id/pregunta4"
+                 android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/button_states_rosa"
+                android:text="@string/pregunta4"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                android:layout_gravity="center_horizontal"/>
+
+            <Button
+                android:id="@+id/pregunta5"
+                 android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/button_states_rosa"
+                android:text="@string/pregunta5"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                android:layout_gravity="center_horizontal"/>
+
+            <Button
+                android:id="@+id/pregunta6"
+                 android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/button_states_rosa"
+                android:text="@string/pregunta6"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                android:layout_gravity="center_horizontal"/>
+
+            <Button
+                android:id="@+id/pregunta7"
+                 android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/button_states_rosa"
+                android:text="@string/pregunta7"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                android:layout_gravity="center_horizontal"/>
+
+            <Button
+                android:id="@+id/pregunta8"
+                 android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/button_states_rosa"
+                android:text="@string/pregunta8"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                android:layout_gravity="center_horizontal"/>
+
+            <Button
+                android:id="@+id/pregunta9"
+                 android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/button_states_rosa"
+                android:text="@string/pregunta9"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                android:layout_gravity="center_horizontal"/>
+
+            <Button
+                android:id="@+id/pregunta10"
+                 android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/button_states_rosa"
+                android:text="@string/pregunta10"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                android:layout_gravity="center_horizontal"/>
+
+            <Button
+                android:id="@+id/pregunta11"
+                 android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/button_states_rosa"
+                android:text="@string/pregunta11"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                android:layout_gravity="center_horizontal"/>
+
+            <Button
+                android:id="@+id/pregunta12"
+                 android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/button_states_rosa"
+                android:text="@string/pregunta12"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                android:layout_gravity="center_horizontal"/>
+
+            <Button
+                android:id="@+id/pregunta13"
+                 android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/button_states_rosa"
+                android:text="@string/pregunta13"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                android:layout_gravity="center_horizontal"/>
+
+            <Button
+                android:id="@+id/pregunta14"
+                 android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/button_states_rosa"
+                android:text="@string/pregunta14"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                android:layout_gravity="center_horizontal"/>
+
+            <Button
+                android:id="@+id/pregunta15"
+                 android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/button_states_rosa"
+                android:text="@string/pregunta15"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                android:layout_gravity="center_horizontal"/>
+
+            <Button
+                android:id="@+id/pregunta16"
+                 android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/button_states_rosa"
+                android:text="@string/pregunta16"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                android:layout_gravity="center_horizontal"/>
+
+            <Button
+                android:id="@+id/pregunta17"
+                 android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/button_states_rosa"
+                android:text="@string/pregunta17"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                android:layout_gravity="center_horizontal"/>
+
+            <Button
+                android:id="@+id/pregunta18"
+                 android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/button_states_rosa"
+                android:text="@string/pregunta18"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                android:layout_gravity="center_horizontal"/>
+
+            <Button
+                android:id="@+id/pregunta19"
+                 android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/button_states_rosa"
+                android:text="@string/pregunta19"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                android:layout_gravity="center_horizontal"/>
+
+            <Button
+                android:id="@+id/pregunta20"
+                 android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/button_states_rosa"
+                android:text="@string/pregunta20"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                android:layout_gravity="center_horizontal"/>
+
+            <Button
+                android:id="@+id/pregunta21"
+                 android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/button_states_rosa"
+                android:text="@string/pregunta21"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                android:layout_gravity="center_horizontal"/>
+
+            <Button
+                android:id="@+id/pregunta22"
+                 android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/button_states_rosa"
+                android:text="@string/pregunta22"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                android:layout_gravity="center_horizontal"/>
+
+            <Button
+                android:id="@+id/pregunta23"
+                 android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/button_states_rosa"
+                android:text="@string/pregunta23"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                android:layout_gravity="center_horizontal"/>
+
+            <Button
+                android:id="@+id/pregunta24"
+                 android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/button_states_rosa"
+                android:text="@string/pregunta24"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                android:layout_gravity="center_horizontal"/>
+
+            <Button
+                android:id="@+id/pregunta25"
+                 android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/button_states_rosa"
+                android:text="@string/pregunta25"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                android:layout_gravity="center_horizontal"/>
+
+            <Button
+                android:id="@+id/pregunta26"
+                 android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/button_states_rosa"
+                android:text="@string/pregunta26"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                android:layout_gravity="center_horizontal"/>
+
+            <Button
+                android:id="@+id/pregunta27"
+                 android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/button_states_rosa"
+                android:text="@string/pregunta27"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                android:layout_gravity="center_horizontal"/>
+
+        </LinearLayout>
+    </ScrollView>
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/cerrarX"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="X"
+        android:textSize="20sp"
+        android:textColor="@color/blanco"
+        android:background="@drawable/button_states_amarillo"
+        android:textAlignment="center"
+        android:layout_marginRight="97dp"
+        android:layout_marginEnd="97dp"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentEnd="true" />
+
+
+</RelativeLayout>

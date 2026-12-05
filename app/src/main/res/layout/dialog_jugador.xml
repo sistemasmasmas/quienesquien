@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:layout_margin="25dp"
+    >
+
+
+    <LinearLayout
+        android:gravity="center_horizontal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/recuadro_blanco"
+        android:orientation="vertical"
+        android:layout_below="@+id/tvTitulo"
+        android:layout_centerHorizontal="true">
+
+
+        <ImageView
+            android:id="@+id/personaje"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:src="@drawable/personaje2"
+            android:layout_gravity="center"
+            android:background="@drawable/button_states_ficha_verde" />
+
+        <Button
+            android:id="@+id/btnCambiar"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="@string/cambiar"
+            android:background="@drawable/button_states_naranja"
+            android:layout_marginBottom="2dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginLeft="4dp"
+            android:layout_marginRight="4dp"
+            android:textSize="20sp"
+            android:textColor="#ffffff"
+            android:layout_gravity="center_horizontal"/>
+
+        <Button
+            android:id="@+id/btnAceptar"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_weight="0.97"
+            android:text="@string/aceptar"
+            android:background="@drawable/button_states_rosa"
+            android:layout_marginBottom="2dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginLeft="4dp"
+            android:layout_marginRight="4dp"
+            android:textSize="25sp"
+            android:textColor="#ffffff"
+            android:layout_gravity="center_horizontal"/>
+
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvTitulo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_centerHorizontal="true"
+        android:layout_gravity="center"
+        android:layout_weight="1.82"
+        android:gravity="center_horizontal"
+        android:text="@string/elige_personaje"
+        android:textAppearance="?android:attr/textAppearanceLarge"
+        android:textColor="@android:color/white"
+        android:textSize="25sp"
+        android:layout_marginBottom="10dp"/>
+
+
+</RelativeLayout>

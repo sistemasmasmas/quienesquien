@@ -1,0 +1,66 @@
+<resources>
+    <string name="app_name">ChiEChi</string>
+
+    <string name="pregunta1">Sta sorridendo?</string>
+    <string name="pregunta2">Sta serio?</string>
+    <string name="pregunta3">È l\'uomo?</string>
+    <string name="pregunta4">È la donna?</string>
+    <string name="pregunta5">Hai la pelle chiara?</string>
+    <string name="pregunta6">Hai la pelle scura?</string>
+    <string name="pregunta7">Ti porti gli occhiali?</string>
+    <string name="pregunta8">Ha cappello?</string>
+    <string name="pregunta9">Hai gli occhi aperti?</string>
+    <string name="pregunta10">Hai gli occhi chiusi?</string>
+    <string name="pregunta11">Hai i capelli nero?</string>
+    <string name="pregunta12">Hai i capelli arancione?</string>
+    <string name="pregunta13">Hai i capelli giallo?</string>
+    <string name="pregunta14">Hai i capelli grigio?</string>
+    <string name="pregunta15">Hai i capelli corti?</string>
+    <string name="pregunta16">Hai i capelli lunghi?</string>
+    <string name="pregunta17">Si è calvo?</string>
+    <string name="pregunta18">Tu fai la bocca aperta?</string>
+    <string name="pregunta19">Tu fai la bocca chiuso?</string>
+    <string name="pregunta20">Hai la barba?</string>
+    <string name="pregunta21">Hai un paio di baffi?</string>
+    <string name="pregunta22">Fa il naso grosso?</string>
+    <string name="pregunta23">Fa il naso piccolo?</string>
+    <string name="pregunta24">Hai le labbra rosse?</string>
+    <string name="pregunta25">Sono i suoi denti?</string>
+    <string name="pregunta26">Hai Rulos?</string>
+
+    <string name="cambiar">CAMBIO</string>
+    <string name="aceptar">ACCETTARE</string>
+    <string name="mi_personaje">IL MIO PERSONAGGIO</string>
+    <string name="si">SI</string>
+    <string name="preguntar">Chiedere</string>
+    <string name="opciones">OPZIONI</string>
+    <string name="sonido">Suono</string>
+    <string name="on">On</string>
+    <string name="musica">MUsica</string>
+    <string name="off">Off</string>
+    <string name="no">NO</string>
+    <string name="resolver">Risolvere</string>
+    <string name="adversario">Avversario</string>
+    <string name="adivinaste">AVETE INDOVINATO!</string>
+    <string name="jugar_de_nuevo">GIOCA ANCORA</string>
+    <string name="jugador_1">Giocatore  1</string>
+    <string name="jugador_2">Giocatore 2</string>
+    <string name="perdiste">PERDISTE!</string>
+    <string name="como_jugar">¿Cómo jugar?</string>
+    <string name="como_jugar_explicacion">El objetivo del juego es adivinar qué personaje ha elegido el otro jugador</string>
+    <string name="info"><![CDATA[Programación: Pablo Villar & Sergio Crocceta \\nn Diseño: Pablo Villar \\nn Música y sonido: freesfx.co.uk/ \\nn Imagenes obtenidas de Freepik.es & flaticon.com]]></string>
+    <string name="calificar">Calificar</string>
+    <string name="sugerencias">Sugerencias</string>
+    <string name="compartir">Compartir</string>
+    <string name="compartir_juego">Estoy jugando a Adivina Quien Soy. Descargatelo ahora:</string>
+    <string name="juega_libre">Juega Libremente</string>
+    <string name="juega_amigo">Juega contra un amigo</string>
+    <string name="juega_android">Juega contra Android</string>
+    <string name="jugador2">2 JUGADORES</string>
+    <string name="adivinar">ADIVINAR</string>
+    <string name="video_continuar">Ver video y continuar</string>
+    <string name="deseas_adivinar">Deseas adivinar?</string>
+    <string name="adivina_contrincante">Éste es tu personaje?</string>
+
+    <string name="cancelar">Annulla</string>
+</resources>

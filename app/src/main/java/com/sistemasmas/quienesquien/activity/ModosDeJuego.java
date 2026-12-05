@@ -1,0 +1,801 @@
+package com.sistemasmas.quienesquien.activity;
+
+import com.sistemasmas.quienesquien.ui.StyleableToast;
+
+import android.app.Activity;
+import android.app.Dialog;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.res.Resources;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.media.AudioManager;
+import android.media.SoundPool;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.Handler;
+import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
+import androidx.appcompat.app.AppCompatActivity;
+import android.view.Display;
+import android.view.View;
+import android.view.Window;
+import android.view.WindowManager;
+import android.view.animation.Animation;
+import android.view.animation.AnimationUtils;
+import android.widget.Button;
+import android.widget.ImageButton;
+import android.widget.LinearLayout;
+import android.widget.ProgressBar;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import com.sistemasmas.quienesquien.AudioService;
+import com.sistemasmas.quienesquien.EstadoSonido;
+import com.sistemasmas.quienesquien.Preferences;
+import com.sistemasmas.quienesquien.R;
+
+
+import static android.widget.Toast.LENGTH_LONG;
+
+/**
+ * Created by Pablo on 13/1/2017.
+ */
+
+public class ModosDeJuego extends Activity {
+
+    private RadioGroup rgToggle;
+    private RadioButton rbToogleA, rbToogleB, rbToogleC;
+    private TextView tvModoJuego;
+    private Button btnJugar;
+    private ImageButton btnOpciones, btnMonedas, btnAyuda, btnInfo;
+
+    //MUSICA Y SONIDO
+    private SoundPool soundPool;
+    private int sonidoBtn;
+    private int reproduciendo;
+    private int sonidos;
+    Intent i;
+    SharedPreferences settings;
+    SharedPreferences.Editor editor;
+    private int modo=1;
+
+    //FACEBOOK
+
+    //FIREBASE LOGIN CON FACEBOOK
+    /*private FirebaseAuth firebaseAuthF;
+    private FirebaseAuth.AuthStateListener firebaseAuthListenerF;
+    private ProgressBar progressBarF;*/
+
+    //FIREBASE LOGIN CON GOOGLE
+    /*private GoogleApiClient googleApiClient;
+    private SignInButton signInButton;
+    public static final int SIGN_IN_CODE = 777;
+    private ProgressBar progressBar;*/
+
+
+    Animation animAnticipateOvershoot, animAnticipateDesdeAbajo;
+    Typeface type;
+    private Dialog dialogOpciones = null;
+    private Dialog dialogComoJugar = null;
+    private Dialog dialogInformacion = null;
+    private boolean giroAutomatico;
+
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.modos_juego);
+
+
+        rgToggle=(RadioGroup)findViewById(R.id.rgToggle);
+        rbToogleA=(RadioButton)findViewById(R.id.rbToogleA);
+        rbToogleB=(RadioButton)findViewById(R.id.rbToogleB);
+        rbToogleC=(RadioButton)findViewById(R.id.rbToogleC);
+        tvModoJuego=(TextView)findViewById(R.id.tvModoJuego);
+        btnJugar=(Button) findViewById(R.id.btnJugar);
+        btnOpciones = (ImageButton) findViewById(R.id.btnOpciones);
+        btnMonedas = (ImageButton) findViewById(R.id.btnMonedas);
+        btnAyuda = (ImageButton) findViewById(R.id.btnAyuda);
+        btnInfo = (ImageButton) findViewById(R.id.btnInfo);
+
+        final Typeface type2 = Typeface.createFromAsset(getAssets(),"Fonts/Sketch 3D.otf");
+        type = Typeface.createFromAsset(getAssets(), "Fonts/DK Harimau Dua.otf");
+        rbToogleA.setTypeface(type);
+        rbToogleB.setTypeface(type);
+        rbToogleC.setTypeface(type);
+        tvModoJuego.setTypeface(type);
+        btnJugar.setTypeface(type);
+
+        //CARGO ESTADO DE LA MUSICA Y DEL SONIDO
+        final SharedPreferences settings = getSharedPreferences(Preferences.PREFS_NAME, 0);
+        reproduciendo = settings.getInt(Preferences.PREFS_MUSICA, EstadoSonido.MUSICA_ON);
+        sonidos= settings.getInt(Preferences.PREFS_SOUND, EstadoSonido.SOUND_ON);
+        this.setVolumeControlStream(AudioManager.STREAM_MUSIC);
+
+        soundPool = new SoundPool( 5, AudioManager.STREAM_MUSIC , 0);
+        sonidoBtn = soundPool.load(getBaseContext(), R.raw.multiple_click, 0);
+
+        //CARGO EL ESTADO PARA VER SI SE DAN VUELTA AUTOMATICAMENTE O MANUALMENTE
+        giroAutomatico = settings.getBoolean(Preferences.PREFS_GIRO, false);
+
+        //AL REGRESAR DEL JUEGO, DEJO APRETADO EL RADIOBOTON QUE ESTABA
+        Intent mIntent = getIntent();
+        modo = mIntent.getIntExtra("modo_de_juego", 1);
+        if(modo==1){
+            rbToogleA.setChecked(true);
+        }else if(modo==2){
+            rbToogleB.setChecked(true);
+        }else if(modo==3){
+            rbToogleC.setChecked(true);
+        }
+
+        //FACEBOOK
+        //INICIO DE SESION
+        /*callbackManager = CallbackManager.Factory.create();
+        loginButton = (LoginButton) findViewById(R.id.loginButton);
+
+        loginButton.registerCallback(callbackManager, new FacebookCallback<LoginResult>() {
+            @Override
+            public void onSuccess(LoginResult loginResult) {
+
+                handleFacebookAccesToken(loginResult.getAccessToken());
+            }
+            @Override
+            public void onCancel() {
+                Toast.makeText(ModosDeJuego.this, "CANCELADO", Toast.LENGTH_SHORT).show();
+            }
+            @Override
+            public void onError(FacebookException error) {
+                Toast.makeText(ModosDeJuego.this, "OCURRIO ERROR", Toast.LENGTH_SHORT).show();
+            }
+        });*/
+
+        //FIREBASE LOGIN CON FACEBOOK
+
+        //para administrar la autenticacion
+        /*firebaseAuthF = FirebaseAuth.getInstance();
+        firebaseAuthListenerF = new FirebaseAuth.AuthStateListener() {
+            @Override
+            public void onAuthStateChanged(@NonNull FirebaseAuth firebaseAuthF) {
+                //se ejecuta cuando detecta algun cambio en la autenticación
+                //verifico si hay algun usuario valido
+                FirebaseUser user= firebaseAuthF.getCurrentUser();
+                if(user!=null){
+                    //inicio de sesion correcto
+                    irAModoOnline();
+                }
+            }
+        };*/
+
+        //FIREBASE LOGIN CON GOOGLE
+        /*GoogleSignInOptions gso = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+                .requestIdToken(getString(R.string.default_web_client_id))
+                .requestEmail()
+                .build();
+
+        googleApiClient = new GoogleApiClient.Builder(this)
+                .enableAutoManage(this, this)
+                .addApi(Auth.GOOGLE_SIGN_IN_API, gso)
+                .build();
+
+        signInButton = (SignInButton) findViewById(R.id.signInButton);
+
+        signInButton.setSize(SignInButton.SIZE_WIDE);
+
+        signInButton.setColorScheme(SignInButton.COLOR_DARK);
+
+        signInButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = Auth.GoogleSignInApi.getSignInIntent(googleApiClient);
+                startActivityForResult(intent, SIGN_IN_CODE);
+            }
+        });
+
+
+        firebaseAuth = FirebaseAuth.getInstance();
+        firebaseAuthListener = new FirebaseAuth.AuthStateListener() {
+            @Override
+            public void onAuthStateChanged(@NonNull FirebaseAuth firebaseAuth) {
+                FirebaseUser user = firebaseAuth.getCurrentUser();
+                if (user != null) {
+                    goMainScreen();
+                }
+            }
+        };
+
+        progressBar = (ProgressBar) findViewById(R.id.progressBar);*/
+
+
+        //ANIMACION BOTONES
+        animAnticipateDesdeAbajo = AnimationUtils.loadAnimation(getApplicationContext(), R.anim.anticipate_desdeabajo);
+        animAnticipateOvershoot= AnimationUtils.loadAnimation(getApplicationContext(), R.anim.anticipate_overshoot);
+        //btnJugar.startAnimation(animAnticipateOvershoot);
+
+        btnOpciones.startAnimation(animAnticipateDesdeAbajo);
+        btnMonedas.startAnimation(animAnticipateDesdeAbajo);
+        rgToggle.startAnimation(animAnticipateOvershoot);
+        btnInfo.startAnimation(animAnticipateDesdeAbajo);
+        btnAyuda.startAnimation(animAnticipateDesdeAbajo);
+
+        btnJugar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if(modo==1) {
+                    Intent intent = new Intent(ModosDeJuego.this, com.sistemasmas.quienesquien.activity.Juego.class);
+                    intent.putExtra("modo_de_juego", modo);
+                    startActivity(intent);
+                    overridePendingTransition(R.anim.slide_in, R.anim.slide_out);
+                    ModosDeJuego.this.finish();
+
+                }
+                else if(modo==2){
+                    Intent intent = new Intent(ModosDeJuego.this, com.sistemasmas.quienesquien.activity.JuegoLibre.class);
+                    intent.putExtra("modo_de_juego", modo);
+                    startActivity(intent);
+                    overridePendingTransition(R.anim.slide_in, R.anim.slide_out);
+                    ModosDeJuego.this.finish();
+                }
+                else if(modo==3){
+                    Intent intent = new Intent(ModosDeJuego.this, com.sistemasmas.quienesquien.activity.JuegoLibre.class);
+                    intent.putExtra("modo_de_juego", modo);
+                    startActivity(intent);
+                    overridePendingTransition(R.anim.slide_in, R.anim.slide_out);
+                    ModosDeJuego.this.finish();
+                }
+                //PARA SABER SI SE REPRODUCE EL SONIDO DEL BOTON
+                if (sonidos == EstadoSonido.SOUND_OFF) {
+                } else {
+                    soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                }
+
+            }
+        });
+
+        if(rbToogleA.isChecked()){
+            tvModoJuego.setText(getString(R.string.juega_android));
+            tvModoJuego.setTextColor(getResources().getColor(R.color.rosa));
+            modo=1;
+            /*btnJugar.setVisibility(View.VISIBLE);
+            loginButton.setVisibility(View.GONE);*/
+        }
+        else if(rbToogleB.isChecked()){
+            tvModoJuego.setText(getString(R.string.juega_amigo));
+            tvModoJuego.setTextColor(getResources().getColor(R.color.amarillo));
+            modo=2;
+            /*btnJugar.setVisibility(View.VISIBLE);
+            loginButton.setVisibility(View.GONE);*/
+        }
+        else if(rbToogleC.isChecked()){
+            tvModoJuego.setText(getString(R.string.juega_libre));
+            tvModoJuego.setTextColor(getResources().getColor(R.color.turquesa));
+            modo=3;
+            /*btnJugar.setVisibility(View.INVISIBLE);
+            loginButton.setVisibility(View.VISIBLE);*/
+        }
+
+        rbToogleA.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                tvModoJuego.setText(getString(R.string.juega_android));
+                tvModoJuego.setTextColor(getResources().getColor(R.color.rosa));
+
+                /*StyleableToast st = new StyleableToast
+                        .Builder(ModosDeJuego.this)
+                        .text("Hello world!")
+                        .textColor(Color.WHITE)
+                        .backgroundColor(ContextCompat.getColor(ModosDeJuego.this, R.color.rosa))
+                        .typeface(type)
+                        .duration(LENGTH_LONG)
+                        .build();
+                st.show();*/
+
+
+                //PARA DETERMINAR SI REPRODUCE EL SONIDO DEL BOTON O NO
+                if(sonidos== EstadoSonido.SOUND_OFF){
+                }else{
+                    soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                }
+                modo=1;
+                /*btnJugar.setVisibility(View.VISIBLE);
+                loginButton.setVisibility(View.GONE);*/
+            }
+        });
+
+        rbToogleB.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                tvModoJuego.setText(getString(R.string.juega_amigo));
+                tvModoJuego.setTextColor(getResources().getColor(R.color.amarillo));
+                //PARA DETERMINAR SI REPRODUCE EL SONIDO DEL BOTON O NO
+                if(sonidos== EstadoSonido.SOUND_OFF){
+                }else{
+                    soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                }
+                modo=2;
+                /*btnJugar.setVisibility(View.VISIBLE);
+                loginButton.setVisibility(View.GONE);*/
+            }
+        });
+
+        rbToogleC.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                tvModoJuego.setText(getString(R.string.juega_libre));
+                tvModoJuego.setTextColor(getResources().getColor(R.color.turquesa));
+                //PARA DETERMINAR SI REPRODUCE EL SONIDO DEL BOTON O NO
+                if(sonidos== EstadoSonido.SOUND_OFF){
+                }else{
+                    soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                }
+                modo=3;
+                /*btnJugar.setVisibility(View.INVISIBLE);
+                loginButton.setVisibility(View.VISIBLE);*/
+            }
+        });
+
+        btnOpciones.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                //PARA DETERMINAR SI REPRODUCE EL SONIDO DEL BOTON O NO
+                if (sonidos == EstadoSonido.SOUND_OFF) {
+                } else {
+                    soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                }
+                opciones();
+            }
+        });
+
+        btnAyuda.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                comoJugar();
+                //PARA DETERMINAR SI REPRODUCE EL SONIDO DEL BOTON O NO
+                if (sonidos == EstadoSonido.SOUND_OFF) {
+                } else {
+                    soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                }
+            }
+        });
+
+        btnInfo.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                informacion();
+                //PARA DETERMINAR SI REPRODUCE EL SONIDO DEL BOTON O NO
+                if (sonidos == EstadoSonido.SOUND_OFF) {
+                } else {
+                    soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                }
+            }
+        });
+
+
+    }
+
+    //FIREBASE LOGIN CON FACEBOOK
+    //inicio de sesion
+    /*private void handleFacebookAccesToken(AccessToken accessToken) {
+        //ya iniciado en facebook, el loginbutton lo oculto y muestro el progressbar de firebase
+        progressBar.setVisibility(View.VISIBLE);
+        loginButton.setVisibility(View.GONE);
+        AuthCredential credential = FacebookAuthProvider.getCredential(accessToken.getToken());
+        firebaseAuth.signInWithCredential(credential).addOnCompleteListener(this, new OnCompleteListener<AuthResult>() {
+            @Override
+            public void onComplete(@NonNull Task<AuthResult> task) {
+                //se ejecuta cuando termina todo el proceso de autenticación
+                if (!task.isSuccessful()) {
+                    Toast.makeText(ModosDeJuego.this, "ERROR LOGIN FIREBASE", Toast.LENGTH_SHORT).show();
+                }
+                //al terminar oculto el progressbar y muestro el loginbutton
+                progressBar.setVisibility(View.GONE);
+                loginButton.setVisibility(View.VISIBLE);
+
+            }        });
+    }*/
+
+    //FACEBOOK
+    /*@Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        callbackManager.onActivityResult(requestCode, resultCode, data);
+    }*/
+    //FACEBOOK
+    /*public void irAModoOnline(){
+        //AL INICIAR SESION VOY A LA PANTALLA ONLINE
+        Intent intent = new Intent(this, JuegoOnline.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
+        startActivity(intent);
+    }
+
+
+
+
+    private void handleSignInResult(GoogleSignInResult result) {
+        if (result.isSuccess()) {
+            firebaseAuthWithGoogle(result.getSignInAccount());
+        } else {
+            Toast.makeText(this, "No pudo iniciar sesión", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        if (requestCode == SIGN_IN_CODE) {
+            GoogleSignInResult result = Auth.GoogleSignInApi.getSignInResultFromIntent(data);
+            handleSignInResult(result);
+        }
+    }
+
+
+    private void firebaseAuthWithGoogle(GoogleSignInAccount signInAccount) {
+
+        progressBar.setVisibility(View.VISIBLE);
+        signInButton.setVisibility(View.GONE);
+
+        AuthCredential credential = GoogleAuthProvider.getCredential(signInAccount.getIdToken(), null);
+        firebaseAuth.signInWithCredential(credential).addOnCompleteListener(this, new OnCompleteListener<AuthResult>() {
+            @Override
+            public void onComplete(@NonNull Task<AuthResult> task) {
+
+                progressBar.setVisibility(View.GONE);
+                signInButton.setVisibility(View.VISIBLE);
+
+                if (!task.isSuccessful()) {
+                    Toast.makeText(getApplicationContext(), "no pudo autenticarse", Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+    }
+
+    private void goMainScreen() {
+        Intent intent = new Intent(this, JuegoLibre.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
+        startActivity(intent);
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        //FIREBASE LOGIN CON FACEBOOK
+        //empiezo a escuchar con el oyente
+        firebaseAuthF.addAuthStateListener(firebaseAuthListenerF);
+        firebaseAuth.addAuthStateListener(firebaseAuthListener);
+
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        //FIREBASE LOGIN CON GOOGLE
+        //dejo de escuchar con el oyente
+        firebaseAuth.removeAuthStateListener(firebaseAuthListener);
+        if (firebaseAuthListener != null) {
+            firebaseAuth.removeAuthStateListener(firebaseAuthListener);
+        }
+    }*/
+
+
+    public void opciones() {
+        // con este tema personalizado evitamos los bordes por defecto
+        dialogOpciones = new Dialog(ModosDeJuego.this, R.style.PauseDialog);
+        //deshabilitamos el tÃ­tulo por defecto
+        dialogOpciones.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        //QUE SE MANTENGA A PANTALLA COMPLETA
+        dialogOpciones.getWindow().setFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
+        //obligamos al usuario a pulsar los botones para cerrarlo
+        dialogOpciones.setCancelable(false);
+        //establecemos el contenido de nuestro dialog
+        dialogOpciones.setContentView(R.layout.dialog_opciones);
+
+        TextView tvSonido = (TextView) dialogOpciones.findViewById(R.id.tvSonido);
+        final Button btnSonido = (Button) dialogOpciones.findViewById(R.id.btnSonido);
+        TextView tvMusica = (TextView) dialogOpciones.findViewById(R.id.tvMusica);
+        final Button btnMusica = (Button) dialogOpciones.findViewById(R.id.btnMusica);
+        Button cerrarX = (Button) dialogOpciones.findViewById(R.id.cerrarX);
+        TextView tvGiroAutomatico = (TextView) dialogOpciones.findViewById(R.id.tvGiroAutomatico);
+        final Button btnGiroAutomatico = (Button) dialogOpciones.findViewById(R.id.btnGiroAutomatico);
+
+        tvSonido.setTypeface(type);
+        btnSonido.setTypeface(type);
+        tvMusica.setTypeface(type);
+        btnMusica.setTypeface(type);
+        cerrarX.setTypeface(type);
+        tvGiroAutomatico.setTypeface(type);
+        btnGiroAutomatico.setTypeface(type);
+
+
+        //SETEO
+        if (sonidos == 0) {
+            btnSonido.setBackgroundResource(R.drawable.button_states_verde);
+            btnSonido.setText(getString(R.string.on));
+        } else {
+            btnSonido.setBackgroundResource(R.drawable.button_states_rosa);
+            btnSonido.setText(getString(R.string.off));
+        }
+
+        if (reproduciendo == 0) {
+            btnMusica.setBackgroundResource(R.drawable.button_states_verde);
+            btnMusica.setText(getString(R.string.on));
+        } else {
+            btnMusica.setBackgroundResource(R.drawable.button_states_rosa);
+            btnMusica.setText(getString(R.string.off));
+        }
+
+        if (giroAutomatico == true) {
+            btnGiroAutomatico.setBackgroundResource(R.drawable.button_states_verde);
+            btnGiroAutomatico.setText(getString(R.string.on));
+        } else {
+            btnGiroAutomatico.setBackgroundResource(R.drawable.button_states_rosa);
+            btnGiroAutomatico.setText(getString(R.string.off));
+        }
+
+        //PARA FRENAR LA MUSICA Y GUARDAR ESTADO
+        settings = this.getApplicationContext().getSharedPreferences(Preferences.PREFS_NAME, 0);
+        editor = settings.edit();
+        i = new Intent(this, AudioService.class);
+        btnMusica.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View arg0) {
+                if (reproduciendo == 1) {
+                    i.putExtra("action", AudioService.START);
+                    AudioService.send(getApplicationContext(), i);
+                    reproduciendo = 0;
+                    btnMusica.setBackgroundResource(R.drawable.button_states_verde);
+                    btnMusica.setText(getString(R.string.on));
+                } else {
+                    i.putExtra("action", AudioService.STOP);
+                    AudioService.send(getApplicationContext(), i);
+                    reproduciendo = 1;
+                    btnMusica.setBackgroundResource(R.drawable.button_states_rosa);
+                    btnMusica.setText(getString(R.string.off));
+                }
+                editor.putInt(Preferences.PREFS_MUSICA, reproduciendo);
+                editor.commit();
+
+                //PARA DETERMINAR SI REPRODUCE EL SONIDO DEL BOTON O NO
+                if (sonidos == EstadoSonido.SOUND_OFF) {
+                } else {
+                    soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                }
+            }
+
+
+        });
+
+        //PARA SILENCIAR SONIDOS
+        btnSonido.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (sonidos == 0) {
+                    editor.putInt(Preferences.PREFS_SOUND, 1);
+                    editor.commit();
+                    sonidos = 1;
+                    btnSonido.setBackgroundResource(R.drawable.button_states_rosa);
+                    btnSonido.setText(getString(R.string.off));
+                } else {
+                    editor.putInt(Preferences.PREFS_SOUND, 0);
+                    editor.commit();
+                    sonidos = 0;
+                    btnSonido.setBackgroundResource(R.drawable.button_states_verde);
+                    btnSonido.setText(getString(R.string.on));
+                }
+
+                //PARA DETERMINAR SI REPRODUCE EL SONIDO DEL BOTON O NO
+                if (sonidos == EstadoSonido.SOUND_OFF) {
+                } else {
+                    soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                }
+
+            }
+        });
+
+        btnGiroAutomatico.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (giroAutomatico == false) {
+                    btnGiroAutomatico.setBackgroundResource(R.drawable.button_states_verde);
+                    btnGiroAutomatico.setText(getString(R.string.on));
+                    giroAutomatico=true;
+                } else {
+                    btnGiroAutomatico.setBackgroundResource(R.drawable.button_states_rosa);
+                    btnGiroAutomatico.setText(getString(R.string.off));
+                    giroAutomatico=false;
+                }
+                editor.putBoolean(Preferences.PREFS_GIRO, giroAutomatico);
+                editor.commit();
+                //PARA DETERMINAR SI REPRODUCE EL SONIDO DEL BOTON O NO
+                if (sonidos == EstadoSonido.SOUND_OFF) {
+                } else {
+                    soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                }
+            }
+        });
+
+        cerrarX.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                dialogOpciones.dismiss();
+                //PARA DETERMINAR SI REPRODUCE EL SONIDO DEL BOTON O NO
+                if (sonidos == EstadoSonido.SOUND_OFF) {
+                } else {
+                    soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                }
+            }
+        });
+        dialogOpciones.show();
+    }
+
+
+    public void comoJugar(){
+        dialogComoJugar = new Dialog(ModosDeJuego.this, R.style.PauseDialog2);
+        dialogComoJugar.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        //QUE SE MANTENGA A PANTALLA COMPLETA
+        dialogComoJugar.getWindow().setFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
+        dialogComoJugar.setCancelable(false);
+        dialogComoJugar.setContentView(R.layout.dialog_comojugar);
+        Display dm = getWindowManager().getDefaultDisplay();
+        final int width = dm.getWidth();
+        final int height = dm.getHeight();
+        dialogComoJugar.getWindow().setLayout(width, height);
+
+        TextView tvTitulo = (TextView) dialogComoJugar.findViewById(R.id.tvTitulo);
+        TextView tvComoJuego = (TextView) dialogComoJugar.findViewById(R.id.tvComoJuego);
+        Button btnAceptar = (Button) dialogComoJugar.findViewById(R.id.btnAceptar);
+
+
+        tvTitulo.setTypeface(type);
+        tvComoJuego.setTypeface(type);
+        btnAceptar.setTypeface(type);
+
+
+        btnAceptar.setOnClickListener(new View.OnClickListener() {
+                                          @Override
+                                          public void onClick(View view) {
+                                              dialogComoJugar.dismiss();
+
+                                              //PARA DETERMINAR SI REPRODUCE EL SONIDO DEL BOTON O NO
+                                              if (sonidos == EstadoSonido.SOUND_OFF) {
+                                              } else {
+                                                  soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                                              }
+
+                                          }
+                                      });
+        dialogComoJugar.show();
+    }
+
+    public void informacion(){
+        dialogInformacion = new Dialog(ModosDeJuego.this, R.style.PauseDialog2);
+        dialogInformacion.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        //QUE SE MANTENGA A PANTALLA COMPLETA
+        dialogInformacion.getWindow().setFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
+        dialogInformacion.setCancelable(false);
+        dialogInformacion.setContentView(R.layout.dialog_info);
+        Display dm = getWindowManager().getDefaultDisplay();
+        final int width = dm.getWidth();
+        final int height = dm.getHeight();
+        dialogInformacion.getWindow().setLayout(width, height);
+
+        //TextView tvTitulo = (TextView) dialogInformacion.findViewById(R.id.tvTitulo);
+        TextView tvInfo = (TextView) dialogInformacion.findViewById(R.id.tvInfo);
+        Button cerrarX = (Button) dialogInformacion.findViewById(R.id.cerrarX);
+        Button btnCompartir = (Button) dialogInformacion.findViewById(R.id.btnCompartir);
+        Button btnCalificar = (Button) dialogInformacion.findViewById(R.id.btnCalificar);
+        Button btnSugerencias = (Button) dialogInformacion.findViewById(R.id.btnSugerencias);
+
+        btnCompartir.setTypeface(type);
+        tvInfo.setTypeface(type);
+        cerrarX.setTypeface(type);
+        btnCalificar.setTypeface(type);
+        btnSugerencias.setTypeface(type);
+
+        btnCalificar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=com.sistemasmas.quienesquien")));
+            }});
+
+        btnCompartir.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent i = new Intent(Intent.ACTION_SEND);
+                i.setType("text/plain");
+                i.putExtra(Intent.EXTRA_SUBJECT, getResources().getString(R.string.app_name));
+                String texto = getResources().getString(R.string.compartir_juego) + " market://details?id=com.sistemasmas.quienesquien";
+                i.putExtra(Intent.EXTRA_TEXT, texto);
+                startActivity(Intent.createChooser(i, "choose one"));
+
+            }});
+
+        btnSugerencias.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(Intent.ACTION_SENDTO);
+                intent.setData(Uri.parse("mailto:")); // only email apps should handle this
+                intent.putExtra(Intent.EXTRA_EMAIL, new String[] {"sistemasmasmas@gmail.com"});
+                intent.putExtra(Intent.EXTRA_SUBJECT, "Sugerencias Adivina Quien Soy");
+                if (intent.resolveActivity(getPackageManager()) != null) {
+                    startActivity(intent);
+                }
+            }});
+
+
+        cerrarX.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                dialogInformacion.dismiss();
+
+                //PARA DETERMINAR SI REPRODUCE EL SONIDO DEL BOTON O NO
+                if (sonidos == EstadoSonido.SOUND_OFF) {
+                } else {
+                    soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                }
+
+            }
+        });
+        dialogInformacion.show();
+    }
+
+    //MODO PANTALLA COMPLETA
+    //PARA QUE SE VEA PANTALLA COMPLETA
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.KITKAT) {
+            if (hasFocus) {
+                getWindow().getDecorView().
+                        setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                                | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                                | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                                | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION // hide nav bar
+                                | View.SYSTEM_UI_FLAG_FULLSCREEN // hide status bar
+                                | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
+            }
+        }
+    }
+
+
+
+
+
+    @Override
+    protected void onResume() {
+        // TODO Auto-generated method stub
+        //MUSICA
+        super.onResume();
+        if(reproduciendo==0){
+            Intent i = new Intent(this, AudioService.class);
+            i.putExtra("action", AudioService.START);
+            AudioService.send(getApplicationContext(), i);
+        }
+
+    }
+
+    @Override
+    protected void onPause() {
+        // TODO Auto-generated method stub
+        //MUSICA
+        super.onPause();
+        if(reproduciendo==0){
+            Intent i = new Intent(this, AudioService.class);
+            i.putExtra("action", AudioService.PAUSE);
+            AudioService.send(getApplicationContext(), i);
+        }
+
+    }
+
+
+    /*@Override
+    public void onConnectionFailed(@NonNull ConnectionResult connectionResult) {
+
+    }*/
+}
