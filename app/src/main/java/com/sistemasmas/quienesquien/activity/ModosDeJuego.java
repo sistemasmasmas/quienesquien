@@ -756,6 +756,21 @@ public class ModosDeJuego extends Activity {
             }
         });
 
+        Button btnLogros = (Button) dialog.findViewById(R.id.btnLogros);
+        btnLogros.setTypeface(type);
+        btnLogros.setText(getString(R.string.logros) + "  " + com.sistemasmas.quienesquien.Logros.cantidadDesbloqueados(this)
+                + "/" + com.sistemasmas.quienesquien.Logros.TODOS.length);
+        btnLogros.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (sonidos != EstadoSonido.SOUND_OFF) {
+                    soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                }
+                Display d2 = getWindowManager().getDefaultDisplay();
+                com.sistemasmas.quienesquien.Logros.mostrar(ModosDeJuego.this, d2.getWidth(), d2.getHeight(), type);
+            }
+        });
+
         btnCerrar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {

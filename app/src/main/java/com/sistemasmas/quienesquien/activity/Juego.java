@@ -1,5 +1,7 @@
 package com.sistemasmas.quienesquien.activity;
 
+import com.sistemasmas.quienesquien.Logros;
+
 import com.sistemasmas.quienesquien.Monedas;
 
 import com.sistemasmas.quienesquien.ModoFichas;
@@ -181,6 +183,9 @@ public class Juego extends Activity {
     //MONEDAS Y SALVAVIDAS
     private boolean monedasEntregadas = false;
     private int monedasGanadas = 0;
+    private boolean usoSalvavidas = false;
+    private int erroresRespuesta = 0;
+    private List<Logros.Logro> logrosNuevos = new ArrayList<Logros.Logro>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -2041,6 +2046,21 @@ public class Juego extends Activity {
                 monedasGanadas += Monedas.PREMIO_SERIE;
             }
             if (monedasGanadas > 0) Monedas.sumar(this, monedasGanadas);
+            if (gano) {
+                Logros.Victoria v = new Logros.Victoria();
+                v.dificultad = dificultad;
+                v.preguntas = preguntasHechas;
+                v.segundos = (int) ((System.currentTimeMillis() - tiempoInicio) / 1000);
+                v.racha = est.racha;
+                v.ganadasTotal = est.ganadas;
+                v.erroresRespuesta = erroresRespuesta;
+                v.clasico = clasico();
+                v.usoSalvavidas = usoSalvavidas;
+                v.ganoSerie = serieDespues != null && serieDespues.terminada() && serieDespues.jugador > serieDespues.maquina;
+                v.largoSerie = serieDespues != null ? serieDespues.total : 1;
+                logrosNuevos = Logros.evaluar(this, v);
+                for (Logros.Logro l : logrosNuevos) avisarLogro(l);
+            }
         }
         String textoEst = getString(R.string.est_racha_resultado, est.racha, est.mejorRacha);
         if (gano && preguntasHechas > 0) {
@@ -2058,6 +2078,9 @@ public class Juego extends Activity {
         }
         if (monedasGanadas > 0) {
             textoEst = textoEst + "\n" + getString(R.string.monedas_ganadas, monedasGanadas, Monedas.saldo(this));
+        }
+        for (Logros.Logro l : logrosNuevos) {
+            textoEst = textoEst + "\n" + getString(R.string.logro_resultado, getString(l.titulo));
         }
         tvEstadisticas.setText(textoEst);
         tvEstadisticas.setTypeface(type);
@@ -2354,6 +2377,7 @@ public class Juego extends Activity {
             return;
         }
         // Se equivocó: tiembla su personaje y el botón, y se le explica
+        erroresRespuesta++;
         miPersonaje.startAnimation(AnimationUtils.loadAnimation(Juego.this, R.anim.shake));
         boton.startAnimation(AnimationUtils.loadAnimation(Juego.this, R.anim.shake));
         if (sonidos != EstadoSonido.SOUND_OFF) {
@@ -2369,6 +2393,16 @@ public class Juego extends Activity {
                 .typeface(type)
                 .textColor(Color.WHITE)
                 .backgroundColor(ContextCompat.getColor(Juego.this, R.color.naranja))
+                .build().show();
+    }
+
+    private void avisarLogro(Logros.Logro l) {
+        new StyleableToast.Builder(Juego.this)
+                .text(getString(R.string.logro_nuevo, getString(l.titulo), l.premio))
+                .typeface(type)
+                .textColor(Color.WHITE)
+                .backgroundColor(0xFF8E44AD)
+                .duration(LENGTH_LONG)
                 .build().show();
     }
 
@@ -2470,6 +2504,9 @@ public class Juego extends Activity {
             }, 350L * k);
         }
         historial.agregarSalvavidas(cuantos);
+        usoSalvavidas = true;
+        Logros.Logro l = Logros.desbloquear(this, "salvavidas");
+        if (l != null) avisarLogro(l);
         avisoNaranja(getString(R.string.salvavidas_usado, cuantos, Monedas.saldo(this)));
     }
 
