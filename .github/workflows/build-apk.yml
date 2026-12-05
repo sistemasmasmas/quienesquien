@@ -83,3 +83,15 @@ jobs:
         with:
           name: capturas-de-prueba
           path: capturas
+
+      - name: Subir capturas a Releases
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd capturas && zip -q ../capturas.zip * && cd ..
+          gh release delete capturas-prueba --yes --cleanup-tag || true
+          gh release create capturas-prueba capturas.zip \
+            --target "${{ github.sha }}" \
+            --title "Capturas de la prueba automática (#${{ github.run_number }})" \
+            --notes "Capturas del juego en un Android virtual." --prerelease
