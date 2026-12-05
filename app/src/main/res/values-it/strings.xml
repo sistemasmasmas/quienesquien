@@ -170,4 +170,5 @@ Costa %1$d monete.</string>
     <string name="tablero_caracteristicas">Com\'è? Segna cosa ha:</string>
     <string name="tablero_falta_foto">Scegli una foto per questo personaggio</string>
     <string name="tablero_error_foto">Impossibile aprire quella foto</string>
+    <string name="pregunta27">Ha gli orecchini?</string>
 </resources>

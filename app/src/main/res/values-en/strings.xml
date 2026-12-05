@@ -182,4 +182,5 @@ Costs %1$d coins.</string>
     <string name="tablero_caracteristicas">What is it like? Mark what it has:</string>
     <string name="tablero_falta_foto">Choose a photo for this character</string>
     <string name="tablero_error_foto">Could not open that photo</string>
+    <string name="pregunta27">Has earrings?</string>
 </resources>
