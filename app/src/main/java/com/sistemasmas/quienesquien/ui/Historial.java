@@ -49,6 +49,11 @@ public class Historial {
         items.add(new Item(esJugador, 0, idPersonaje, acerto));
     }
 
+    /** Uso del salvavidas: se muestra en tu columna. */
+    public void agregarSalvavidas(int bajados) {
+        items.add(new Item(true, -bajados, 0, true));
+    }
+
     public int cantidad() {
         return items.size();
     }
@@ -127,6 +132,15 @@ public class Historial {
         texto.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
         if (fuente != null) texto.setTypeface(fuente);
 
+        if (it.idPregunta < 0) {
+            ImageView sv = new ImageView(c);
+            sv.setImageResource(R.drawable.salvavida);
+            fila.addView(sv, new LinearLayout.LayoutParams(dp(c, 26), dp(c, 26)));
+            texto.setText(c.getString(R.string.historial_salvavidas, -it.idPregunta));
+            texto.setPadding(dp(c, 6), 0, 0, 0);
+            fila.addView(texto, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+            return fila;
+        }
         if (it.idPregunta > 0) {
             int res = c.getResources().getIdentifier("pregunta" + it.idPregunta, "string", c.getPackageName());
             texto.setText(res != 0 ? c.getString(res) : ("#" + it.idPregunta));

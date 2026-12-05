@@ -128,4 +128,16 @@
     <string name="fichas_proxima_partida">The card mode applies from the next game</string>
     <string name="fijate_si">Look again! Check your character: the answer is YES</string>
     <string name="fijate_no">Look again! Check your character: the answer is NO</string>
+    <string name="salvavidas">Lifeline</string>
+    <string name="salvavidas_texto">Flips down 3 characters that are surely NOT your opponent.
+Costs %1$d coins.</string>
+    <string name="salvavidas_usar">Use it!</string>
+    <string name="salvavidas_faltan">You need %1$d more</string>
+    <string name="monedas_saldo">You have %1$d coins</string>
+    <string name="salvavidas_usado">Lifeline! %1$d characters flipped down. %2$d coins left</string>
+    <string name="salvavidas_no_ahora">Use the lifeline on your turn, before asking or guessing</string>
+    <string name="salvavidas_no_hace_falta">No need! Only your opponent is left</string>
+    <string name="monedas_ganadas">+%1$d coins (you have %2$d)</string>
+    <string name="historial_salvavidas">Lifeline: flipped %1$d</string>
+    <string name="est_monedas">Coins</string>
 </resources>

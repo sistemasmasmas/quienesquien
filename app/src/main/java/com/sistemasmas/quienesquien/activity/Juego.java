@@ -1,5 +1,7 @@
 package com.sistemasmas.quienesquien.activity;
 
+import com.sistemasmas.quienesquien.Monedas;
+
 import com.sistemasmas.quienesquien.ModoFichas;
 
 import com.sistemasmas.quienesquien.Serie;
@@ -176,6 +178,10 @@ public class Juego extends Activity {
     private Serie serieDespues;
     private boolean serieRegistrada = false;
 
+    //MONEDAS Y SALVAVIDAS
+    private boolean monedasEntregadas = false;
+    private int monedasGanadas = 0;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -188,6 +194,16 @@ public class Juego extends Activity {
         btnOpciones = (ImageButton) findViewById(R.id.btnOpciones);
         btnBack = (ImageButton) findViewById(R.id.btnBack);
         btnMonedas = (ImageButton) findViewById(R.id.btnMonedas);
+        // SALVAVIDAS: baja 3 personajes que seguro no son (cuesta monedas)
+        findViewById(R.id.btnSalvavidas).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (sonidos != EstadoSonido.SOUND_OFF) {
+                    soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                }
+                dialogSalvavidas();
+            }
+        });
         // El botón de la moneda ahora abre el historial de preguntas
         btnMonedas.setImageResource(R.drawable.historial);
         btnMonedas.setContentDescription(getString(R.string.historial));
@@ -1115,6 +1131,7 @@ public class Juego extends Activity {
                     return;
                 }
 
+                boolean giroHizoAlgo = false;
                 //DOY VUELTA LAS TARJETAS QUE NO CUMPLEN LA CARACTERISTICA
                 for (int k = 0; k < listaDePersonajesATachar1.size(); k++) {
                     //OBTENGO LOS NUMEROS DE PERSONAJES QUE HAY QUE DAR VUELTA
@@ -1130,6 +1147,7 @@ public class Juego extends Activity {
                                     isBackVisible[q] = true;
                                 }
                             }
+                            giroHizoAlgo = true;
 
                             //AGREGO LAS QUE SE DAN VUELTAS A "CARAS CLICKEADAS"
                             carasClickeadas1.add(q);
@@ -1148,6 +1166,16 @@ public class Juego extends Activity {
                         imagenAtras[q].setEnabled(true);
                     }
 
+                }
+
+                // Si no quedó ninguna ficha por bajar (por ejemplo porque el salvavidas ya las
+                // había bajado), el juego sigue igual en vez de quedarse esperando
+                boolean quedanPorBajar = false;
+                for (int x : listaDePersonajesATachar1) {
+                    if (!isBackVisible[x]) quedanPorBajar = true;
+                }
+                if (!quedanPorBajar && !giroHizoAlgo) {
+                    compararPersonajesAtacharYdadosVuelta();
                 }
 
 
@@ -2005,6 +2033,15 @@ public class Juego extends Activity {
         } else {
             serieDespues = null;
         }
+        if (!monedasEntregadas) {
+            monedasEntregadas = true;
+            monedasGanadas = 0;
+            if (gano) monedasGanadas += Monedas.premioPartida(dificultad);
+            if (serieDespues != null && serieDespues.terminada() && serieDespues.jugador > serieDespues.maquina) {
+                monedasGanadas += Monedas.PREMIO_SERIE;
+            }
+            if (monedasGanadas > 0) Monedas.sumar(this, monedasGanadas);
+        }
         String textoEst = getString(R.string.est_racha_resultado, est.racha, est.mejorRacha);
         if (gano && preguntasHechas > 0) {
             textoEst = getString(R.string.est_preguntas_resultado, preguntasHechas) + "\n" + textoEst;
@@ -2018,6 +2055,9 @@ public class Juego extends Activity {
         }
         if (!gano) {
             textoEst = textoEst + "\n" + getString(R.string.era_este);
+        }
+        if (monedasGanadas > 0) {
+            textoEst = textoEst + "\n" + getString(R.string.monedas_ganadas, monedasGanadas, Monedas.saldo(this));
         }
         tvEstadisticas.setText(textoEst);
         tvEstadisticas.setTypeface(type);
@@ -2328,6 +2368,107 @@ public class Juego extends Activity {
                 .textColor(Color.WHITE)
                 .backgroundColor(ContextCompat.getColor(Juego.this, R.color.naranja))
                 .build().show();
+    }
+
+    // ===== SALVAVIDAS =====
+    // Personajes que se pueden bajar: levantados, sin bajar pendiente y que no son el del rival
+    private List<Integer> candidatosSalvavidas() {
+        List<Integer> c = new ArrayList<Integer>();
+        for (int i = 1; i < 25; i++) {
+            if (!isBackVisible[i] && i != nroPersonajeContrincante && !listaDePersonajesATachar1.contains(i)) {
+                c.add(i);
+            }
+        }
+        return c;
+    }
+
+    private void avisoNaranja(String texto) {
+        new StyleableToast.Builder(Juego.this)
+                .text(texto)
+                .typeface(type)
+                .textColor(Color.WHITE)
+                .backgroundColor(ContextCompat.getColor(Juego.this, R.color.naranja))
+                .icon(R.drawable.salvavida)
+                .build().show();
+    }
+
+    public void dialogSalvavidas() {
+        // Solo en tu turno (no mientras elegís a quién adivinar ni en el turno de la máquina)
+        if (adivinar || btnPreguntar.getVisibility() != View.VISIBLE || esperandoListo) {
+            avisoNaranja(getString(R.string.salvavidas_no_ahora));
+            return;
+        }
+        if (candidatosSalvavidas().isEmpty()) {
+            avisoNaranja(getString(R.string.salvavidas_no_hace_falta));
+            return;
+        }
+        final Dialog d = new Dialog(Juego.this, R.style.PauseDialog2);
+        d.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        d.getWindow().setFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
+        d.setCancelable(true);
+        d.setContentView(R.layout.dialog_salvavidas);
+        Display dm = getWindowManager().getDefaultDisplay();
+        d.getWindow().setLayout(dm.getWidth(), dm.getHeight());
+
+        TextView titulo = (TextView) d.findViewById(R.id.tvTituloSalvavidas);
+        TextView texto = (TextView) d.findViewById(R.id.tvTextoSalvavidas);
+        TextView saldo = (TextView) d.findViewById(R.id.tvSaldoSalvavidas);
+        Button no = (Button) d.findViewById(R.id.btnNoSalvavidas);
+        Button si = (Button) d.findViewById(R.id.btnSiSalvavidas);
+        for (TextView t : new TextView[]{titulo, texto, saldo, no, si}) t.setTypeface(type);
+        texto.setText(getString(R.string.salvavidas_texto, Monedas.COSTO_SALVAVIDAS));
+        final int tengo = Monedas.saldo(this);
+        saldo.setText(getString(R.string.monedas_saldo, tengo));
+        if (tengo < Monedas.COSTO_SALVAVIDAS) {
+            si.setEnabled(false);
+            si.setAlpha(0.5f);
+            si.setText(getString(R.string.salvavidas_faltan, Monedas.COSTO_SALVAVIDAS - tengo));
+        }
+        no.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                d.dismiss();
+            }
+        });
+        si.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                d.dismiss();
+                if (Monedas.gastar(Juego.this, Monedas.COSTO_SALVAVIDAS)) {
+                    usarSalvavidas();
+                }
+            }
+        });
+        d.show();
+    }
+
+    private void usarSalvavidas() {
+        List<Integer> c = candidatosSalvavidas();
+        java.util.Collections.shuffle(c);
+        int cuantos = Math.min(3, c.size());
+        for (int k = 0; k < cuantos; k++) {
+            final int n = c.get(k);
+            PersonajesFiltrados r = personajeService.tacharPersonajeValidoAlResolverMal(n);
+            if (r != null) personajesFiltrados1 = r;
+            if (!listaDePersonajesATachar1.contains(n)) listaDePersonajesATachar1.add(n);
+            listaDePersonajesValidos1.remove(Integer.valueOf(n));
+            if (!carasClickeadas1.contains(n)) carasClickeadas1.add(n);
+            isBackVisible[n] = true;
+            new Handler().postDelayed(new Runnable() {
+                public void run() {
+                    setRightOut[n].setTarget(imagenFrente[n]);
+                    setLeftIn[n].setTarget(imagenAtras[n]);
+                    setRightOut[n].start();
+                    setLeftIn[n].start();
+                    if (sonidos != EstadoSonido.SOUND_OFF) {
+                        soundPool.play(sonidoCaras, 1, 1, 1, 0, 1);
+                    }
+                }
+            }, 350L * k);
+        }
+        historial.agregarSalvavidas(cuantos);
+        avisoNaranja(getString(R.string.salvavidas_usado, cuantos, Monedas.saldo(this)));
     }
 
     // ===== MODO CLASICO =====

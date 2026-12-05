@@ -724,6 +724,8 @@ public class ModosDeJuego extends Activity {
 
         titulo.setTypeface(type);
         subtitulo.setTypeface(type);
+        subtitulo.setText(getString(R.string.estadisticas_subtitulo) + "   ·   "
+                + getString(R.string.monedas_saldo, com.sistemasmas.quienesquien.Monedas.saldo(this)));
         btnReiniciar.setTypeface(type);
         btnCerrar.setTypeface(type);
         for (TextView t : cajas) t.setTypeface(type);

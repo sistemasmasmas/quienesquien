@@ -116,4 +116,16 @@
     <string name="fichas_proxima_partida">La modalità tessere si applica dalla prossima partita</string>
     <string name="fijate_si">Guarda bene! Osserva il tuo personaggio: la risposta è SÌ</string>
     <string name="fijate_no">Guarda bene! Osserva il tuo personaggio: la risposta è NO</string>
+    <string name="salvavidas">Salvagente</string>
+    <string name="salvavidas_texto">Abbassa 3 personaggi che sicuramente NON sono il tuo avversario.
+Costa %1$d monete.</string>
+    <string name="salvavidas_usar">Usa!</string>
+    <string name="salvavidas_faltan">Ti mancano %1$d</string>
+    <string name="monedas_saldo">Hai %1$d monete</string>
+    <string name="salvavidas_usado">Salvagente! Abbassati %1$d personaggi. Ti restano %2$d monete</string>
+    <string name="salvavidas_no_ahora">Il salvagente si usa nel tuo turno, prima di chiedere o indovinare</string>
+    <string name="salvavidas_no_hace_falta">Non serve! Resta solo il tuo avversario</string>
+    <string name="monedas_ganadas">+%1$d monete (ne hai %2$d)</string>
+    <string name="historial_salvavidas">Salvagente: abbassati %1$d</string>
+    <string name="est_monedas">Monete</string>
 </resources>
