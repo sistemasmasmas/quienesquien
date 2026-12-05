@@ -124,6 +124,7 @@
     <string name="fichas_manual">Manual</string>
     <string name="fichas_clasico">Clásico</string>
     <string name="fichas_clasico_ayuda">Modo Clásico: bajás y levantás las fichas que quieras, como en el juego de mesa. ¡Nadie te corrige!</string>
-    <string name="clasico_primera">Bajá las fichas que quieras (tocá de nuevo para levantarlas)</string>
+    <string name="clasico_primera">Bajá las fichas que quieras y tocá ¡LISTO! cuando termines</string>
     <string name="clasico_bajaste_rival">¡Ojo! Habías bajado a tu rival por error</string>
+    <string name="listo">¡LISTO!</string>
 </resources>

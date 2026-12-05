@@ -119,6 +119,7 @@
     <string name="fichas_manual">Manual</string>
     <string name="fichas_clasico">Classic</string>
     <string name="fichas_clasico_ayuda">Classic mode: flip any card you want, like the board game. Nobody corrects you!</string>
-    <string name="clasico_primera">Flip down any cards you want (tap again to lift them)</string>
+    <string name="clasico_primera">Flip down the cards you want and tap DONE! when you finish</string>
     <string name="clasico_bajaste_rival">Careful! You had flipped down your opponent by mistake</string>
+    <string name="listo">DONE!</string>
 </resources>

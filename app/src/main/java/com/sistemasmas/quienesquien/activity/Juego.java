@@ -327,6 +327,10 @@ public class Juego extends Activity {
                 } else {
                     soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
                 }
+                if (esperandoListo) {
+                    terminarFichasClasico();
+                    return;
+                }
                 preguntar();
 
 
@@ -2277,12 +2281,17 @@ public class Juego extends Activity {
         }
     }
 
-    // Después de tu respuesta, le toca a la máquina (podés seguir bajando fichas mientras)
+    // Después de tu respuesta bajás las fichas tranquilo; la máquina juega cuando tocás "¡LISTO!"
+    private boolean esperandoListo = false;
+
     private void programarTurnoMaquinaClasico() {
-        int espera = 2500;
+        esperandoListo = true;
+        btnPreguntar.setText(getString(R.string.listo));
+        btnPreguntar.setBackgroundResource(R.drawable.button_states_verde);
+        btnPreguntar.setVisibility(View.VISIBLE);
+        btnAdivinar.setVisibility(View.INVISIBLE);
         if (!avisoClasicoMostrado) {
             avisoClasicoMostrado = true;
-            espera = 4500;
             new StyleableToast.Builder(Juego.this)
                     .text(getString(R.string.clasico_primera))
                     .typeface(type)
@@ -2292,13 +2301,22 @@ public class Juego extends Activity {
                     .icon(R.drawable.salvavida)
                     .build().show();
         }
+    }
+
+    private void terminarFichasClasico() {
+        esperandoListo = false;
+        btnPreguntar.setText(getString(R.string.preguntar));
+        btnPreguntar.setBackgroundResource(R.drawable.button_states_rosa);
+        // Durante el turno de la máquina no se puede preguntar ni adivinar
+        btnPreguntar.setVisibility(View.INVISIBLE);
+        btnAdivinar.setVisibility(View.INVISIBLE);
         new Handler().postDelayed(new Runnable() {
             public void run() {
                 if (!isFinishing() && resultado != 2) {
                     adivinarOPreguntarContrincante();
                 }
             }
-        }, espera);
+        }, 600);
     }
 
     // Marcador de la serie arriba del tablero: "Vos 1 – 0 Máquina" y número de partida
