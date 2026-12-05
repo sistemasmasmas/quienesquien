@@ -1251,7 +1251,6 @@ public class Juego extends Activity {
         tvGiroAutomatico.setTypeface(type);
         btnGiroAutomatico.setTypeface(type);
         dialogOpciones.findViewById(R.id.relativeSerie).setVisibility(View.GONE);
-        dialogOpciones.findViewById(R.id.relativeGiroAutomatico).setVisibility(View.GONE);
         MaquinaIA.configurarBoton(this, (Button) dialogOpciones.findViewById(R.id.btnDificultad),
                 (TextView) dialogOpciones.findViewById(R.id.tvDificultad), type, new Runnable() {
                     @Override
@@ -1405,6 +1404,29 @@ public class Juego extends Activity {
                 if (sonidos == EstadoSonido.SOUND_OFF) {
                 } else {
                     soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                }
+            }
+        });
+        // "Bajar fichas": Automático/Manual se aplican al instante; si entra o sale el Clásico, desde la próxima partida
+        ModoFichas.configurarBoton(this, btnGiroAutomatico, tvGiroAutomatico, type, new Runnable() {
+            @Override
+            public void run() {
+                if (sonidos != EstadoSonido.SOUND_OFF) {
+                    soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                }
+                int nuevo = ModoFichas.get(Juego.this);
+                if (nuevo == ModoFichas.CLASICO || modoFichas == ModoFichas.CLASICO) {
+                    if (nuevo != modoFichas) {
+                        new StyleableToast.Builder(Juego.this)
+                                .text(getString(R.string.fichas_proxima_partida))
+                                .typeface(type)
+                                .textColor(Color.WHITE)
+                                .backgroundColor(ContextCompat.getColor(Juego.this, R.color.naranja))
+                                .build().show();
+                    }
+                } else {
+                    modoFichas = nuevo;
+                    giroAutomatico = nuevo == ModoFichas.AUTOMATICO;
                 }
             }
         });
@@ -2265,6 +2287,7 @@ public class Juego extends Activity {
             soundPool.play(sonidoCaras, 1, 1, 1, 0, 1);
         }
         final int res = getResources().getIdentifier("personaje" + nroPersonaje1, "drawable", getPackageName());
+        resId = res; // la imagen de tu personaje que se usa en el resto de la partida
         float d = getResources().getDisplayMetrics().density;
         imagen.animate().translationX(-direccion * 40 * d).alpha(0f).setDuration(110)
                 .withEndAction(new Runnable() {

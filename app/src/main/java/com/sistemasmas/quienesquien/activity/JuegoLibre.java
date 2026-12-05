@@ -449,7 +449,9 @@ public class JuegoLibre extends Activity {
                 if (id < 1) id = 24;
                 if (id > 24) id = 1;
                 personaje1 = personajeService.buscarPersonaje(id);
-                personaje.setImageResource(getResources().getIdentifier("personaje" + id, "drawable", getPackageName()));
+                nroPersonaje1 = id;
+                resId = getResources().getIdentifier("personaje" + id, "drawable", getPackageName());
+                personaje.setImageResource(resId);
             }
         };
         dialogJugador.findViewById(R.id.btnAnterior).setOnClickListener(flechas);

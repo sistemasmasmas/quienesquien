@@ -70,6 +70,13 @@ def visibles(prefijo):
     return [n for n in nodos() if n.get("resource-id", "").startswith(f"{PKG}:id/{prefijo}")]
 
 
+def reabrir():
+    adb("shell", "am", "force-stop", PKG)
+    time.sleep(1)
+    adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1")
+    time.sleep(6)
+
+
 def main():
     adb("install", "-r", APK, check=True)
     adb("logcat", "-c")
@@ -80,14 +87,12 @@ def main():
     if tocar(id_="btnMonedas"):  # trofeo = estadísticas
         time.sleep(2)
         captura("02_estadisticas")
-        tocar(id_="btnCerrarEstadisticas") or adb("shell", "input", "keyevent", "4")
-        time.sleep(1)
+        reabrir()
 
     if tocar(id_="btnOpciones"):
         time.sleep(2)
         captura("03_opciones")
-        tocar(id_="cerrarX") or adb("shell", "input", "keyevent", "4")
-        time.sleep(1)
+        reabrir()
 
     tocar(id_="btnJugar")
     time.sleep(5)

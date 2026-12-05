@@ -2,15 +2,24 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:layout_margin="25dp"
+    android:layout_margin="6dp"
     >
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerVertical="true"
+        android:layout_marginLeft="20dp"
+        android:layout_marginRight="20dp"
+        android:layout_marginTop="14dp"
+        android:layout_marginBottom="6dp"
+        android:fadeScrollbars="false">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@drawable/recuadro_blanco"
-        android:orientation="vertical"
-        android:layout_margin="20dp">
+        android:orientation="vertical">
 
 
 
@@ -29,7 +38,7 @@
                 android:layout_height="wrap_content"
                 android:textAppearance="?android:attr/textAppearanceLarge"
                 android:textColor="@android:color/black"
-                android:textSize="20sp"
+                android:textSize="18sp"
                 android:gravity="left"
                 android:text="@string/sonido"/>
 
@@ -40,7 +49,7 @@
                 android:background="@drawable/button_states_verde"
                 android:text="@string/on"
                 android:textColor="@android:color/white"
-                android:textSize="20sp"
+                android:textSize="18sp"
                 android:layout_gravity="end"
                 android:layout_alignParentRight="true"
                 android:layout_alignParentEnd="true"
@@ -62,7 +71,7 @@
                 android:layout_height="wrap_content"
                 android:textAppearance="?android:attr/textAppearanceLarge"
                 android:textColor="@android:color/black"
-                android:textSize="20sp"
+                android:textSize="18sp"
                 android:gravity="left"
                 android:text="@string/musica"/>
 
@@ -73,7 +82,7 @@
                 android:background="@drawable/button_states_verde"
                 android:text="@string/on"
                 android:textColor="@android:color/white"
-                android:textSize="20sp"
+                android:textSize="18sp"
                 android:layout_gravity="end"
                 android:layout_alignParentRight="true"
                 android:layout_alignParentEnd="true" />
@@ -94,7 +103,7 @@
                 android:layout_centerVertical="true"
                 android:textAppearance="?android:attr/textAppearanceLarge"
                 android:textColor="@android:color/black"
-                android:textSize="20sp"
+                android:textSize="18sp"
                 android:text="@string/dificultad"/>
 
             <Button
@@ -105,7 +114,7 @@
                 android:background="@drawable/button_states_turquesa"
                 android:text="@string/dificultad_normal"
                 android:textColor="@android:color/white"
-                android:textSize="20sp"
+                android:textSize="18sp"
                 android:layout_alignParentRight="true"
                 android:layout_alignParentEnd="true"/>
 
@@ -125,7 +134,7 @@
                 android:layout_centerVertical="true"
                 android:textAppearance="?android:attr/textAppearanceLarge"
                 android:textColor="@android:color/black"
-                android:textSize="20sp"
+                android:textSize="18sp"
                 android:text="@string/serie_titulo"/>
 
             <Button
@@ -136,7 +145,7 @@
                 android:background="@drawable/button_states_violeta"
                 android:text="@string/serie_unica"
                 android:textColor="@android:color/white"
-                android:textSize="20sp"
+                android:textSize="18sp"
                 android:layout_alignParentRight="true"
                 android:layout_alignParentEnd="true"/>
 
@@ -157,7 +166,7 @@
                 android:layout_height="wrap_content"
                 android:textAppearance="?android:attr/textAppearanceLarge"
                 android:textColor="@android:color/black"
-                android:textSize="20sp"
+                android:textSize="18sp"
                 android:gravity="left"
                 android:text="@string/giro_automatico"/>
 
@@ -168,7 +177,7 @@
                 android:background="@drawable/button_states_verde"
                 android:text="@string/on"
                 android:textColor="@android:color/white"
-                android:textSize="20sp"
+                android:textSize="18sp"
                 android:layout_gravity="end"
                 android:layout_alignParentRight="true"
                 android:layout_alignParentEnd="true"
@@ -182,13 +191,14 @@
 
 
     </LinearLayout>
+    </ScrollView>
 
     <Button
         android:id="@+id/cerrarX"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="X"
-        android:textSize="20sp"
+        android:textSize="18sp"
         android:textColor="@color/blanco"
         android:background="@drawable/button_states_amarillo"
         android:textAlignment="center"

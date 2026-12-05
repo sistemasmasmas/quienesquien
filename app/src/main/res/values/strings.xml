@@ -130,4 +130,5 @@
     <string name="era_este">Tu rival era:</string>
     <string name="anterior">Anterior</string>
     <string name="siguiente">Siguiente</string>
+    <string name="fichas_proxima_partida">El modo de fichas se aplica desde la próxima partida</string>
 </resources>
