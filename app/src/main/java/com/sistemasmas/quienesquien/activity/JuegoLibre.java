@@ -91,10 +91,6 @@ public class JuegoLibre extends Activity {
 
 
     //FIREBASE LOGIN GOOGLE
-    private ImageView photoImageView;
-    private TextView nameTextView;
-    private TextView emailTextView;
-    private TextView idTextView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -102,10 +98,6 @@ public class JuegoLibre extends Activity {
         setContentView(R.layout.juego_libre);
 
         //FIREBASE LOGIN GOOGLE
-        photoImageView = (ImageView) findViewById(R.id.photoImageView);
-        nameTextView = (TextView) findViewById(R.id.nameTextView);
-        emailTextView = (TextView) findViewById(R.id.emailTextView);
-        idTextView = (TextView) findViewById(R.id.idTextView);
 
         /*GoogleSignInOptions gso = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
                 .requestEmail()
