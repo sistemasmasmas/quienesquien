@@ -667,6 +667,15 @@ public class ModosDeJuego extends Activity {
                 }
             }
         });
+        com.sistemasmas.quienesquien.ModoFichas.configurarBoton(this, btnGiroAutomatico, tvGiroAutomatico, type,
+                new Runnable() {
+                    @Override
+                    public void run() {
+                        if (sonidos != EstadoSonido.SOUND_OFF) {
+                            soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                        }
+                    }
+                });
         dialogOpciones.show();
     }
 

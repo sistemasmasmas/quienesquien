@@ -102,4 +102,11 @@
     <string name="serie_nueva">NUOVA SERIE</string>
     <string name="est_series_jugadas">Serie giocate</string>
     <string name="est_series_ganadas">Serie vinte</string>
+    <string name="fichas_titulo">Abbassa tessere</string>
+    <string name="fichas_automatico">Automatico</string>
+    <string name="fichas_manual">Manuale</string>
+    <string name="fichas_clasico">Classico</string>
+    <string name="fichas_clasico_ayuda">Modalità classica: abbassi e alzi le tessere che vuoi, come nel gioco da tavolo. Nessuno ti corregge!</string>
+    <string name="clasico_primera">Abbassa le tessere che vuoi (tocca di nuovo per alzarle)</string>
+    <string name="clasico_bajaste_rival">Attenzione! Avevi abbassato il tuo avversario per errore</string>
 </resources>

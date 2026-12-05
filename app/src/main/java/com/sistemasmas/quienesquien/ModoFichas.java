@@ -1,0 +1,72 @@
+package com.sistemasmas.quienesquien;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+
+/**
+ * Cómo se bajan las fichas después de cada respuesta:
+ *
+ * AUTOMATICO: se bajan solas.
+ * MANUAL:     las bajás vos, pero el juego solo te deja tocar las que corresponden.
+ * CLASICO:    como en el juego de mesa: bajás (o levantás) la que quieras y nadie te corrige.
+ */
+public final class ModoFichas {
+
+    public static final int AUTOMATICO = 0, MANUAL = 1, CLASICO = 2;
+    private static final String PREF = "modo_fichas";
+
+    private static final int[] TEXTOS = {R.string.fichas_automatico, R.string.fichas_manual, R.string.fichas_clasico};
+    private static final int[] FONDOS = {R.drawable.button_states_verde, R.drawable.button_states_turquesa,
+            R.drawable.button_states_rosa};
+
+    private ModoFichas() { }
+
+    public static int get(Context c) {
+        SharedPreferences p = c.getSharedPreferences(Preferences.PREFS_NAME, 0);
+        if (p.contains(PREF)) return p.getInt(PREF, MANUAL);
+        // Compatibilidad con la opción vieja "giro automático"
+        return p.getBoolean(Preferences.PREFS_GIRO, false) ? AUTOMATICO : MANUAL;
+    }
+
+    public static void set(Context c, int modo) {
+        c.getSharedPreferences(Preferences.PREFS_NAME, 0).edit()
+                .putInt(PREF, modo)
+                .putBoolean(Preferences.PREFS_GIRO, modo == AUTOMATICO)
+                .apply();
+    }
+
+    /** Fila "Bajar fichas" de Opciones: cada toque cambia Automático → Manual → Clásico. */
+    public static void configurarBoton(final Context c, final android.widget.Button boton,
+                                       android.widget.TextView etiqueta, android.graphics.Typeface fuente,
+                                       final Runnable alTocar) {
+        if (boton == null) return;
+        if (etiqueta != null) {
+            etiqueta.setText(c.getString(R.string.fichas_titulo));
+            if (fuente != null) etiqueta.setTypeface(fuente);
+        }
+        if (fuente != null) boton.setTypeface(fuente);
+        pintar(c, boton, get(c));
+        boton.setOnClickListener(new android.view.View.OnClickListener() {
+            @Override
+            public void onClick(android.view.View v) {
+                int m = (get(c) + 1) % 3;
+                set(c, m);
+                pintar(c, boton, m);
+                boton.setScaleX(0.8f);
+                boton.setScaleY(0.8f);
+                boton.animate().scaleX(1f).scaleY(1f).setDuration(250)
+                        .setInterpolator(new android.view.animation.OvershootInterpolator()).start();
+                if (m == CLASICO) {
+                    android.widget.Toast.makeText(c, c.getString(R.string.fichas_clasico_ayuda),
+                            android.widget.Toast.LENGTH_LONG).show();
+                }
+                if (alTocar != null) alTocar.run();
+            }
+        });
+    }
+
+    private static void pintar(Context c, android.widget.Button b, int m) {
+        b.setText(c.getString(TEXTOS[m]));
+        b.setBackgroundResource(FONDOS[m]);
+    }
+}

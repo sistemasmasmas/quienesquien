@@ -1,5 +1,7 @@
 package com.sistemasmas.quienesquien.activity;
 
+import com.sistemasmas.quienesquien.ModoFichas;
+
 import com.sistemasmas.quienesquien.Serie;
 
 import com.sistemasmas.quienesquien.ui.Historial;
@@ -153,6 +155,7 @@ public class Juego extends Activity {
     ArrayList<Integer> list = new ArrayList<Integer>();
 
     private boolean giroAutomatico;
+    private int modoFichas = ModoFichas.MANUAL;
     private int resultado = 0;
     private int[] array1, array2;
     private boolean empiezaJ1=true;
@@ -221,7 +224,8 @@ public class Juego extends Activity {
         tiempoInicio = System.currentTimeMillis();
         dificultad = MaquinaIA.getDificultad(this);
         //CARGO EL ESTADO PARA VER SI SE DAN VUELTA AUTOMATICAMENTE O MANUALMENTE
-        giroAutomatico = settings.getBoolean(Preferences.PREFS_GIRO, false);
+        modoFichas = ModoFichas.get(this);
+        giroAutomatico = modoFichas == ModoFichas.AUTOMATICO;
         //CARGO EL ESTADO PARA VER QUIEN EMPIEZA
         empiezaJ1=settings.getBoolean(Preferences.PREFS_EMPIEZA, true);
 
@@ -346,6 +350,12 @@ public class Juego extends Activity {
                             imagenAtras[q].setEnabled(true);
                             imagenFrente[q].setEnabled(true);
                         }
+                        if (clasico()) {
+                            for (int i = 1; i < 25; i++) {
+                                imagenAtras[i].setEnabled(!isBackVisible[i]);
+                                imagenFrente[i].setEnabled(!isBackVisible[i]);
+                            }
+                        }
 
                     }else{
                         {
@@ -359,6 +369,9 @@ public class Juego extends Activity {
                                 q = listaDePersonajesValidos1.get(i);
                                 imagenAtras[q].setEnabled(false);
                                 imagenFrente[q].setEnabled(false);
+                            }
+                            if (clasico()) {
+                                habilitarFichasClasico();
                             }
                         }
                     }
@@ -627,6 +640,10 @@ public class Juego extends Activity {
         }
         //SI HAGO CLICK EN LOS PERSONAJES CUANDO PREGUNTO (NO CUANDO QUIERO ADIVINAR)
 
+        if(adivinar==false && clasico()){
+            voltearFichaClasico(p);
+            return;
+        }
         if(adivinar==false){
         //PARA DAR VUELTA LA FICHA
         if (!isBackVisible[p]) {
@@ -1084,6 +1101,13 @@ public class Juego extends Activity {
                     soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
                 }
 
+                //MODO CLASICO: NO SE BAJAN SOLAS NI SE CORRIGE; DESPUES JUEGA LA MAQUINA
+                if (clasico()) {
+                    habilitarFichasClasico();
+                    programarTurnoMaquinaClasico();
+                    return;
+                }
+
                 //DOY VUELTA LAS TARJETAS QUE NO CUMPLEN LA CARACTERISTICA
                 for (int k = 0; k < listaDePersonajesATachar1.size(); k++) {
                     //OBTENGO LOS NUMEROS DE PERSONAJES QUE HAY QUE DAR VUELTA
@@ -1220,6 +1244,7 @@ public class Juego extends Activity {
         tvGiroAutomatico.setTypeface(type);
         btnGiroAutomatico.setTypeface(type);
         dialogOpciones.findViewById(R.id.relativeSerie).setVisibility(View.GONE);
+        dialogOpciones.findViewById(R.id.relativeGiroAutomatico).setVisibility(View.GONE);
         MaquinaIA.configurarBoton(this, (Button) dialogOpciones.findViewById(R.id.btnDificultad),
                 (TextView) dialogOpciones.findViewById(R.id.tvDificultad), type, new Runnable() {
                     @Override
@@ -1957,6 +1982,10 @@ public class Juego extends Activity {
         if (serieDespues != null) {
             textoEst = getString(R.string.serie_marcador, serieDespues.jugador, serieDespues.maquina) + "\n" + textoEst;
         }
+        if (clasico() && nroPersonajeContrincante > 0 && nroPersonajeContrincante < 25
+                && isBackVisible[nroPersonajeContrincante]) {
+            textoEst = textoEst + "\n" + getString(R.string.clasico_bajaste_rival);
+        }
         tvEstadisticas.setText(textoEst);
         tvEstadisticas.setTypeface(type);
         tvRecord.setTypeface(type);
@@ -2144,6 +2173,9 @@ public class Juego extends Activity {
                 btnMonedas.setVisibility(View.VISIBLE);
                 btnOpciones.setVisibility(View.VISIBLE);
                 btnPreguntar.setVisibility(View.VISIBLE);
+                if (clasico()) {
+                    habilitarFichasClasico();
+                }
                 dialogAdivinar.dismiss();
             }
         });
@@ -2210,6 +2242,65 @@ public class Juego extends Activity {
         btnPreguntar.startAnimation(animAnticipateOvershoot);
     }
 
+    // ===== MODO CLASICO =====
+    private boolean clasico() {
+        return modoFichas == ModoFichas.CLASICO;
+    }
+
+    private boolean avisoClasicoMostrado = false;
+
+    // Todas las fichas se pueden tocar (para bajarlas o levantarlas)
+    private void habilitarFichasClasico() {
+        for (int i = 1; i < 25; i++) {
+            imagenAtras[i].setEnabled(true);
+            imagenFrente[i].setEnabled(true);
+        }
+    }
+
+    // Baja la ficha si está levantada, o la levanta si estaba bajada
+    private void voltearFichaClasico(int n) {
+        if (n < 1 || n > 24) return;
+        if (setRightOut[n].isRunning() || setLeftIn[n].isRunning()) return;
+        if (!isBackVisible[n]) {
+            setRightOut[n].setTarget(imagenFrente[n]);
+            setLeftIn[n].setTarget(imagenAtras[n]);
+            isBackVisible[n] = true;
+        } else {
+            setRightOut[n].setTarget(imagenAtras[n]);
+            setLeftIn[n].setTarget(imagenFrente[n]);
+            isBackVisible[n] = false;
+        }
+        setRightOut[n].start();
+        setLeftIn[n].start();
+        if (sonidos != EstadoSonido.SOUND_OFF) {
+            soundPool.play(sonidoCaras, 1, 1, 1, 0, 1);
+        }
+    }
+
+    // Después de tu respuesta, le toca a la máquina (podés seguir bajando fichas mientras)
+    private void programarTurnoMaquinaClasico() {
+        int espera = 2500;
+        if (!avisoClasicoMostrado) {
+            avisoClasicoMostrado = true;
+            espera = 4500;
+            new StyleableToast.Builder(Juego.this)
+                    .text(getString(R.string.clasico_primera))
+                    .typeface(type)
+                    .textColor(Color.WHITE)
+                    .backgroundColor(ContextCompat.getColor(Juego.this, R.color.naranja))
+                    .duration(LENGTH_LONG)
+                    .icon(R.drawable.salvavida)
+                    .build().show();
+        }
+        new Handler().postDelayed(new Runnable() {
+            public void run() {
+                if (!isFinishing() && resultado != 2) {
+                    adivinarOPreguntarContrincante();
+                }
+            }
+        }, espera);
+    }
+
     // Marcador de la serie arriba del tablero: "Vos 1 – 0 Máquina" y número de partida
     private void mostrarMarcadorSerie() {
         if (serie == null || !serie.esSerie()) return;
@@ -2234,6 +2325,15 @@ public class Juego extends Activity {
         tv.setTranslationY(-60 * d);
         tv.animate().translationY(0).setStartDelay(600).setDuration(500)
                 .setInterpolator(new android.view.animation.OvershootInterpolator()).start();
+        // Para no tapar las caras de arriba, se va solo a los 5 segundos
+        final TextView marcador = tv;
+        tv.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                marcador.animate().alpha(0f).translationY(-60 * getResources().getDisplayMetrics().density)
+                        .setDuration(500).start();
+            }
+        }, 5000);
     }
 
     // Vuelve el turno al jugador: botones visibles y "Adivinar" en su estado normal.
@@ -2249,6 +2349,9 @@ public class Juego extends Activity {
         }
         adivinar = false;
         btnAdivinar.setText(getString(R.string.adivinar));
+        if (clasico()) {
+            habilitarFichasClasico();
+        }
         if (btnPreguntar.getVisibility() != View.VISIBLE || btnAdivinar.getVisibility() != View.VISIBLE) {
             mostrarBotones();
         }

@@ -321,8 +321,7 @@ public class PersonajeDaoImpl implements PersonajeDao{
         return caracteristicasIsaac;
     }
     private Caracteristicas caracteristicasJanice(){
-        Caracteristicas caracteristicasJanice = new Caracteristicas(14, false, true, false, true, true, false, false, false, true, false, false, false,
-                false, true, false, true, false, false, true, false, false, false, true, true, false, false, true);
+        Caracteristicas caracteristicasJanice = new Caracteristicas(14,false,true,false,true,true,false,false,false,true,false,false,false,false,true,true,false,false,false,true,false,false,false,true,true,false,false,true);
         return caracteristicasJanice;
     }
     private Caracteristicas caracteristicasJustin(){

@@ -114,4 +114,11 @@
     <string name="serie_nueva">NEW SERIES</string>
     <string name="est_series_jugadas">Series played</string>
     <string name="est_series_ganadas">Series won</string>
+    <string name="fichas_titulo">Flip cards</string>
+    <string name="fichas_automatico">Automatic</string>
+    <string name="fichas_manual">Manual</string>
+    <string name="fichas_clasico">Classic</string>
+    <string name="fichas_clasico_ayuda">Classic mode: flip any card you want, like the board game. Nobody corrects you!</string>
+    <string name="clasico_primera">Flip down any cards you want (tap again to lift them)</string>
+    <string name="clasico_bajaste_rival">Careful! You had flipped down your opponent by mistake</string>
 </resources>
