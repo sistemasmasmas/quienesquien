@@ -97,7 +97,7 @@
     <string name="nuevo_record">¡NUEVO RÉCORD!</string>
     <string name="reiniciar_confirmar">Tocá de nuevo para borrar todo</string>
     <string name="reiniciado">Estadísticas borradas</string>
-    <string name="dificultad">Dificultad de la máquina</string>
+    <string name="dificultad">Dificultad</string>
     <string name="dificultad_facil">Fácil</string>
     <string name="dificultad_normal">Normal</string>
     <string name="dificultad_dificil">Difícil</string>

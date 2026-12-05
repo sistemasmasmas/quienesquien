@@ -92,7 +92,7 @@
     <string name="nuevo_record">NEW RECORD!</string>
     <string name="reiniciar_confirmar">Tap again to erase everything</string>
     <string name="reiniciado">Statistics erased</string>
-    <string name="dificultad">Machine difficulty</string>
+    <string name="dificultad">Difficulty</string>
     <string name="dificultad_facil">Easy</string>
     <string name="dificultad_normal">Normal</string>
     <string name="dificultad_dificil">Hard</string>

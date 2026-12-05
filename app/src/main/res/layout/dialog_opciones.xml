@@ -37,12 +37,19 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_centerVertical="true"
+                android:layout_marginLeft="10dp"
                 android:textColor="@android:color/black"
                 android:textSize="18sp"
                 android:gravity="left"
                 android:text="@string/sonido"/>
 
             <Button
+                android:minHeight="0dp"
+                android:paddingTop="4dp"
+                android:paddingBottom="6dp"
+                android:paddingLeft="16dp"
+                android:paddingRight="16dp"
                 android:id="@+id/btnSonido"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -70,12 +77,19 @@
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
                 android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_centerVertical="true"
+                android:layout_marginLeft="10dp"
                 android:textColor="@android:color/black"
                 android:textSize="18sp"
                 android:gravity="left"
                 android:text="@string/musica"/>
 
             <Button
+                android:minHeight="0dp"
+                android:paddingTop="4dp"
+                android:paddingBottom="6dp"
+                android:paddingLeft="16dp"
+                android:paddingRight="16dp"
                 android:id="@+id/btnMusica"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -102,11 +116,18 @@
                 android:layout_height="wrap_content"
                 android:layout_centerVertical="true"
                 android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_centerVertical="true"
+                android:layout_marginLeft="10dp"
                 android:textColor="@android:color/black"
                 android:textSize="18sp"
                 android:text="@string/dificultad"/>
 
             <Button
+                android:minHeight="0dp"
+                android:paddingTop="4dp"
+                android:paddingBottom="6dp"
+                android:paddingLeft="16dp"
+                android:paddingRight="16dp"
                 android:id="@+id/btnDificultad"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -133,11 +154,18 @@
                 android:layout_height="wrap_content"
                 android:layout_centerVertical="true"
                 android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_centerVertical="true"
+                android:layout_marginLeft="10dp"
                 android:textColor="@android:color/black"
                 android:textSize="18sp"
                 android:text="@string/serie_titulo"/>
 
             <Button
+                android:minHeight="0dp"
+                android:paddingTop="4dp"
+                android:paddingBottom="6dp"
+                android:paddingLeft="16dp"
+                android:paddingRight="16dp"
                 android:id="@+id/btnSerie"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -165,12 +193,19 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_centerVertical="true"
+                android:layout_marginLeft="10dp"
                 android:textColor="@android:color/black"
                 android:textSize="18sp"
                 android:gravity="left"
                 android:text="@string/giro_automatico"/>
 
             <Button
+                android:minHeight="0dp"
+                android:paddingTop="4dp"
+                android:paddingBottom="6dp"
+                android:paddingLeft="16dp"
+                android:paddingRight="16dp"
                 android:id="@+id/btnGiroAutomatico"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
