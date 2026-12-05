@@ -444,6 +444,7 @@ public class Juego extends Activity {
             @Override
             public void onClick(View view) {
                 personaje1 = personajeService.personajeRandom();
+                nroPersonaje1 = personaje1.getId();
                 int nroPersonaje = personaje1.getId();
                 resId = getApplicationContext().getResources().getIdentifier("personaje" + nroPersonaje, "drawable", getApplicationContext().getPackageName());
                 personaje.setImageResource(resId);
@@ -1402,6 +1403,12 @@ public class Juego extends Activity {
         btnSi.setTypeface(type);
         btnNo.setTypeface(type);
 
+        if (personajeContrincanteService.getPersonajesValidos() == null
+                || personajeContrincanteService.getPersonajesValidos().isEmpty()) {
+            dialogAdivinaContrincante = null;
+            dialogPreguntaContrincante();
+            return;
+        }
         final Personaje personajeRandomAAdivinar = personajeContrincanteService.personajeRandomAAdivinar();
         int idImagen = this.getResources().getIdentifier("personaje" + personajeRandomAAdivinar.getId(), "drawable", this.getPackageName());
         //PONGO LA FOTO DEL PERSONAJE A ADIVINAR X EL CONTRINCANTE
@@ -1413,11 +1420,12 @@ public class Juego extends Activity {
         btnNo.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if(personajeRandomAAdivinar==personaje1){
+                if(personajeRandomAAdivinar.getId()==personaje1.getId()){
                     resultado=2;
                     resultado();
                 } else {
                     maquinaFallo(personajeRandomAAdivinar);
+                    turnoJugador();
                 }
                 dialogAdivinaContrincante.dismiss();
             }
@@ -1427,11 +1435,12 @@ public class Juego extends Activity {
         btnSi.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if(personajeRandomAAdivinar==personaje1){
+                if(personajeRandomAAdivinar.getId()==personaje1.getId()){
                     resultado=2;
                     resultado();
                 } else {
                     maquinaFallo(personajeRandomAAdivinar);
+                    turnoJugador();
                 }
                 dialogAdivinaContrincante.dismiss();
             }
@@ -1839,6 +1848,8 @@ public class Juego extends Activity {
                 dialogTableroContrincante.dismiss();
                 if(resultado==2){
                     resultado();
+                } else {
+                    turnoJugador();
                 }
             }
         }, 2500
@@ -2135,6 +2146,24 @@ public class Juego extends Activity {
         btnAdivinar.startAnimation(animAnticipateOvershoot);
         btnMonedas.startAnimation(animAnticipateOvershoot);
         btnPreguntar.startAnimation(animAnticipateOvershoot);
+    }
+
+    // Vuelve el turno al jugador: botones visibles y "Adivinar" en su estado normal.
+    public void turnoJugador(){
+        if (resultado == 2 || isFinishing()) return;
+        if (adivinar && listaDePersonajesValidos1 != null) {
+            // Salir del modo "elegí a quién adivinar" si había quedado activo
+            for (int i = 0; i < listaDePersonajesValidos1.size(); i++) {
+                int n = listaDePersonajesValidos1.get(i);
+                imagenAtras[n].setEnabled(false);
+                imagenFrente[n].setEnabled(false);
+            }
+        }
+        adivinar = false;
+        btnAdivinar.setText(getString(R.string.adivinar));
+        if (btnPreguntar.getVisibility() != View.VISIBLE || btnAdivinar.getVisibility() != View.VISIBLE) {
+            mostrarBotones();
+        }
     }
 
     public void mostrarBotonPreguntar(){
