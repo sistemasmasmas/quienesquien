@@ -481,16 +481,19 @@ public class Juego extends Activity {
         personajeContrincante = personajeContrincanteService.personajeRandom();
         nroPersonajeContrincante = personajeContrincante.getId();
 
-        //PARA CAMBIAR MI PERSONAJE SI NO ME GUSTA
-        btnCambiar.setOnClickListener(new View.OnClickListener() {
+        //FLECHAS PARA RECORRER LOS PERSONAJES (EMPIEZA EN UNO AL AZAR)
+        ImageButton btnAnterior = (ImageButton) dialogJugador.findViewById(R.id.btnAnterior);
+        ImageButton btnSiguiente = (ImageButton) dialogJugador.findViewById(R.id.btnSiguiente);
+        btnAnterior.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                personaje1 = personajeService.personajeRandom();
-                nroPersonaje1 = personaje1.getId();
-                int nroPersonaje = personaje1.getId();
-                resId = getApplicationContext().getResources().getIdentifier("personaje" + nroPersonaje, "drawable", getApplicationContext().getPackageName());
-                personaje.setImageResource(resId);
-
+                cambiarPersonajeElegido(personaje, -1);
+            }
+        });
+        btnSiguiente.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                cambiarPersonajeElegido(personaje, +1);
             }
         });
 
@@ -1990,6 +1993,9 @@ public class Juego extends Activity {
                 && isBackVisible[nroPersonajeContrincante]) {
             textoEst = textoEst + "\n" + getString(R.string.clasico_bajaste_rival);
         }
+        if (!gano) {
+            textoEst = textoEst + "\n" + getString(R.string.era_este);
+        }
         tvEstadisticas.setText(textoEst);
         tvEstadisticas.setTypeface(type);
         tvRecord.setTypeface(type);
@@ -2010,7 +2016,9 @@ public class Juego extends Activity {
 
         if(resultado==2){
             tvResultado.setText(getResources().getString(R.string.perdiste));
-            personaje.setVisibility(View.GONE);
+            // Mostrar quién era el personaje de la máquina
+            personaje.setImageResource(resIdContrincante);
+            personaje.setVisibility(View.VISIBLE);
             btnContinuarVideo.setVisibility(View.VISIBLE);
             linearDialog.setBackgroundResource(R.drawable.button_selector_rosa);
         }else{
@@ -2244,6 +2252,29 @@ public class Juego extends Activity {
         btnAdivinar.startAnimation(animAnticipateOvershoot);
         btnMonedas.startAnimation(animAnticipateOvershoot);
         btnPreguntar.startAnimation(animAnticipateOvershoot);
+    }
+
+    // Pasa al personaje anterior (-1) o siguiente (+1) en la pantalla de elegir personaje
+    private void cambiarPersonajeElegido(final ImageView imagen, final int direccion) {
+        int id = personaje1.getId() + direccion;
+        if (id < 1) id = 24;
+        if (id > 24) id = 1;
+        personaje1 = personajeService.buscarPersonaje(id);
+        nroPersonaje1 = personaje1.getId();
+        if (sonidos != EstadoSonido.SOUND_OFF) {
+            soundPool.play(sonidoCaras, 1, 1, 1, 0, 1);
+        }
+        final int res = getResources().getIdentifier("personaje" + nroPersonaje1, "drawable", getPackageName());
+        float d = getResources().getDisplayMetrics().density;
+        imagen.animate().translationX(-direccion * 40 * d).alpha(0f).setDuration(110)
+                .withEndAction(new Runnable() {
+                    @Override
+                    public void run() {
+                        imagen.setImageResource(res);
+                        imagen.setTranslationX(direccion * 40 * getResources().getDisplayMetrics().density);
+                        imagen.animate().translationX(0).alpha(1f).setDuration(150).start();
+                    }
+                }).start();
     }
 
     // ===== MODO CLASICO =====

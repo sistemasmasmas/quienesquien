@@ -127,4 +127,7 @@
     <string name="clasico_primera">Bajá las fichas que quieras y tocá ¡LISTO! cuando termines</string>
     <string name="clasico_bajaste_rival">¡Ojo! Habías bajado a tu rival por error</string>
     <string name="listo">¡LISTO!</string>
+    <string name="era_este">Tu rival era:</string>
+    <string name="anterior">Anterior</string>
+    <string name="siguiente">Siguiente</string>
 </resources>

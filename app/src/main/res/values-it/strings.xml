@@ -110,4 +110,7 @@
     <string name="clasico_primera">Abbassa le tessere che vuoi e tocca FATTO! quando hai finito</string>
     <string name="clasico_bajaste_rival">Attenzione! Avevi abbassato il tuo avversario per errore</string>
     <string name="listo">FATTO!</string>
+    <string name="era_este">Il tuo avversario era:</string>
+    <string name="anterior">Precedente</string>
+    <string name="siguiente">Successivo</string>
 </resources>

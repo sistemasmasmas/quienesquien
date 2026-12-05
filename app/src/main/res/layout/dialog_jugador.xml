@@ -17,44 +17,62 @@
         android:layout_centerHorizontal="true">
 
 
-        <ImageView
-            android:id="@+id/personaje"
-            android:layout_width="100dp"
-            android:layout_height="100dp"
-            android:src="@drawable/personaje2"
-            android:layout_gravity="center"
-            android:background="@drawable/button_states_ficha_verde" />
+        <!-- ◀  personaje  ▶ -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="6dp"
+            android:paddingRight="6dp"
+            android:paddingTop="6dp">
 
+            <ImageButton
+                android:id="@+id/btnAnterior"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginRight="8dp"
+                android:background="@drawable/button_states_naranja"
+                android:contentDescription="@string/anterior"
+                android:src="@drawable/flecha_izq" />
+
+            <ImageView
+                android:id="@+id/personaje"
+                android:layout_width="110dp"
+                android:layout_height="110dp"
+                android:background="@drawable/button_states_ficha_verde"
+                android:src="@drawable/personaje2" />
+
+            <ImageButton
+                android:id="@+id/btnSiguiente"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginLeft="8dp"
+                android:background="@drawable/button_states_naranja"
+                android:contentDescription="@string/siguiente"
+                android:src="@drawable/flecha_der" />
+        </LinearLayout>
+
+        <!-- Ya no se usa: las flechas reemplazan a "Cambiar" -->
         <Button
             android:id="@+id/btnCambiar"
             android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:text="@string/cambiar"
-            android:background="@drawable/button_states_naranja"
-            android:layout_marginBottom="2dp"
-            android:layout_marginTop="4dp"
-            android:layout_marginLeft="4dp"
-            android:layout_marginRight="4dp"
-            android:textSize="20sp"
-            android:textColor="#ffffff"
-            android:layout_gravity="center_horizontal"/>
+            android:layout_height="wrap_content"
+            android:visibility="gone" />
 
         <Button
             android:id="@+id/btnAceptar"
             android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            android:layout_weight="0.97"
+            android:layout_height="wrap_content"
             android:text="@string/aceptar"
             android:background="@drawable/button_states_rosa"
-            android:layout_marginBottom="2dp"
-            android:layout_marginTop="4dp"
-            android:layout_marginLeft="4dp"
-            android:layout_marginRight="4dp"
+            android:paddingLeft="20dp"
+            android:paddingRight="20dp"
+            android:layout_marginBottom="6dp"
+            android:layout_marginTop="8dp"
             android:textSize="25sp"
             android:textColor="#ffffff"
             android:layout_gravity="center_horizontal"/>
-
 
     </LinearLayout>
 

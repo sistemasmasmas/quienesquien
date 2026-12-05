@@ -122,4 +122,7 @@
     <string name="clasico_primera">Flip down the cards you want and tap DONE! when you finish</string>
     <string name="clasico_bajaste_rival">Careful! You had flipped down your opponent by mistake</string>
     <string name="listo">DONE!</string>
+    <string name="era_este">Your opponent was:</string>
+    <string name="anterior">Previous</string>
+    <string name="siguiente">Next</string>
 </resources>

@@ -440,6 +440,21 @@ public class JuegoLibre extends Activity {
             }
         });
 
+        //FLECHAS PARA RECORRER LOS PERSONAJES
+        View.OnClickListener flechas = new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                int dir = view.getId() == R.id.btnAnterior ? -1 : 1;
+                int id = personaje1.getId() + dir;
+                if (id < 1) id = 24;
+                if (id > 24) id = 1;
+                personaje1 = personajeService.buscarPersonaje(id);
+                personaje.setImageResource(getResources().getIdentifier("personaje" + id, "drawable", getPackageName()));
+            }
+        };
+        dialogJugador.findViewById(R.id.btnAnterior).setOnClickListener(flechas);
+        dialogJugador.findViewById(R.id.btnSiguiente).setOnClickListener(flechas);
+
         btnAceptar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
