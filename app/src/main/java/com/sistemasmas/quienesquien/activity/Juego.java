@@ -1,5 +1,7 @@
 package com.sistemasmas.quienesquien.activity;
 
+import com.sistemasmas.quienesquien.ui.Historial;
+
 import com.sistemasmas.quienesquien.service.MaquinaIA;
 
 import com.sistemasmas.quienesquien.ui.ConfettiView;
@@ -162,6 +164,7 @@ public class Juego extends Activity {
     private boolean partidaRegistrada = false;
     private int sonidoGanar, sonidoPerder;
     private int dificultad = MaquinaIA.NORMAL;
+    private final Historial historial = new Historial();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -175,6 +178,19 @@ public class Juego extends Activity {
         btnOpciones = (ImageButton) findViewById(R.id.btnOpciones);
         btnBack = (ImageButton) findViewById(R.id.btnBack);
         btnMonedas = (ImageButton) findViewById(R.id.btnMonedas);
+        // El botón de la moneda ahora abre el historial de preguntas
+        btnMonedas.setImageResource(R.drawable.historial);
+        btnMonedas.setContentDescription(getString(R.string.historial));
+        btnMonedas.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (sonidos != EstadoSonido.SOUND_OFF) {
+                    soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                }
+                Display dm = getWindowManager().getDefaultDisplay();
+                historial.mostrar(Juego.this, dm.getWidth(), dm.getHeight(), type, null);
+            }
+        });
         linearBotones = (LinearLayout) findViewById(R.id.linearBotones);
 
         //FUENTE
@@ -989,6 +1005,7 @@ public class Juego extends Activity {
         }
 
 
+        historial.agregarPregunta(true, preguntaSeleccionada, cumpleCaracteristica);
         dialogPreguntar.dismiss();
         //MUESTRO LA RESPUESTA
         respuesta();
@@ -1367,6 +1384,7 @@ public class Juego extends Activity {
 
     // La máquina adivinó mal: tacha a ese personaje para no repetirlo.
     private void maquinaFallo(Personaje p) {
+        historial.agregarIntento(false, p.getId(), false);
         personajeContrincanteService.tacharPersonajeValidoAlResolverMal(p.getId());
         if (!listaDePersonajesATacharContrincante.contains(p.getId())) {
             listaDePersonajesATacharContrincante.add(p.getId());
@@ -1488,6 +1506,8 @@ public class Juego extends Activity {
         }
         String textoPreguntaContrincante = preguntaContrincante.getPregunta();
         preguntaSeleccionadaContrincante = preguntaContrincante.getId();
+        historial.agregarPregunta(false, preguntaSeleccionadaContrincante,
+                MaquinaIA.cumple(personaje1, preguntaSeleccionadaContrincante));
         tvPregunta.setText(textoPreguntaContrincante);
 
         switch (preguntaSeleccionadaContrincante) {

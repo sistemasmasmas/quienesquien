@@ -102,4 +102,10 @@
     <string name="dificultad_normal">Normal</string>
     <string name="dificultad_dificil">Difícil</string>
     <string name="maquina_fallo">¡La máquina se equivocó! Ese no era tu personaje.</string>
+    <string name="historial">Historial</string>
+    <string name="historial_vacio">Todavía no hubo preguntas</string>
+    <string name="historial_vos">Tus preguntas</string>
+    <string name="historial_maquina">Preguntas de la máquina</string>
+    <string name="historial_cerrar">Volver</string>
+    <string name="historial_intento">¿Es este?</string>
 </resources>

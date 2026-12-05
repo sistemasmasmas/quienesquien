@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""
+Prueba automática del juego en un Android virtual (la corre GitHub Actions).
+
+Instala el APK, abre el juego, toca algunos botones y guarda capturas de pantalla
+en la carpeta indicada, junto con cualquier error (crash) que aparezca en el log.
+
+Uso: python3 probar.py QuienEsQuien.apk carpeta_capturas
+"""
+import os
+import re
+import subprocess
+import sys
+import time
+import xml.etree.ElementTree as ET
+
+PKG = "com.sistemasmas.quienesquien"
+APK, OUT = sys.argv[1], sys.argv[2]
+os.makedirs(OUT, exist_ok=True)
+pasos = []
+
+
+def adb(*args, check=False, capture=True):
+    r = subprocess.run(["adb", *args], capture_output=capture, text=True, timeout=120)
+    if check and r.returncode != 0:
+        raise RuntimeError(r.stderr)
+    return r.stdout if capture else ""
+
+
+def captura(nombre):
+    ruta = os.path.join(OUT, nombre + ".png")
+    with open(ruta, "wb") as f:
+        f.write(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True, timeout=60).stdout)
+    pasos.append("📸 " + nombre)
+
+
+def nodos():
+    adb("shell", "uiautomator", "dump", "/sdcard/ui.xml")
+    xml = adb("shell", "cat", "/sdcard/ui.xml")
+    try:
+        return list(ET.fromstring(xml[xml.find("<"):]).iter("node"))
+    except Exception:
+        return []
+
+
+def centro(n):
+    a, b, c, d = map(int, re.findall(r"\d+", n.get("bounds", "[0,0][0,0]")))
+    return (a + c) // 2, (b + d) // 2
+
+
+def tocar(id_=None, texto=None, intentos=4):
+    """Toca un elemento por resource-id o por texto/descripción. Devuelve True si lo encontró."""
+    for _ in range(intentos):
+        for n in nodos():
+            rid = n.get("resource-id", "")
+            txt = (n.get("text", "") + " " + n.get("content-desc", "")).strip()
+            if (id_ and rid == f"{PKG}:id/{id_}") or (texto and re.search(texto, txt, re.I)):
+                if n.get("bounds") in (None, "[0,0][0,0]"):
+                    continue
+                x, y = centro(n)
+                adb("shell", "input", "tap", str(x), str(y))
+                pasos.append(f"👆 {id_ or texto}")
+                return True
+        time.sleep(1.5)
+    pasos.append(f"❌ no encontré {id_ or texto}")
+    return False
+
+
+def visibles(prefijo):
+    return [n for n in nodos() if n.get("resource-id", "").startswith(f"{PKG}:id/{prefijo}")]
+
+
+def main():
+    adb("install", "-r", APK, check=True)
+    adb("logcat", "-c")
+    adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1")
+    time.sleep(8)
+    captura("01_menu")
+
+    if tocar(id_="btnMonedas"):  # trofeo = estadísticas
+        time.sleep(2)
+        captura("02_estadisticas")
+        tocar(id_="btnCerrarEstadisticas") or adb("shell", "input", "keyevent", "4")
+        time.sleep(1)
+
+    if tocar(id_="btnOpciones"):
+        time.sleep(2)
+        captura("03_opciones")
+        tocar(id_="cerrarX") or adb("shell", "input", "keyevent", "4")
+        time.sleep(1)
+
+    tocar(id_="btnJugar")
+    time.sleep(5)
+    captura("04_elegir_personaje")
+    tocar(id_="btnAceptar")
+    time.sleep(3)
+    captura("05_tablero")
+
+    for ronda in range(1, 4):
+        if not tocar(id_="btnPreguntar"):
+            break
+        time.sleep(2)
+        captura(f"06_r{ronda}_preguntas")
+        preguntas = [n for n in visibles("pregunta") if re.fullmatch(rf"{PKG}:id/pregunta\d+", n.get("resource-id", ""))]
+        if not preguntas:
+            pasos.append("❌ no hay preguntas visibles")
+            break
+        x, y = centro(preguntas[0])
+        adb("shell", "input", "tap", str(x), str(y))
+        time.sleep(2)
+        captura(f"07_r{ronda}_respuesta")
+        tocar(id_="btnAceptar")
+        time.sleep(14)  # giro de fichas + turno de la máquina
+        captura(f"08_r{ronda}_turno_maquina")
+        if tocar(id_="btnSi", intentos=2) or tocar(id_="btnNo", intentos=1):
+            time.sleep(5)
+        captura(f"09_r{ronda}_vuelve_turno")
+
+    if tocar(id_="btnMonedas"):  # en la partida = historial
+        time.sleep(2)
+        captura("10_historial")
+
+
+try:
+    main()
+except Exception as e:  # la prueba nunca debe frenar la compilación
+    pasos.append(f"⚠️ error en la prueba: {e}")
+
+log = adb("logcat", "-d")
+crashes = re.findall(r"FATAL EXCEPTION.*?(?=\n\S+\s+\d+\s+\d+ [VDIWEF] (?!AndroidRuntime))", log, re.S)
+with open(os.path.join(OUT, "resultado.txt"), "w") as f:
+    f.write("\n".join(pasos) + "\n\n")
+    if crashes or "FATAL EXCEPTION" in log:
+        f.write("💥 HUBO UN CIERRE INESPERADO:\n\n")
+        lines = [l for l in log.splitlines() if "AndroidRuntime" in l]
+        f.write("\n".join(lines[:80]))
+    else:
+        f.write("✅ Sin cierres inesperados\n")
+print(open(os.path.join(OUT, "resultado.txt")).read())
