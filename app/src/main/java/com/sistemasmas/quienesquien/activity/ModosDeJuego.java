@@ -237,11 +237,7 @@ public class ModosDeJuego extends Activity {
 
                 }
                 else if(modo==2){
-                    Intent intent = new Intent(ModosDeJuego.this, com.sistemasmas.quienesquien.activity.JuegoLibre.class);
-                    intent.putExtra("modo_de_juego", modo);
-                    startActivity(intent);
-                    overridePendingTransition(R.anim.slide_in, R.anim.slide_out);
-                    ModosDeJuego.this.finish();
+                    dialogDondeJugar();
                 }
                 else if(modo==3){
                     Intent intent = new Intent(ModosDeJuego.this, com.sistemasmas.quienesquien.activity.JuegoLibre.class);
@@ -987,4 +983,43 @@ public class ModosDeJuego extends Activity {
     public void onConnectionFailed(@NonNull ConnectionResult connectionResult) {
 
     }*/
+
+    // Contra un amigo: en el mismo celular o online (cada uno en el suyo)
+    private void dialogDondeJugar() {
+        final Dialog d = new Dialog(ModosDeJuego.this, R.style.PauseDialog2);
+        d.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        d.getWindow().setFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
+        d.setCancelable(true);
+        d.setCanceledOnTouchOutside(true);
+        d.setContentView(R.layout.dialog_donde_jugar);
+        Display dm = getWindowManager().getDefaultDisplay();
+        d.getWindow().setLayout(dm.getWidth(), dm.getHeight());
+        Button este = (Button) d.findViewById(R.id.btnEsteCelular);
+        Button onl = (Button) d.findViewById(R.id.btnOnline);
+        ((TextView) d.findViewById(R.id.tvDondeJugar)).setTypeface(type);
+        este.setTypeface(type);
+        onl.setTypeface(type);
+        este.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                d.dismiss();
+                Intent intent = new Intent(ModosDeJuego.this, JuegoLibre.class);
+                intent.putExtra("modo_de_juego", 2);
+                startActivity(intent);
+                overridePendingTransition(R.anim.slide_in, R.anim.slide_out);
+                ModosDeJuego.this.finish();
+            }
+        });
+        onl.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                d.dismiss();
+                startActivity(new Intent(ModosDeJuego.this, JuegoOnline.class));
+                overridePendingTransition(R.anim.slide_in, R.anim.slide_out);
+                ModosDeJuego.this.finish();
+            }
+        });
+        d.show();
+    }
 }

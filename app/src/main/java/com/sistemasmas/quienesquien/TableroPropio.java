@@ -48,8 +48,15 @@ public final class TableroPropio {
         return app.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
     }
 
+    private static boolean forzarOriginal = false;
+
+    /** En el modo online se usa siempre el tablero original (el rival no tiene tus fotos). */
+    public static void setForzarOriginal(boolean f) {
+        forzarOriginal = f;
+    }
+
     public static boolean activo() {
-        return app != null && prefs().getBoolean(ACTIVO, false) && cantidadFotos() > 0;
+        return !forzarOriginal && app != null && prefs().getBoolean(ACTIVO, false) && cantidadFotos() > 0;
     }
 
     public static boolean activoGuardado(Context c) {

@@ -1,27 +1,116 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@drawable/fondo"
     android:gravity="center"
-    android:background="@drawable/fondo">
+    android:orientation="vertical"
+    android:padding="16dp">
 
     <TextView
+        android:id="@+id/tvTituloOnline"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Modo online: ¡muy pronto!"
-        android:textColor="#ffffff"
-        android:textSize="28sp"
-        android:layout_marginBottom="24dp" />
+        android:text="@string/online_titulo"
+        android:textColor="#E91E63"
+        android:textSize="34sp" />
 
-    <Button
+    <TextView
+        android:id="@+id/tvEstadoOnline"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Volver"
-        android:textColor="#ffffff"
-        android:background="@drawable/button_states_rosa"
+        android:layout_marginBottom="12dp"
+        android:gravity="center"
+        android:maxWidth="520dp"
+        android:text="@string/online_explicacion"
+        android:textColor="#444444"
+        android:textSize="18sp" />
+
+    <TextView
+        android:id="@+id/tvCodigoOnline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/button_states_amarillo"
+        android:letterSpacing="0.3"
         android:paddingLeft="30dp"
         android:paddingRight="30dp"
-        android:onClick="logout" />
+        android:paddingBottom="6dp"
+        android:textColor="#ffffff"
+        android:textSize="44sp"
+        android:visibility="gone" />
 
+    <!-- Crear / unirse -->
+    <LinearLayout
+        android:id="@+id/llOpcionesOnline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnCrearSala"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginRight="24dp"
+            android:background="@drawable/button_states_rosa"
+            android:paddingLeft="28dp"
+            android:paddingRight="28dp"
+            android:text="@string/online_crear"
+            android:textColor="#ffffff"
+            android:textSize="22sp" />
+
+        <EditText
+            android:id="@+id/etCodigo"
+            android:layout_width="150dp"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:hint="@string/online_codigo_hint"
+            android:inputType="number"
+            android:maxLength="4"
+            android:textColor="#222222"
+            android:textSize="26sp" />
+
+        <Button
+            android:id="@+id/btnUnirme"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="8dp"
+            android:background="@drawable/button_states_turquesa"
+            android:paddingLeft="24dp"
+            android:paddingRight="24dp"
+            android:text="@string/online_unirme"
+            android:textColor="#ffffff"
+            android:textSize="22sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnVolverOnline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginRight="12dp"
+            android:background="@drawable/button_states_gris"
+            android:paddingLeft="26dp"
+            android:paddingRight="26dp"
+            android:text="@string/historial_cerrar"
+            android:textColor="#ffffff"
+            android:textSize="20sp" />
+
+        <Button
+            android:id="@+id/btnCompartirCodigo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/button_states_verde"
+            android:paddingLeft="26dp"
+            android:paddingRight="26dp"
+            android:text="@string/online_compartir"
+            android:textColor="#ffffff"
+            android:textSize="20sp"
+            android:visibility="gone" />
+    </LinearLayout>
 </LinearLayout>

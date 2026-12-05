@@ -1,5 +1,7 @@
 package com.sistemasmas.quienesquien.activity;
 
+import com.sistemasmas.quienesquien.OnlineSala;
+
 import com.sistemasmas.quienesquien.TableroPropio;
 
 import com.sistemasmas.quienesquien.Logros;
@@ -21,6 +23,7 @@ import com.sistemasmas.quienesquien.ui.StyleableToast;
 
 import com.sistemasmas.quienesquien.bo.Personaje;
 import com.sistemasmas.quienesquien.bo.Preguntas;
+import androidx.annotation.NonNull;
 import com.sistemasmas.quienesquien.dao.PersonajeDao;
 import com.sistemasmas.quienesquien.dao.PersonajeDaoImpl;
 import com.sistemasmas.quienesquien.dao.PreguntasDao;
@@ -175,6 +178,15 @@ public class Juego extends Activity {
     private boolean partidaRegistrada = false;
     private int sonidoGanar, sonidoPerder;
     private int idAdivinar = 0;
+
+    //MODO ONLINE
+    public static final String EXTRA_ONLINE = "online", EXTRA_SALA = "sala", EXTRA_YO = "yo";
+    private boolean online = false;
+    private String sala;
+    private int yo = 1;
+    private boolean rivalListo = false, finOnline = false;
+    private com.google.firebase.database.ValueEventListener escuchaPersonajeRival;
+    private com.google.firebase.database.ChildEventListener escuchaEventos;
     private int dificultad = MaquinaIA.NORMAL;
     private final Historial historial = new Historial();
 
@@ -243,8 +255,13 @@ public class Juego extends Activity {
         sonidoCaras = soundPool.load(getBaseContext(), R.raw.double_pop, 0);
         sonidoGanar = soundPool.load(getBaseContext(), R.raw.ganar, 1);
         sonidoPerder = soundPool.load(getBaseContext(), R.raw.perder, 1);
-        serie = Serie.desde(this, getIntent());
+        serie = online ? new Serie(1, 0, 0) : Serie.desde(this, getIntent());
         mostrarMarcadorSerie();
+        if (online) {
+            // Las partidas online no cuentan para estadísticas, monedas ni logros
+            partidaRegistrada = true;
+            monedasEntregadas = true;
+        }
         tiempoInicio = System.currentTimeMillis();
         dificultad = MaquinaIA.getDificultad(this);
         //CARGO EL ESTADO PARA VER SI SE DAN VUELTA AUTOMATICAMENTE O MANUALMENTE
@@ -260,6 +277,11 @@ public class Juego extends Activity {
         personajesValidos1 = new PersonajesFiltrados();
 
         //CREO UN PERSONAJESERVICE PARA CADA JUGADOR
+        online = getIntent().getBooleanExtra(EXTRA_ONLINE, false);
+        sala = getIntent().getStringExtra(EXTRA_SALA);
+        yo = getIntent().getIntExtra(EXTRA_YO, 1);
+        if (sala == null) online = false;
+        TableroPropio.setForzarOriginal(online);
         TableroPropio.iniciar(this);
         personajeService = new PersonajeServiceImpl();
         personajeContrincanteService = new PersonajeContrincanteServiceImpl();
@@ -527,6 +549,10 @@ public class Juego extends Activity {
             @Override
             public void onClick(View view) {
                 dialogJugador.dismiss();
+                if (online) {
+                    aceptarPersonajeOnline();
+                    return;
+                }
                 //MOSTRAR BOTONES DE ABAJO DEL TABLERO
                 mostrarBotonPreguntar();
 
@@ -1474,6 +1500,10 @@ public class Juego extends Activity {
 
 //VER TEMA DE LOS PERSONAJES QUE ADIVINA EL CONTRINCANTE...HACER ALGO DE RANDOM SEGUN LA CANT DE PERSONAJES VALIDOS PARA EL CONTRINCANTE
     public void adivinarOPreguntarContrincante(){
+        if (online) {
+            terminarTurnoOnline();
+            return;
+        }
         // Una sola acción por turno: o adivina o pregunta (antes podían abrirse las dos).
         int quedanMaquina = 24 - listaDePersonajesATacharContrincante.size();
         int quedanJugador = 24 - listaDePersonajesATachar1.size();
@@ -1601,9 +1631,15 @@ public class Juego extends Activity {
         TableroPropio.poner(personaje, nroPersonaje1);
         //PREGUNTA ALEATORIA DEL CONTRINCANTE
         dificultad = MaquinaIA.getDificultad(this);
-        preguntaContrincante = MaquinaIA.elegirPregunta(dificultad,
-                personajeContrincanteService.getPreguntas(),
-                personajeContrincanteService.getPersonajesValidos());
+        if (online && preguntaRivalId > 0) {
+            int res = getResources().getIdentifier("pregunta" + preguntaRivalId, "string", getPackageName());
+            preguntaContrincante = new Preguntas(preguntaRivalId, res != 0 ? getString(res) : "?", false);
+            preguntaRivalId = 0;
+        } else {
+            preguntaContrincante = MaquinaIA.elegirPregunta(dificultad,
+                    personajeContrincanteService.getPreguntas(),
+                    personajeContrincanteService.getPersonajesValidos());
+        }
         if (preguntaContrincante == null) {
             preguntaContrincante = personajeContrincanteService.preguntaRandom(personaje1);
         }
@@ -2146,6 +2182,12 @@ public class Juego extends Activity {
         btnJugarDeNuevo.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                if (online) {
+                    startActivity(new Intent(Juego.this, JuegoOnline.class));
+                    overridePendingTransition(R.anim.slide_in, R.anim.slide_out);
+                    Juego.this.finish();
+                    return;
+                }
                 Intent atras = new Intent(Juego.this, Juego.class);
                 atras.putExtra("modo_de_juego", modoJuego);
                 if (serieDespues != null && !serieDespues.terminada()) {
@@ -2196,6 +2238,10 @@ public class Juego extends Activity {
         btnSi.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                if (online && !finOnline) {
+                    OnlineSala.enviar(sala, yo, "abandono", 0);
+                    finOnline = true;
+                }
                 Intent atras = new Intent(Juego.this, ModosDeJuego.class);
                 atras.putExtra("modo_de_juego", modoJuego);
                 startActivity(atras);
@@ -2290,6 +2336,10 @@ public class Juego extends Activity {
             public void onClick(View view) {
                 //AGREGO A LA LISTA LAS CARAS QUE SE VAN CLICKEANDO
                 carasClickeadas1.add(p);
+                if (online) {
+                    OnlineSala.enviar(sala, yo, "adivina", p);
+                    finOnline = true;
+                }
 
                 if(p==nroPersonajeContrincante){
                     resultado();
@@ -2418,6 +2468,113 @@ public class Juego extends Activity {
                 .backgroundColor(0xFF8E44AD)
                 .duration(LENGTH_LONG)
                 .build().show();
+    }
+
+    // ===== MODO ONLINE =====
+    private int preguntaRivalId = 0;
+
+    private void avisoOnline(String texto) {
+        new StyleableToast.Builder(Juego.this)
+                .text(texto)
+                .typeface(type)
+                .textColor(Color.WHITE)
+                .backgroundColor(ContextCompat.getColor(Juego.this, R.color.turquesa))
+                .duration(LENGTH_LONG)
+                .build().show();
+    }
+
+    // Elegiste tu personaje: se avisa al rival y se espera el suyo
+    private void aceptarPersonajeOnline() {
+        ocultarBotones();
+        OnlineSala.ponerPersonaje(sala, yo, nroPersonaje1);
+        avisoOnline(getString(R.string.online_esperando_personaje));
+        final int otro = yo == 1 ? 2 : 1;
+        escuchaPersonajeRival = OnlineSala.esperarNumero(sala, "p" + otro, new OnlineSala.Numero() {
+            @Override
+            public void llego(int valor) {
+                if (rivalListo || valor < 1 || valor > 24) return;
+                rivalListo = true;
+                OnlineSala.sala(sala).child("p" + otro).removeEventListener(escuchaPersonajeRival);
+                personajeContrincante = personajeService.buscarPersonaje(valor);
+                nroPersonajeContrincante = valor;
+                escucharEventos();
+                if (yo == 1) {
+                    mostrarBotonPreguntar();
+                    avisoOnline(getString(R.string.online_empezas_vos));
+                } else {
+                    avisoOnline(getString(R.string.online_empieza_rival));
+                }
+            }
+        });
+    }
+
+    // Terminaste tu turno (preguntaste y bajaste fichas): le llega tu pregunta al rival
+    private void terminarTurnoOnline() {
+        if (finOnline) return;
+        OnlineSala.enviar(sala, yo, "pregunta", preguntaSeleccionada);
+        btnPreguntar.setVisibility(View.INVISIBLE);
+        btnAdivinar.setVisibility(View.INVISIBLE);
+        avisoOnline(getString(R.string.online_turno_rival));
+    }
+
+    private void escucharEventos() {
+        escuchaEventos = new com.google.firebase.database.ChildEventListener() {
+            @Override
+            public void onChildAdded(@NonNull com.google.firebase.database.DataSnapshot e, String anterior) {
+                Object de = e.child("de").getValue();
+                Object tipo = e.child("tipo").getValue();
+                Object valor = e.child("valor").getValue();
+                if (!(de instanceof Long) || ((Long) de).intValue() == yo || isFinishing()) return;
+                int v = valor instanceof Long ? ((Long) valor).intValue() : 0;
+                if ("pregunta".equals(tipo)) {
+                    // Te pregunta el rival: respondés y después ves su tablero; luego es tu turno
+                    preguntaRivalId = v;
+                    dialogPreguntaContrincante();
+                } else if ("adivina".equals(tipo)) {
+                    if (finOnline) return;
+                    finOnline = true;
+                    if (v == nroPersonaje1) {
+                        avisoOnline(getString(R.string.online_rival_adivino));
+                        resultado = 2;
+                    } else {
+                        avisoOnline(getString(R.string.online_rival_fallo));
+                        resultado = 0;
+                    }
+                    resultado();
+                } else if ("abandono".equals(tipo)) {
+                    if (finOnline) return;
+                    finOnline = true;
+                    avisoOnline(getString(R.string.online_rival_abandono));
+                    resultado = 0;
+                    resultado();
+                }
+            }
+
+            @Override
+            public void onChildChanged(@NonNull com.google.firebase.database.DataSnapshot s, String p) { }
+
+            @Override
+            public void onChildRemoved(@NonNull com.google.firebase.database.DataSnapshot s) { }
+
+            @Override
+            public void onChildMoved(@NonNull com.google.firebase.database.DataSnapshot s, String p) { }
+
+            @Override
+            public void onCancelled(@NonNull com.google.firebase.database.DatabaseError error) { }
+        };
+        OnlineSala.sala(sala).child("eventos").addChildEventListener(escuchaEventos);
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (online && sala != null) {
+            if (escuchaEventos != null) OnlineSala.sala(sala).child("eventos").removeEventListener(escuchaEventos);
+            if (escuchaPersonajeRival != null) {
+                OnlineSala.sala(sala).child("p" + (yo == 1 ? 2 : 1)).removeEventListener(escuchaPersonajeRival);
+            }
+        }
+        TableroPropio.setForzarOriginal(false);
+        super.onDestroy();
     }
 
     // ===== SALVAVIDAS =====
