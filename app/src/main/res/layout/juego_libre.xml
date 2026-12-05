@@ -7,61 +7,6 @@
     android:background="@drawable/fondo"
     android:orientation="vertical">
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:gravity="center"
-        android:orientation="vertical">
-
-        <ImageView
-            android:id="@+id/photoImageView"
-            android:layout_width="56dp"
-            android:layout_height="56dp"
-            android:layout_margin="8dp"
-            android:background="@color/colorAccent" />
-
-        <TextView
-            android:id="@+id/nameTextView"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/app_name"
-            android:textSize="24sp" />
-
-        <TextView
-            android:id="@+id/emailTextView"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/app_name"
-            android:textSize="16sp" />
-
-        <TextView
-            android:id="@+id/idTextView"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/app_name"
-            android:textSize="14sp" />
-
-    </LinearLayout>
-
-    <Button
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="cerrar sesion"
-        style="@style/Widget.AppCompat.Button.Borderless.Colored"
-        android:onClick="logOut"
-        android:id="@+id/button2" />
-
-    <Button
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="revoke"
-        style="@style/Widget.AppCompat.Button.Borderless"
-        android:onClick="revoke"
-        />
-
-
-
     <!-- JUGADOR 1-->
 
     <LinearLayout
@@ -1485,8 +1430,8 @@
                 android:gravity="center"
                 android:text="@string/jugador_1"
                 android:textColor="#ffffff"
-                android:textSize="25sp"
-                android:padding="15dp"
+                android:textSize="18sp"
+                android:padding="0dp"
                 android:layout_margin="5dp"
                          />
 
@@ -1503,8 +1448,8 @@
                 android:gravity="center"
                 android:text="@string/jugador_2"
                 android:textColor="#ffffff"
-                android:textSize="25sp"
-                android:padding="15dp"
+                android:textSize="18sp"
+                android:padding="0dp"
                 android:layout_margin="5dp"/>
         </RadioGroup>
 

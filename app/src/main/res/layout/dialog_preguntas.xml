@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="wrap_content"
+    android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:layout_margin="25dp"
@@ -8,16 +8,14 @@
 
 
     <LinearLayout
+        android:id="@+id/cajaPreguntas"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:background="@drawable/recuadro_blanco"
         android:orientation="vertical"
         android:gravity="center_horizontal"
         android:layout_alignParentTop="true"
-        android:layout_alignParentRight="true"
-        android:layout_alignParentEnd="true"
-        android:layout_marginRight="111dp"
-        android:layout_marginEnd="111dp"
+        android:layout_centerHorizontal="true"
         android:layout_marginTop="15dp">
 
 
@@ -358,11 +356,12 @@
         android:textColor="@color/blanco"
         android:background="@drawable/button_states_amarillo"
         android:textAlignment="center"
-        android:layout_marginRight="97dp"
-        android:layout_marginEnd="97dp"
-        android:layout_alignParentTop="true"
-        android:layout_alignParentRight="true"
-        android:layout_alignParentEnd="true" />
+        android:layout_alignTop="@id/cajaPreguntas"
+        android:layout_alignRight="@id/cajaPreguntas"
+        android:layout_alignEnd="@id/cajaPreguntas"
+        android:layout_marginTop="-18dp"
+        android:layout_marginRight="-18dp"
+        android:layout_marginEnd="-18dp" />
 
 
 </RelativeLayout>
