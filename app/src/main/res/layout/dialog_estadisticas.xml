@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_margin="25dp">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:background="@drawable/button_selector_naranja"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingLeft="30dp"
+        android:paddingRight="30dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="15dp">
+
+        <TextView
+            android:id="@+id/tvTituloEstadisticas"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/estadisticas"
+            android:textColor="@android:color/white"
+            android:textSize="32sp" />
+
+        <TextView
+            android:id="@+id/tvSubtituloEstadisticas"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:text="@string/estadisticas_subtitulo"
+            android:textColor="@android:color/white"
+            android:textSize="16sp" />
+
+        <!-- Fila 1: jugadas / ganadas / perdidas / % -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvJugadas"
+                style="@style/CajaEstadistica"
+                android:background="@drawable/button_states_turquesa" />
+
+            <TextView
+                android:id="@+id/tvGanadas"
+                style="@style/CajaEstadistica"
+                android:background="@drawable/button_states_verde" />
+
+            <TextView
+                android:id="@+id/tvPerdidas"
+                style="@style/CajaEstadistica"
+                android:background="@drawable/button_states_rosa" />
+
+            <TextView
+                android:id="@+id/tvPorcentaje"
+                style="@style/CajaEstadistica"
+                android:background="@drawable/button_states_violeta" />
+        </LinearLayout>
+
+        <!-- Fila 2: rachas y récords -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvRacha"
+                style="@style/CajaEstadistica"
+                android:background="@drawable/button_states_amarillo" />
+
+            <TextView
+                android:id="@+id/tvMejorRacha"
+                style="@style/CajaEstadistica"
+                android:background="@drawable/button_states_amarillo" />
+
+            <TextView
+                android:id="@+id/tvMenosPreguntas"
+                style="@style/CajaEstadistica"
+                android:background="@drawable/button_states_celeste" />
+
+            <TextView
+                android:id="@+id/tvMejorTiempo"
+                style="@style/CajaEstadistica"
+                android:background="@drawable/button_states_celeste" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnReiniciarEstadisticas"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="10dp"
+                android:background="@drawable/button_states_gris"
+                android:paddingLeft="20dp"
+                android:paddingRight="20dp"
+                android:text="@string/reiniciar"
+                android:textColor="@android:color/white"
+                android:textSize="20sp" />
+
+            <Button
+                android:id="@+id/btnCerrarEstadisticas"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/button_states_verde"
+                android:paddingLeft="30dp"
+                android:paddingRight="30dp"
+                android:text="@string/aceptar_estadisticas"
+                android:textColor="@android:color/white"
+                android:textSize="20sp" />
+        </LinearLayout>
+    </LinearLayout>
+</RelativeLayout>

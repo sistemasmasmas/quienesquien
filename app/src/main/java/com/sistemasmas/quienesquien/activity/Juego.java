@@ -54,6 +54,7 @@ import android.widget.Toast;
 
 import com.sistemasmas.quienesquien.AudioService;
 import com.sistemasmas.quienesquien.EstadoSonido;
+import com.sistemasmas.quienesquien.Estadisticas;
 import com.sistemasmas.quienesquien.Preferences;
 import com.sistemasmas.quienesquien.R;
 import com.sistemasmas.quienesquien.service.PersonajeServiceImpl;
@@ -153,6 +154,12 @@ public class Juego extends Activity {
     private boolean primeraVez=true;
     private boolean primeraVezAdivinar=true;
 
+    //ESTADISTICAS
+    private int preguntasHechas = 0;
+    private long tiempoInicio;
+    private boolean partidaRegistrada = false;
+    private int sonidoGanar, sonidoPerder;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -181,6 +188,9 @@ public class Juego extends Activity {
         soundPool = new SoundPool(5, AudioManager.STREAM_MUSIC, 0);
         sonidoBtn = soundPool.load(getBaseContext(), R.raw.multiple_click, 0);
         sonidoCaras = soundPool.load(getBaseContext(), R.raw.double_pop, 0);
+        sonidoGanar = soundPool.load(getBaseContext(), R.raw.ganar, 1);
+        sonidoPerder = soundPool.load(getBaseContext(), R.raw.perder, 1);
+        tiempoInicio = System.currentTimeMillis();
         //CARGO EL ESTADO PARA VER SI SE DAN VUELTA AUTOMATICAMENTE O MANUALMENTE
         giroAutomatico = settings.getBoolean(Preferences.PREFS_GIRO, false);
         //CARGO EL ESTADO PARA VER QUIEN EMPIEZA
@@ -704,6 +714,7 @@ public class Juego extends Activity {
 
     //AL HACER CLIC EN LA PREGUNTA MUESTRE UN DIALOG CON LA RESPUESTA
     public void realizarPregunta(View v) {
+        preguntasHechas++;
         preguntaSeleccionada = v.getId();
         switch (v.getId()) {
             case R.id.pregunta1:
@@ -1864,6 +1875,40 @@ public class Juego extends Activity {
         int resIdContrincante = this.getResources().getIdentifier("personaje" + nroPersonajeContrincante, "drawable", this.getPackageName());
         int resIdJugador1 = this.getResources().getIdentifier("personaje" + nroPersonaje1, "drawable", this.getPackageName());
 
+
+        //ESTADISTICAS: SE GUARDA UNA SOLA VEZ POR PARTIDA
+        boolean gano = resultado != 2;
+        TextView tvEstadisticas = (TextView) dialogResultado.findViewById(R.id.tvEstadisticas);
+        TextView tvRecord = (TextView) dialogResultado.findViewById(R.id.tvRecord);
+        Estadisticas est;
+        if (!partidaRegistrada) {
+            partidaRegistrada = true;
+            int segundos = (int) ((System.currentTimeMillis() - tiempoInicio) / 1000);
+            est = Estadisticas.registrar(this, gano, preguntasHechas, segundos);
+        } else {
+            est = Estadisticas.leer(this);
+        }
+        String textoEst = getString(R.string.est_racha_resultado, est.racha, est.mejorRacha);
+        if (gano && preguntasHechas > 0) {
+            textoEst = getString(R.string.est_preguntas_resultado, preguntasHechas) + "\n" + textoEst;
+        }
+        tvEstadisticas.setText(textoEst);
+        tvEstadisticas.setTypeface(type);
+        tvRecord.setTypeface(type);
+        if (gano && (est.nuevoRecordRacha || est.nuevoRecordPreguntas || est.nuevoRecordTiempo)) {
+            tvRecord.setVisibility(View.VISIBLE);
+            android.view.animation.ScaleAnimation latido = new android.view.animation.ScaleAnimation(
+                    1f, 1.15f, 1f, 1.15f,
+                    android.view.animation.Animation.RELATIVE_TO_SELF, 0.5f,
+                    android.view.animation.Animation.RELATIVE_TO_SELF, 0.5f);
+            latido.setDuration(450);
+            latido.setRepeatMode(android.view.animation.Animation.REVERSE);
+            latido.setRepeatCount(android.view.animation.Animation.INFINITE);
+            tvRecord.startAnimation(latido);
+        }
+        if (sonidos != EstadoSonido.SOUND_OFF) {
+            soundPool.play(gano ? sonidoGanar : sonidoPerder, 1, 1, 2, 0, 1);
+        }
 
         if(resultado==2){
             tvResultado.setText(getResources().getString(R.string.perdiste));

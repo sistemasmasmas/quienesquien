@@ -75,4 +75,21 @@
     <string name="giro_autom_off">Cuando te respondan tendrás que girar los personajes que no cumplan con las característica haciendo clic sobre cada uno de ellos.</string>
     <string name="clic_personaje">Haz clic sobre el personaje a adivinar.</string>
     <string name="cancelar">Cancel</string>
+    <string name="estadisticas">Statistics</string>
+    <string name="estadisticas_subtitulo">Against the machine</string>
+    <string name="reiniciar">Reset</string>
+    <string name="aceptar_estadisticas">Great!</string>
+    <string name="est_jugadas">Played</string>
+    <string name="est_ganadas">Won</string>
+    <string name="est_perdidas">Lost</string>
+    <string name="est_porcentaje" formatted="false">Win %</string>
+    <string name="est_racha">Current streak</string>
+    <string name="est_mejor_racha">Best streak</string>
+    <string name="est_menos_preguntas">Fewest questions</string>
+    <string name="est_mejor_tiempo">Best time</string>
+    <string name="est_racha_resultado">Streak: %1$d  ·  Best: %2$d</string>
+    <string name="est_preguntas_resultado">You guessed it in %1$d questions</string>
+    <string name="nuevo_record">NEW RECORD!</string>
+    <string name="reiniciar_confirmar">Tap again to erase everything</string>
+    <string name="reiniciado">Statistics erased</string>
 </resources>

@@ -1,5 +1,7 @@
 package com.sistemasmas.quienesquien.activity;
 
+import com.sistemasmas.quienesquien.Estadisticas;
+
 import com.sistemasmas.quienesquien.ui.StyleableToast;
 
 import android.app.Activity;
@@ -337,6 +339,16 @@ public class ModosDeJuego extends Activity {
             }
         });
 
+        btnMonedas.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (sonidos != EstadoSonido.SOUND_OFF) {
+                    soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                }
+                estadisticas();
+            }
+        });
+
         btnOpciones.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -632,6 +644,103 @@ public class ModosDeJuego extends Activity {
         dialogOpciones.show();
     }
 
+
+    //PANTALLA DE ESTADISTICAS (BOTON DEL TROFEO)
+    private boolean confirmarReinicio = false;
+
+    public void estadisticas() {
+        final Dialog dialog = new Dialog(ModosDeJuego.this, R.style.PauseDialog2);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.getWindow().setFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
+        dialog.setCancelable(true);
+        dialog.setContentView(R.layout.dialog_estadisticas);
+        Display dm = getWindowManager().getDefaultDisplay();
+        dialog.getWindow().setLayout(dm.getWidth(), dm.getHeight());
+
+        final TextView[] cajas = {
+                (TextView) dialog.findViewById(R.id.tvJugadas),
+                (TextView) dialog.findViewById(R.id.tvGanadas),
+                (TextView) dialog.findViewById(R.id.tvPerdidas),
+                (TextView) dialog.findViewById(R.id.tvPorcentaje),
+                (TextView) dialog.findViewById(R.id.tvRacha),
+                (TextView) dialog.findViewById(R.id.tvMejorRacha),
+                (TextView) dialog.findViewById(R.id.tvMenosPreguntas),
+                (TextView) dialog.findViewById(R.id.tvMejorTiempo)};
+        TextView titulo = (TextView) dialog.findViewById(R.id.tvTituloEstadisticas);
+        TextView subtitulo = (TextView) dialog.findViewById(R.id.tvSubtituloEstadisticas);
+        final Button btnReiniciar = (Button) dialog.findViewById(R.id.btnReiniciarEstadisticas);
+        Button btnCerrar = (Button) dialog.findViewById(R.id.btnCerrarEstadisticas);
+
+        titulo.setTypeface(type);
+        subtitulo.setTypeface(type);
+        btnReiniciar.setTypeface(type);
+        btnCerrar.setTypeface(type);
+        for (TextView t : cajas) t.setTypeface(type);
+        llenarEstadisticas(cajas);
+
+        confirmarReinicio = false;
+        btnReiniciar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (sonidos != EstadoSonido.SOUND_OFF) {
+                    soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                }
+                if (!confirmarReinicio) {
+                    confirmarReinicio = true;
+                    btnReiniciar.setText(getString(R.string.reiniciar_confirmar));
+                } else {
+                    confirmarReinicio = false;
+                    Estadisticas.reiniciar(ModosDeJuego.this);
+                    btnReiniciar.setText(getString(R.string.reiniciar));
+                    llenarEstadisticas(cajas);
+                    new StyleableToast.Builder(ModosDeJuego.this)
+                            .text(getString(R.string.reiniciado))
+                            .textColor(Color.WHITE)
+                            .typeface(type)
+                            .backgroundColor(ContextCompat.getColor(ModosDeJuego.this, R.color.rosa))
+                            .build().show();
+                }
+            }
+        });
+
+        btnCerrar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (sonidos != EstadoSonido.SOUND_OFF) {
+                    soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                }
+                dialog.dismiss();
+            }
+        });
+
+        dialog.show();
+        for (int k = 0; k < cajas.length; k++) {
+            cajas[k].setScaleX(0f);
+            cajas[k].setScaleY(0f);
+            cajas[k].animate().scaleX(1f).scaleY(1f).setStartDelay(60L * k).setDuration(300)
+                    .setInterpolator(new android.view.animation.OvershootInterpolator()).start();
+        }
+    }
+
+    private void llenarEstadisticas(TextView[] c) {
+        Estadisticas e = Estadisticas.leer(this);
+        c[0].setText(caja(e.jugadas, R.string.est_jugadas));
+        c[1].setText(caja(e.ganadas, R.string.est_ganadas));
+        c[2].setText(caja(e.getPerdidas(), R.string.est_perdidas));
+        c[3].setText(e.getPorcentajeVictorias() + "%\n" + getString(R.string.est_porcentaje));
+        c[4].setText(caja(e.racha, R.string.est_racha));
+        c[5].setText(caja(e.mejorRacha, R.string.est_mejor_racha));
+        c[6].setText((e.menosPreguntas == 0 ? "-" : String.valueOf(e.menosPreguntas)) + "\n" + getString(R.string.est_menos_preguntas));
+        c[7].setText(Estadisticas.formatoTiempo(e.mejorTiempoSeg) + "\n" + getString(R.string.est_mejor_tiempo));
+    }
+
+    private android.text.SpannableString caja(int numero, int etiqueta) {
+        String n = String.valueOf(numero);
+        android.text.SpannableString s = new android.text.SpannableString(n + "\n" + getString(etiqueta));
+        s.setSpan(new android.text.style.RelativeSizeSpan(1.8f), 0, n.length(), 0);
+        return s;
+    }
 
     public void comoJugar(){
         dialogComoJugar = new Dialog(ModosDeJuego.this, R.style.PauseDialog2);

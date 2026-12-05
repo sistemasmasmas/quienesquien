@@ -80,4 +80,21 @@
     <string name="clic_personaje">Haz clic sobre el personaje a adivinar.</string>
 
     <string name="cancelar">Cancelar</string>
+    <string name="estadisticas">Estadísticas</string>
+    <string name="estadisticas_subtitulo">Contra la máquina</string>
+    <string name="reiniciar">Reiniciar</string>
+    <string name="aceptar_estadisticas">¡Genial!</string>
+    <string name="est_jugadas">Jugadas</string>
+    <string name="est_ganadas">Ganadas</string>
+    <string name="est_perdidas">Perdidas</string>
+    <string name="est_porcentaje" formatted="false">% victorias</string>
+    <string name="est_racha">Racha actual</string>
+    <string name="est_mejor_racha">Mejor racha</string>
+    <string name="est_menos_preguntas">Menos preguntas</string>
+    <string name="est_mejor_tiempo">Mejor tiempo</string>
+    <string name="est_racha_resultado">Racha: %1$d  ·  Mejor: %2$d</string>
+    <string name="est_preguntas_resultado">Lo adivinaste en %1$d preguntas</string>
+    <string name="nuevo_record">¡NUEVO RÉCORD!</string>
+    <string name="reiniciar_confirmar">Tocá de nuevo para borrar todo</string>
+    <string name="reiniciado">Estadísticas borradas</string>
 </resources>
