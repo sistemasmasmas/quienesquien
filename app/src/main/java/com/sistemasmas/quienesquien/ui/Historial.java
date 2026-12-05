@@ -146,8 +146,7 @@ public class Historial {
             texto.setText(res != 0 ? c.getString(res) : ("#" + it.idPregunta));
         } else {
             ImageView cara = new ImageView(c);
-            int img = c.getResources().getIdentifier("personaje" + it.idPersonaje, "drawable", c.getPackageName());
-            if (img != 0) cara.setImageResource(img);
+            com.sistemasmas.quienesquien.TableroPropio.poner(cara, it.idPersonaje);
             fila.addView(cara, new LinearLayout.LayoutParams(dp(c, 30), dp(c, 30)));
             texto.setText(c.getString(R.string.historial_intento));
             texto.setPadding(dp(c, 6), 0, 0, 0);

@@ -94,6 +94,19 @@ def main():
         captura("03_opciones")
         reabrir()
 
+    if tocar(id_="btnMiTablero"):
+        time.sleep(3)
+        captura("03b_mi_tablero")
+        # primera ficha (arriba a la izquierda)
+        tam = adb("shell", "wm", "size").strip().split()[-1].split("x")
+        w, h = int(tam[0]), int(tam[1])
+        if w < h:
+            w, h = h, w
+        adb("shell", "input", "tap", str(int(w * 0.09)), str(int(h * 0.30)))
+        time.sleep(2)
+        captura("03c_editar_personaje")
+        reabrir()
+
     tocar(id_="btnJugar")
     time.sleep(5)
     captura("04_elegir_personaje")

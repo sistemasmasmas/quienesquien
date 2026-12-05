@@ -161,6 +161,20 @@
         android:layout_marginStart="27dp" />
 
     <ImageButton
+        android:id="@+id/btnMiTablero"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/button_states_verde"
+        android:contentDescription="@string/mi_tablero"
+        android:src="@drawable/mi_tablero_icono"
+        android:padding="15dp"
+        android:layout_alignTop="@+id/btnInfo"
+        android:layout_toRightOf="@+id/btnInfo"
+        android:layout_toEndOf="@+id/btnInfo"
+        android:layout_marginLeft="27dp"
+        android:layout_marginStart="27dp" />
+
+    <ImageButton
         android:id="@+id/btnOpciones"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

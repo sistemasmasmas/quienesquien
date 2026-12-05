@@ -375,6 +375,17 @@ public class ModosDeJuego extends Activity {
             }
         });
 
+        findViewById(R.id.btnMiTablero).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (sonidos != EstadoSonido.SOUND_OFF) {
+                    soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                }
+                startActivity(new android.content.Intent(ModosDeJuego.this, MiTablero.class));
+            }
+        });
+        findViewById(R.id.btnMiTablero).startAnimation(animAnticipateDesdeAbajo);
+
         btnInfo.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {

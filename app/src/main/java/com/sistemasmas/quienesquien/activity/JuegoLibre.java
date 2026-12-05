@@ -1,5 +1,7 @@
 package com.sistemasmas.quienesquien.activity;
 
+import com.sistemasmas.quienesquien.TableroPropio;
+
 import android.animation.AnimatorInflater;
 import android.animation.AnimatorSet;
 import android.app.Activity;
@@ -194,7 +196,9 @@ public class JuegoLibre extends Activity {
         for (int i = 1; i < 25; i++) {
             //IMAGENES FRONTALES
             String idNameFrente = "personaje_" + i + "_frente";
+            TableroPropio.iniciar(this);
             imagenFrente[i] = (ImageView) findViewById(res.getIdentifier(idNameFrente, "id", getPackageName()));
+            TableroPropio.poner(imagenFrente[i], i);
             //IMAGENES TRASERAS
             String idNameAtras = "personaje_" + i + "_atras";
             imagenAtras[i] = (ImageView) findViewById(res.getIdentifier(idNameAtras, "id", getPackageName()));
@@ -202,6 +206,7 @@ public class JuegoLibre extends Activity {
             //IMAGENES FRONTALES CONTRINCANTE
             String idNameFrenteB = "personaje_" + i + "_frenteB";
             imagenFrenteContrincante[i] = (ImageView) findViewById(res.getIdentifier(idNameFrenteB, "id", getPackageName()));
+            TableroPropio.poner(imagenFrenteContrincante[i], i);
             //IMAGENES TRASERAS
             String idNameAtrasB = "personaje_" + i + "_atrasB";
             imagenAtrasContrincante[i] = (ImageView) findViewById(res.getIdentifier(idNameAtrasB, "id", getPackageName()));
@@ -312,6 +317,7 @@ public class JuegoLibre extends Activity {
 
 
         //CREO UN PERSONAJESERVICE PARA CADA JUGADOR
+        TableroPropio.iniciar(this);
         personajeService = new PersonajeServiceImpl();
         personajeContrincanteService = new PersonajeContrincanteServiceImpl();
 
@@ -414,7 +420,7 @@ public class JuegoLibre extends Activity {
         nroPersonaje1 = personaje1.getId();
         //Toast.makeText(this, ""+nroPersonaje, Toast.LENGTH_SHORT).show();
         resId = this.getResources().getIdentifier("personaje" + nroPersonaje1, "drawable", this.getPackageName());
-        personaje.setImageResource(resId);
+        TableroPropio.poner(personaje, nroPersonaje1);
 
         //CREO EL PERSONAJE ALEATORIO DEL CONTRINCANTE
         personajeContrincante = personajeContrincanteService.personajeRandom();
@@ -427,7 +433,7 @@ public class JuegoLibre extends Activity {
                 personaje1 = personajeService.personajeRandom();
                 int nroPersonaje = personaje1.getId();
                 int resId = getApplicationContext().getResources().getIdentifier("personaje" + nroPersonaje, "drawable", getApplicationContext().getPackageName());
-                personaje.setImageResource(resId);
+                TableroPropio.poner(personaje, nroPersonaje);
 
             }
         });
@@ -443,7 +449,7 @@ public class JuegoLibre extends Activity {
                 personaje1 = personajeService.buscarPersonaje(id);
                 nroPersonaje1 = id;
                 resId = getResources().getIdentifier("personaje" + id, "drawable", getPackageName());
-                personaje.setImageResource(resId);
+                TableroPropio.poner(personaje, id);
             }
         };
         dialogJugador.findViewById(R.id.btnAnterior).setOnClickListener(flechas);

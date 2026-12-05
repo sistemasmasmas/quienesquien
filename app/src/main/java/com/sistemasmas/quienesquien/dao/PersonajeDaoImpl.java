@@ -250,6 +250,8 @@ public class PersonajeDaoImpl implements PersonajeDao{
         listaPersonajesTableroDos.add(samy);
         listaPersonajesTableroDos.add(regina);
 
+        // Fotos propias de "Mi tablero" (si está activado)
+        com.sistemasmas.quienesquien.TableroPropio.aplicar(listaPersonajesTableroDos);
         return listaPersonajesTableroDos;
     }
 

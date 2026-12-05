@@ -1,0 +1,317 @@
+package com.sistemasmas.quienesquien.activity;
+
+import android.app.Activity;
+import android.app.Dialog;
+import android.content.Intent;
+import android.graphics.Typeface;
+import android.os.Bundle;
+import android.util.TypedValue;
+import android.view.Display;
+import android.view.Gravity;
+import android.view.View;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.Button;
+import android.widget.FrameLayout;
+import android.widget.GridLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import com.sistemasmas.quienesquien.R;
+import com.sistemasmas.quienesquien.TableroPropio;
+import com.sistemasmas.quienesquien.bo.Personaje;
+import com.sistemasmas.quienesquien.dao.PersonajeDaoImpl;
+
+import java.util.List;
+
+/**
+ * "Mi tablero": reemplazar personajes por fotos propias y marcar sus características.
+ */
+public class MiTablero extends Activity {
+
+    private static final int PEDIR_FOTO = 501;
+
+    private Typeface type;
+    private final ImageView[] fichas = new ImageView[25];
+    private final TextView[] marcas = new TextView[25];
+    private Button btnUsar;
+    private List<Personaje> originales;
+
+    // Edición en curso
+    private Dialog dialogEditar;
+    private int idEditando = 0;
+    private boolean[] respuestas;
+    private ImageView imgEditando;
+
+    /** Grupos donde solo una opción puede estar marcada (números de pregunta). */
+    private static final int[][] EXCLUSIVOS = {
+            {1, 2}, {3, 4}, {5, 6}, {9, 10}, {11, 12, 13, 14}, {15, 16}, {18, 19}, {22, 23}};
+
+    /** Orden en que se muestran las características (agrupadas). */
+    private static final int[] ORDEN = {3, 4, 5, 6, 1, 2, 9, 10, 11, 12, 13, 14, 15, 16, 17, 26,
+            7, 8, 20, 21, 27, 24, 25, 18, 19, 22, 23};
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN);
+        setContentView(R.layout.mi_tablero);
+        TableroPropio.iniciar(this);
+        type = Typeface.createFromAsset(getAssets(), "Fonts/DK Harimau Dua.otf");
+
+        // Características originales (sin fotos aplicadas)
+        boolean estaba = TableroPropio.activoGuardado(this);
+        TableroPropio.setActivo(this, false);
+        originales = new PersonajeDaoImpl().cargarPersonajesTableroDos();
+        TableroPropio.setActivo(this, estaba);
+
+        ((TextView) findViewById(R.id.tvTituloTablero)).setTypeface(type);
+        ((TextView) findViewById(R.id.tvAyudaTablero)).setTypeface(type);
+        btnUsar = (Button) findViewById(R.id.btnUsarTablero);
+        Button btnBorrar = (Button) findViewById(R.id.btnBorrarTablero);
+        btnUsar.setTypeface(type);
+        btnBorrar.setTypeface(type);
+
+        findViewById(R.id.btnVolverTablero).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                finish();
+            }
+        });
+
+        btnUsar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                boolean nuevo = !TableroPropio.activoGuardado(MiTablero.this);
+                if (nuevo && TableroPropio.cantidadFotos() == 0) {
+                    Toast.makeText(MiTablero.this, getString(R.string.tablero_sin_fotos), Toast.LENGTH_LONG).show();
+                    return;
+                }
+                TableroPropio.setActivo(MiTablero.this, nuevo);
+                pintarBotonUsar();
+                refrescarFichas();
+            }
+        });
+
+        btnBorrar.setOnClickListener(new View.OnClickListener() {
+            private long ultimoToque = 0;
+
+            @Override
+            public void onClick(View v) {
+                long ahora = System.currentTimeMillis();
+                if (ahora - ultimoToque > 3000) {
+                    ultimoToque = ahora;
+                    Toast.makeText(MiTablero.this, getString(R.string.reiniciar_confirmar), Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                TableroPropio.borrarTodo(MiTablero.this);
+                pintarBotonUsar();
+                refrescarFichas();
+            }
+        });
+
+        armarGrilla();
+        pintarBotonUsar();
+    }
+
+    private int dp(float v) {
+        return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v, getResources().getDisplayMetrics());
+    }
+
+    private void armarGrilla() {
+        LinearLayout grilla = (LinearLayout) findViewById(R.id.grillaTablero);
+        for (int fila = 0; fila < 4; fila++) {
+            LinearLayout f = new LinearLayout(this);
+            f.setOrientation(LinearLayout.HORIZONTAL);
+            grilla.addView(f, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
+            for (int col = 0; col < 6; col++) {
+                final int id = fila * 6 + col + 1;
+                FrameLayout celda = new FrameLayout(this);
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f);
+                lp.setMargins(dp(3), dp(3), dp(3), dp(3));
+                f.addView(celda, lp);
+
+                ImageView iv = new ImageView(this);
+                iv.setBackgroundResource(R.drawable.button_states_ficha_verde);
+                iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                iv.setPadding(dp(2), dp(2), dp(2), dp(4));
+                celda.addView(iv, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+                fichas[id] = iv;
+
+                TextView marca = new TextView(this);
+                marca.setText("📷");
+                marca.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
+                FrameLayout.LayoutParams mlp = new FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT,
+                        FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.END);
+                mlp.setMargins(0, dp(2), dp(6), 0);
+                celda.addView(marca, mlp);
+                marcas[id] = marca;
+
+                iv.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        editar(id);
+                    }
+                });
+            }
+        }
+        refrescarFichas();
+    }
+
+    private void refrescarFichas() {
+        for (int i = 1; i <= 24; i++) {
+            TableroPropio.ponerEnEditor(fichas[i], i);
+            marcas[i].setVisibility(TableroPropio.tieneFoto(i) ? View.VISIBLE : View.GONE);
+        }
+    }
+
+    private void pintarBotonUsar() {
+        boolean a = TableroPropio.activoGuardado(this);
+        btnUsar.setText(getString(a ? R.string.tablero_usar_si : R.string.tablero_usar_no, TableroPropio.cantidadFotos()));
+        btnUsar.setBackgroundResource(a ? R.drawable.button_states_verde : R.drawable.button_states_gris);
+    }
+
+    private Personaje original(int id) {
+        for (Personaje p : originales) if (p.getId() == id) return p;
+        return originales.get(0);
+    }
+
+    // ---------- Editor de un personaje ----------
+
+    private void editar(final int id) {
+        idEditando = id;
+        boolean[] guardadas = TableroPropio.caracteristicasGuardadas(id);
+        respuestas = guardadas != null ? guardadas : TableroPropio.desdePersonaje(original(id));
+
+        dialogEditar = new Dialog(this, R.style.PauseDialog2);
+        dialogEditar.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialogEditar.setCancelable(true);
+        dialogEditar.setContentView(R.layout.dialog_editar_personaje);
+        Display dm = getWindowManager().getDefaultDisplay();
+        dialogEditar.getWindow().setLayout(dm.getWidth(), dm.getHeight());
+
+        imgEditando = (ImageView) dialogEditar.findViewById(R.id.imgEditar);
+        TableroPropio.ponerEnEditor(imgEditando, id);
+        Button elegir = (Button) dialogEditar.findViewById(R.id.btnElegirFoto);
+        Button quitar = (Button) dialogEditar.findViewById(R.id.btnQuitarFoto);
+        Button guardar = (Button) dialogEditar.findViewById(R.id.btnGuardarPersonaje);
+        TextView titulo = (TextView) dialogEditar.findViewById(R.id.tvTituloCaracteristicas);
+        for (TextView t : new TextView[]{elegir, quitar, guardar, titulo}) t.setTypeface(type);
+
+        elegir.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent i = new Intent(Intent.ACTION_GET_CONTENT);
+                i.setType("image/*");
+                i.addCategory(Intent.CATEGORY_OPENABLE);
+                try {
+                    startActivityForResult(Intent.createChooser(i, getString(R.string.tablero_elegir_foto)), PEDIR_FOTO);
+                } catch (Exception e) {
+                    Toast.makeText(MiTablero.this, "No hay galería disponible", Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+        quitar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                TableroPropio.quitarFoto(MiTablero.this, id);
+                dialogEditar.dismiss();
+                refrescarFichas();
+                pintarBotonUsar();
+            }
+        });
+        guardar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (TableroPropio.tieneFoto(id)) {
+                    TableroPropio.guardarCaracteristicas(MiTablero.this, id, respuestas);
+                    // Si es la primera foto, el tablero se activa solo
+                    if (!TableroPropio.activoGuardado(MiTablero.this)) {
+                        TableroPropio.setActivo(MiTablero.this, true);
+                    }
+                } else {
+                    Toast.makeText(MiTablero.this, getString(R.string.tablero_falta_foto), Toast.LENGTH_SHORT).show();
+                }
+                dialogEditar.dismiss();
+                refrescarFichas();
+                pintarBotonUsar();
+            }
+        });
+
+        armarCaracteristicas((GridLayout) dialogEditar.findViewById(R.id.gridCaracteristicas));
+        dialogEditar.show();
+    }
+
+    private final Button[] chips = new Button[28];
+
+    private void armarCaracteristicas(GridLayout grid) {
+        grid.removeAllViews();
+        for (final int q : ORDEN) {
+            Button b = new Button(this);
+            int res = getResources().getIdentifier("pregunta" + q, "string", getPackageName());
+            String t = res != 0 ? getString(res) : ("#" + q);
+            b.setText(t.replace("¿", "").replace("?", "").trim());
+            b.setTypeface(type);
+            b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+            b.setTextColor(0xFFFFFFFF);
+            b.setAllCaps(false);
+            b.setMinHeight(0);
+            b.setMinimumHeight(0);
+            b.setPadding(dp(6), dp(4), dp(6), dp(6));
+            GridLayout.LayoutParams lp = new GridLayout.LayoutParams();
+            lp.width = 0;
+            lp.columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f);
+            lp.setMargins(dp(3), dp(3), dp(3), dp(3));
+            grid.addView(b, lp);
+            chips[q] = b;
+            b.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    alternar(q);
+                }
+            });
+        }
+        pintarChips();
+    }
+
+    private void alternar(int q) {
+        boolean nuevo = !respuestas[q - 1];
+        respuestas[q - 1] = nuevo;
+        if (nuevo) {
+            for (int[] g : EXCLUSIVOS) {
+                boolean esta = false;
+                for (int x : g) if (x == q) esta = true;
+                if (esta) for (int x : g) if (x != q) respuestas[x - 1] = false;
+            }
+            // Calvo: sin pelo largo
+            if (q == 17) respuestas[15] = false;
+            if (q == 16) respuestas[16] = false;
+        }
+        pintarChips();
+    }
+
+    private void pintarChips() {
+        for (int q : ORDEN) {
+            if (chips[q] == null) continue;
+            chips[q].setBackgroundResource(respuestas[q - 1] ? R.drawable.button_states_verde : R.drawable.button_states_gris);
+            chips[q].setAlpha(respuestas[q - 1] ? 1f : 0.7f);
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode != PEDIR_FOTO || resultCode != RESULT_OK || data == null || data.getData() == null) return;
+        if (TableroPropio.guardarFoto(this, idEditando, data.getData())) {
+            // Se guardan también las características marcadas hasta ahora
+            TableroPropio.guardarCaracteristicas(this, idEditando, respuestas);
+            if (imgEditando != null) TableroPropio.ponerEnEditor(imgEditando, idEditando);
+            refrescarFichas();
+            pintarBotonUsar();
+        } else {
+            Toast.makeText(this, getString(R.string.tablero_error_foto), Toast.LENGTH_LONG).show();
+        }
+    }
+}

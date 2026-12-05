@@ -1,5 +1,7 @@
 package com.sistemasmas.quienesquien.activity;
 
+import com.sistemasmas.quienesquien.TableroPropio;
+
 import com.sistemasmas.quienesquien.Logros;
 
 import com.sistemasmas.quienesquien.Monedas;
@@ -172,6 +174,7 @@ public class Juego extends Activity {
     private long tiempoInicio;
     private boolean partidaRegistrada = false;
     private int sonidoGanar, sonidoPerder;
+    private int idAdivinar = 0;
     private int dificultad = MaquinaIA.NORMAL;
     private final Historial historial = new Historial();
 
@@ -257,6 +260,7 @@ public class Juego extends Activity {
         personajesValidos1 = new PersonajesFiltrados();
 
         //CREO UN PERSONAJESERVICE PARA CADA JUGADOR
+        TableroPropio.iniciar(this);
         personajeService = new PersonajeServiceImpl();
         personajeContrincanteService = new PersonajeContrincanteServiceImpl();
 
@@ -324,6 +328,7 @@ public class Juego extends Activity {
             //IMAGENES FRONTALES
             String idNameFrente = "personaje_" + i + "_frente";
             imagenFrente[i] = (ImageView) findViewById(res.getIdentifier(idNameFrente, "id", getPackageName()));
+            TableroPropio.poner(imagenFrente[i], i);
             //IMAGENES TRASERAS
             String idNameAtras = "personaje_" + i + "_atras";
             imagenAtras[i] = (ImageView) findViewById(res.getIdentifier(idNameAtras, "id", getPackageName()));
@@ -496,7 +501,7 @@ public class Juego extends Activity {
         nroPersonaje1 = personaje1.getId();
         //Toast.makeText(this, ""+nroPersonaje, Toast.LENGTH_SHORT).show();
         resId = this.getResources().getIdentifier("personaje" + nroPersonaje1, "drawable", this.getPackageName());
-        personaje.setImageResource(resId);
+        TableroPropio.poner(personaje, nroPersonaje1);
 
         //CREO EL PERSONAJE ALEATORIO DEL CONTRINCANTE
         personajeContrincante = personajeContrincanteService.personajeRandom();
@@ -695,6 +700,7 @@ public class Juego extends Activity {
                     adivinar=false;
                 }
             resIdAdivinar = this.getResources().getIdentifier("personaje" + p, "drawable", this.getPackageName());
+            idAdivinar = p;
             dialogAdivinar();
             }
 
@@ -1527,7 +1533,7 @@ public class Juego extends Activity {
         final Personaje personajeRandomAAdivinar = personajeContrincanteService.personajeRandomAAdivinar();
         int idImagen = this.getResources().getIdentifier("personaje" + personajeRandomAAdivinar.getId(), "drawable", this.getPackageName());
         //PONGO LA FOTO DEL PERSONAJE A ADIVINAR X EL CONTRINCANTE
-        personaje.setImageResource(idImagen);
+        TableroPropio.poner(personaje, personajeRandomAAdivinar.getId());
         //PREGUNTA ALEATORIA DEL CONTRINCANTE
         tvPregunta.setText(getString(R.string.adivina_contrincante));
 
@@ -1592,7 +1598,7 @@ public class Juego extends Activity {
         btnNo.setTypeface(type);
 
         //PONGO LA FOTO DE MI PERSONAJE
-        personaje.setImageResource(resId);
+        TableroPropio.poner(personaje, nroPersonaje1);
         //PREGUNTA ALEATORIA DEL CONTRINCANTE
         dificultad = MaquinaIA.getDificultad(this);
         preguntaContrincante = MaquinaIA.elegirPregunta(dificultad,
@@ -1912,6 +1918,7 @@ public class Juego extends Activity {
             //IMAGENES FRONTALES
             String idNameFrente = "personaje_" + i + "_frente";
             imagenFrenteContrincante[i] = (ImageView) dialogTableroContrincante.findViewById(res.getIdentifier(idNameFrente, "id", getPackageName()));
+            TableroPropio.poner(imagenFrenteContrincante[i], i);
             //IMAGENES TRASERAS
             String idNameAtras = "personaje_" + i + "_atras";
             imagenAtrasContrincante[i] = (ImageView) dialogTableroContrincante.findViewById(res.getIdentifier(idNameAtras, "id", getPackageName()));
@@ -2103,13 +2110,13 @@ public class Juego extends Activity {
         if(resultado==2){
             tvResultado.setText(getResources().getString(R.string.perdiste));
             // Mostrar quién era el personaje de la máquina
-            personaje.setImageResource(resIdContrincante);
+            TableroPropio.poner(personaje, nroPersonajeContrincante);
             personaje.setVisibility(View.VISIBLE);
             btnContinuarVideo.setVisibility(View.VISIBLE);
             linearDialog.setBackgroundResource(R.drawable.button_selector_rosa);
         }else{
             tvResultado.setText(getResources().getString(R.string.adivinaste));
-            personaje.setImageResource(resIdContrincante);
+            TableroPropio.poner(personaje, nroPersonajeContrincante);
             linearDialog.setBackgroundResource(R.drawable.button_selector_verde);
 
             final ConfettiView viewKonfetti = (ConfettiView) dialogResultado.findViewById(R.id.viewKonfetti);
@@ -2243,7 +2250,7 @@ public class Juego extends Activity {
         btnSi.setTypeface(type);
         btnNo.setTypeface(type);
         tvPregunta.setText(getString(R.string.deseas_adivinar));
-        personaje.setImageResource(resIdAdivinar);
+        TableroPropio.poner(personaje, idAdivinar);
 
 
         StyleableToast st = new StyleableToast
@@ -2359,7 +2366,7 @@ public class Juego extends Activity {
                 .withEndAction(new Runnable() {
                     @Override
                     public void run() {
-                        imagen.setImageResource(res);
+                        TableroPropio.poner(imagen, nroPersonaje1);
                         imagen.setTranslationX(direccion * 40 * getResources().getDisplayMetrics().density);
                         imagen.animate().translationX(0).alpha(1f).setDuration(150).start();
                     }

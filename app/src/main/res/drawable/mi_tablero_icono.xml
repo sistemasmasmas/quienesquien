@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ícono "Mi tablero": foto con una carita -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp"
+    android:viewportWidth="48" android:viewportHeight="48">
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M8,10 H40 A3,3 0 0 1 43,13 V37 A3,3 0 0 1 40,40 H8 A3,3 0 0 1 5,37 V13 A3,3 0 0 1 8,10 Z" />
+    <path android:fillColor="#2ECC71"
+        android:pathData="M9,14 H39 V36 H9 Z" />
+    <path android:fillColor="#F5C6A5"
+        android:pathData="M24,17 A7,7 0 1 1 23.99,17 Z" />
+    <path android:fillColor="#2C3E50"
+        android:pathData="M17,23 A7,6 0 0 1 31,23 L31,21 A7,5 0 0 0 17,21 Z" />
+    <path android:fillColor="#E74C3C"
+        android:pathData="M14,36 C15,30 33,30 34,36 Z" />
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M30,4 H38 L40,8 H28 Z" />
+</vector>

@@ -158,4 +158,16 @@ Costa %1$d monete.</string>
     <string name="logro_leyenda_d">Vinci una serie al meglio di 5</string>
     <string name="logro_veterano">Veterano</string>
     <string name="logro_veterano_d">Arriva a 10 vittorie</string>
+    <string name="mi_tablero">Il mio tabellone</string>
+    <string name="tablero_borrar">Cancella tutto</string>
+    <string name="tablero_ayuda">Tocca un personaggio per usare una tua foto e segnare com\'è</string>
+    <string name="tablero_usar_si">Uso il mio tabellone (%1$d foto)</string>
+    <string name="tablero_usar_no">Tabellone originale (%1$d foto)</string>
+    <string name="tablero_sin_fotos">Prima aggiungi almeno una foto</string>
+    <string name="tablero_elegir_foto">Scegli foto</string>
+    <string name="tablero_quitar_foto">Togli foto</string>
+    <string name="tablero_guardar">Salva</string>
+    <string name="tablero_caracteristicas">Com\'è? Segna cosa ha:</string>
+    <string name="tablero_falta_foto">Scegli una foto per questo personaggio</string>
+    <string name="tablero_error_foto">Impossibile aprire quella foto</string>
 </resources>

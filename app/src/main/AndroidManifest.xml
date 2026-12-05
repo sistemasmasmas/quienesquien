@@ -30,6 +30,10 @@
             android:screenOrientation="landscape" />
 
         <activity
+            android:name=".activity.MiTablero"
+            android:screenOrientation="landscape" />
+
+        <activity
             android:name=".activity.JuegoOnline"
             android:screenOrientation="landscape" />
 

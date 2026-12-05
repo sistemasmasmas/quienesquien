@@ -170,4 +170,16 @@ Costs %1$d coins.</string>
     <string name="logro_leyenda_d">Win a best-of-5 series</string>
     <string name="logro_veterano">Veteran</string>
     <string name="logro_veterano_d">Reach 10 wins</string>
+    <string name="mi_tablero">My board</string>
+    <string name="tablero_borrar">Erase all</string>
+    <string name="tablero_ayuda">Tap a character to use your own photo and mark what it looks like</string>
+    <string name="tablero_usar_si">Using my board (%1$d photos)</string>
+    <string name="tablero_usar_no">Original board (%1$d photos)</string>
+    <string name="tablero_sin_fotos">Add at least one photo first</string>
+    <string name="tablero_elegir_foto">Choose photo</string>
+    <string name="tablero_quitar_foto">Remove photo</string>
+    <string name="tablero_guardar">Save</string>
+    <string name="tablero_caracteristicas">What is it like? Mark what it has:</string>
+    <string name="tablero_falta_foto">Choose a photo for this character</string>
+    <string name="tablero_error_foto">Could not open that photo</string>
 </resources>
