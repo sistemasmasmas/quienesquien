@@ -2309,8 +2309,10 @@ public class Juego extends Activity {
         btnOpciones.setVisibility(View.VISIBLE);
         btnBack.setVisibility(View.VISIBLE);
         btnMonedas.setVisibility(View.VISIBLE);
+        findViewById(R.id.btnSalvavidas).setVisibility(View.VISIBLE);
 
         btnOpciones.startAnimation(animAnticipateOvershoot);
+        findViewById(R.id.btnSalvavidas).startAnimation(animAnticipateOvershoot);
         btnBack.startAnimation(animAnticipateOvershoot);
         btnAdivinar.startAnimation(animAnticipateOvershoot);
         btnMonedas.startAnimation(animAnticipateOvershoot);
@@ -2602,6 +2604,7 @@ public class Juego extends Activity {
 
     public void mostrarBotonPreguntar(){
         btnPreguntar.setVisibility(View.VISIBLE);
+        findViewById(R.id.btnSalvavidas).setVisibility(View.VISIBLE);
         btnPreguntar.startAnimation(animAnticipateOvershoot);
     }
 
@@ -2611,6 +2614,7 @@ public class Juego extends Activity {
         btnOpciones.setVisibility(View.INVISIBLE);
         btnBack.setVisibility(View.INVISIBLE);
         btnMonedas.setVisibility(View.INVISIBLE);
+        findViewById(R.id.btnSalvavidas).setVisibility(View.INVISIBLE);
     }
 
     @Override
