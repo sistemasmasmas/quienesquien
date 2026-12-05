@@ -4,7 +4,7 @@ import com.sistemasmas.quienesquien.ui.ConfettiView;
 
 import com.sistemasmas.quienesquien.ui.StyleableToast;
 
-/*import com.google.firebase.database.DataSnapshot;
+
 import com.sistemasmas.quienesquien.bo.Personaje;
 import com.sistemasmas.quienesquien.bo.Preguntas;
 import com.sistemasmas.quienesquien.dao.PersonajeDao;
