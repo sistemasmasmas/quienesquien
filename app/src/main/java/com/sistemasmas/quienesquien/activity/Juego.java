@@ -414,7 +414,7 @@ public class Juego extends Activity {
                                 .textColor(Color.WHITE)
                                 .backgroundColor(ContextCompat.getColor(Juego.this, R.color.naranja))
                                 .duration(LENGTH_LONG)
-                                .icon(R.drawable.salvavida)
+                                .icon(R.drawable.salvavidas_icono)
                                 .spinIcon()
                                 .textBold()
                                 .alpha(255)
@@ -538,7 +538,7 @@ public class Juego extends Activity {
                             .textColor(Color.WHITE)
                             .backgroundColor(ContextCompat.getColor(Juego.this, R.color.naranja))
                             .duration(LENGTH_LONG)
-                            .icon(R.drawable.salvavida)
+                            .icon(R.drawable.salvavidas_icono)
                             .spinIcon()
                             .textBold()
                             .alpha(255)
@@ -1236,7 +1236,7 @@ public class Juego extends Activity {
                         .textColor(Color.WHITE)
                         .backgroundColor(ContextCompat.getColor(Juego.this, R.color.naranja))
                         .duration(LENGTH_LONG)
-                        .icon(R.drawable.salvavida)
+                        .icon(R.drawable.salvavidas_icono)
                         .spinIcon()
                         .textBold()
                         .alpha(255)
@@ -1401,7 +1401,7 @@ public class Juego extends Activity {
                             .textColor(Color.WHITE)
                             .backgroundColor(ContextCompat.getColor(Juego.this, R.color.naranja))
                             .duration(LENGTH_LONG)
-                            .icon(R.drawable.salvavida)
+                            .icon(R.drawable.salvavidas_icono)
                             .spinIcon()
                             .textBold()
                             .alpha(255)
@@ -1418,7 +1418,7 @@ public class Juego extends Activity {
                             .textColor(Color.WHITE)
                             .backgroundColor(ContextCompat.getColor(Juego.this, R.color.naranja))
                             .duration(LENGTH_LONG)
-                            .icon(R.drawable.salvavida)
+                            .icon(R.drawable.salvavidas_icono)
                             .spinIcon()
                             .textBold()
                             .alpha(255)
@@ -1892,7 +1892,7 @@ public class Juego extends Activity {
                     .textColor(Color.WHITE)
                     .backgroundColor(ContextCompat.getColor(Juego.this, R.color.naranja))
                     .duration(LENGTH_LONG)
-                    .icon(R.drawable.salvavida)
+                    .icon(R.drawable.salvavidas_icono)
                     .spinIcon()
                     .textBold()
                     .alpha(255)
@@ -2260,7 +2260,7 @@ public class Juego extends Activity {
                 .textColor(Color.WHITE)
                 .backgroundColor(ContextCompat.getColor(Juego.this, R.color.naranja))
                 .duration(LENGTH_LONG)
-                .icon(R.drawable.salvavida)
+                .icon(R.drawable.salvavidas_icono)
                 .spinIcon()
                 .textBold()
                 .alpha(255)
@@ -2385,8 +2385,15 @@ public class Juego extends Activity {
         }
         // Se equivocó: tiembla su personaje y el botón, y se le explica
         erroresRespuesta++;
-        miPersonaje.startAnimation(AnimationUtils.loadAnimation(Juego.this, R.anim.shake));
-        boton.startAnimation(AnimationUtils.loadAnimation(Juego.this, R.anim.shake));
+        // Tiembla toda la ventana de la pregunta y el celular vibra cortito
+        View ventana = ((android.view.ViewGroup) dialogPregunta.findViewById(android.R.id.content)).getChildAt(0);
+        if (ventana != null) {
+            ventana.startAnimation(AnimationUtils.loadAnimation(Juego.this, R.anim.temblor));
+        } else {
+            miPersonaje.startAnimation(AnimationUtils.loadAnimation(Juego.this, R.anim.temblor));
+        }
+        boton.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS,
+                android.view.HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
         if (sonidos != EstadoSonido.SOUND_OFF) {
             soundPool.play(sonidoPerder, 0.5f, 0.5f, 1, 0, 1.6f);
         }
@@ -2431,7 +2438,7 @@ public class Juego extends Activity {
                 .typeface(type)
                 .textColor(Color.WHITE)
                 .backgroundColor(ContextCompat.getColor(Juego.this, R.color.naranja))
-                .icon(R.drawable.salvavida)
+                .icon(R.drawable.salvavidas_icono)
                 .build().show();
     }
 
@@ -2569,7 +2576,7 @@ public class Juego extends Activity {
                     .textColor(Color.WHITE)
                     .backgroundColor(ContextCompat.getColor(Juego.this, R.color.naranja))
                     .duration(LENGTH_LONG)
-                    .icon(R.drawable.salvavida)
+                    .icon(R.drawable.salvavidas_icono)
                     .build().show();
         }
     }

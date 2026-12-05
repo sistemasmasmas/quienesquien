@@ -728,7 +728,7 @@
             android:padding="6dp"
             android:scaleType="fitCenter"
             android:contentDescription="@string/salvavidas"
-            android:src="@drawable/salvavida"/>
+            android:src="@drawable/salvavidas_icono"/>
 
         <Button
             android:id="@+id/btnAdivinar"

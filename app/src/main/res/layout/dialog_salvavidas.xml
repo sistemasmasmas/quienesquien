@@ -20,7 +20,7 @@
             android:id="@+id/imgSalvavidas"
             android:layout_width="64dp"
             android:layout_height="64dp"
-            android:src="@drawable/salvavida" />
+            android:src="@drawable/salvavidas_icono" />
 
         <TextView
             android:id="@+id/tvTituloSalvavidas"

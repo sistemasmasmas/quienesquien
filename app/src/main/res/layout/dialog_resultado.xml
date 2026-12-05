@@ -22,11 +22,7 @@
         android:background="@drawable/button_selector_verde"
         android:orientation="vertical"
         android:gravity="center_horizontal"
-        android:layout_marginRight="138dp"
-        android:layout_marginEnd="138dp"
-        android:layout_centerVertical="true"
-        android:layout_alignParentRight="true"
-        android:layout_alignParentEnd="true">
+        android:layout_centerInParent="true">
 
 
         <TextView

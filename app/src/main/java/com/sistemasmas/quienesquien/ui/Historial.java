@@ -134,7 +134,7 @@ public class Historial {
 
         if (it.idPregunta < 0) {
             ImageView sv = new ImageView(c);
-            sv.setImageResource(R.drawable.salvavida);
+            sv.setImageResource(R.drawable.salvavidas_icono);
             fila.addView(sv, new LinearLayout.LayoutParams(dp(c, 26), dp(c, 26)));
             texto.setText(c.getString(R.string.historial_salvavidas, -it.idPregunta));
             texto.setPadding(dp(c, 6), 0, 0, 0);

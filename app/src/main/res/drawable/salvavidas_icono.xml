@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Salvavidas: aro blanco con 4 franjas rojas -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp"
+    android:viewportWidth="48" android:viewportHeight="48">
+    <!-- sombra -->
+    <path android:fillColor="#33000000"
+        android:fillType="evenOdd"
+        android:pathData="M24,5 A20,20 0 1 1 23.99,5 Z M24,15 A10,10 0 1 0 24.01,15 Z" />
+    <!-- aro blanco -->
+    <path android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M24,3 A20,20 0 1 1 23.99,3 Z M24,13 A10,10 0 1 0 24.01,13 Z" />
+    <!-- franjas rojas -->
+    <path android:fillColor="#E74C3C"
+        android:pathData="M16.93,5.93 A20,20 0 0 1 31.07,5.93 L27.54,15.46 A10,10 0 0 0 20.46,15.46 Z" />
+    <path android:fillColor="#E74C3C"
+        android:pathData="M42.07,15.93 A20,20 0 0 1 42.07,30.07 L32.54,26.54 A10,10 0 0 0 32.54,19.46 Z" />
+    <path android:fillColor="#E74C3C"
+        android:pathData="M31.07,40.07 A20,20 0 0 1 16.93,40.07 L20.46,30.54 A10,10 0 0 0 27.54,30.54 Z" />
+    <path android:fillColor="#E74C3C"
+        android:pathData="M5.93,30.07 A20,20 0 0 1 5.93,15.93 L15.46,19.46 A10,10 0 0 0 15.46,26.54 Z" />
+    <!-- borde -->
+    <path android:fillColor="#00000000" android:strokeColor="#B0BEC5" android:strokeWidth="1"
+        android:pathData="M24,3 A20,20 0 1 1 23.99,3 Z M24,13 A10,10 0 1 0 24.01,13 Z" />
+</vector>
