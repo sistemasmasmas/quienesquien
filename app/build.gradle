@@ -12,7 +12,7 @@ android {
         targetSdk 34
         // GitHub Actions pasa un número que sube solo en cada compilación,
         // así el celular acepta la versión nueva encima de la anterior.
-        versionCode (System.getenv('VERSION_CODE') ?: '2') as int
+        versionCode Integer.parseInt(System.getenv('VERSION_CODE') ?: '2')
         versionName "2.0." + (System.getenv('VERSION_CODE') ?: 'dev')
     }
 
