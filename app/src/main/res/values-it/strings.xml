@@ -114,4 +114,6 @@
     <string name="anterior">Precedente</string>
     <string name="siguiente">Successivo</string>
     <string name="fichas_proxima_partida">La modalità tessere si applica dalla prossima partita</string>
+    <string name="fijate_si">Guarda bene! Osserva il tuo personaggio: la risposta è SÌ</string>
+    <string name="fijate_no">Guarda bene! Osserva il tuo personaggio: la risposta è NO</string>
 </resources>

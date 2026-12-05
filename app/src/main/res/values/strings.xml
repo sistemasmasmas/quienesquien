@@ -131,4 +131,6 @@
     <string name="anterior">Anterior</string>
     <string name="siguiente">Siguiente</string>
     <string name="fichas_proxima_partida">El modo de fichas se aplica desde la próxima partida</string>
+    <string name="fijate_si">¡Fijate bien! Mirá tu personaje: la respuesta es SÍ</string>
+    <string name="fijate_no">¡Fijate bien! Mirá tu personaje: la respuesta es NO</string>
 </resources>

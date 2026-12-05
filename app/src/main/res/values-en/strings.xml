@@ -126,4 +126,6 @@
     <string name="anterior">Previous</string>
     <string name="siguiente">Next</string>
     <string name="fichas_proxima_partida">The card mode applies from the next game</string>
+    <string name="fijate_si">Look again! Check your character: the answer is YES</string>
+    <string name="fijate_no">Look again! Check your character: the answer is NO</string>
 </resources>

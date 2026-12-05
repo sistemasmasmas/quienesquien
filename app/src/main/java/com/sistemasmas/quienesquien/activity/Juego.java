@@ -1807,19 +1807,20 @@ public class Juego extends Activity {
         }
         //Toast.makeText(this, "" + listaDePersonajesATacharContrincante, Toast.LENGTH_SHORT).show();
 
+        // Respondés vos: si la respuesta no coincide con tu personaje, el juego te avisa y no avanza
+        final boolean respuestaCorrecta = cumpleCaracteristicaContrincante;
+        final String textoPregunta = textoPreguntaContrincante;
         btnNo.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                dialogTableroContrincante();
-                dialogPregunta.dismiss();
+                responderMaquina(false, respuestaCorrecta, textoPregunta, personaje, view);
             }
         });
 
         btnSi.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                dialogTableroContrincante();
-                dialogPregunta.dismiss();
+                responderMaquina(true, respuestaCorrecta, textoPregunta, personaje, view);
             }
         });
 
@@ -2298,6 +2299,35 @@ public class Juego extends Activity {
                         imagen.animate().translationX(0).alpha(1f).setDuration(150).start();
                     }
                 }).start();
+    }
+
+    // Respuesta del jugador a la pregunta de la máquina
+    private void responderMaquina(boolean dijoSi, boolean correcta, String pregunta, ImageView miPersonaje, View boton) {
+        if (dijoSi == correcta) {
+            if (sonidos != EstadoSonido.SOUND_OFF) {
+                soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+            }
+            dialogTableroContrincante();
+            dialogPregunta.dismiss();
+            return;
+        }
+        // Se equivocó: tiembla su personaje y el botón, y se le explica
+        miPersonaje.startAnimation(AnimationUtils.loadAnimation(Juego.this, R.anim.shake));
+        boton.startAnimation(AnimationUtils.loadAnimation(Juego.this, R.anim.shake));
+        if (sonidos != EstadoSonido.SOUND_OFF) {
+            soundPool.play(sonidoPerder, 0.5f, 0.5f, 1, 0, 1.6f);
+        }
+        String detalle = pregunta == null ? "" : pregunta.replace("¿", "").replace("?", "").trim();
+        String msg = getString(correcta ? R.string.fijate_si : R.string.fijate_no);
+        if (!detalle.isEmpty()) {
+            msg = msg + "\n(" + detalle + ")";
+        }
+        new StyleableToast.Builder(Juego.this)
+                .text(msg)
+                .typeface(type)
+                .textColor(Color.WHITE)
+                .backgroundColor(ContextCompat.getColor(Juego.this, R.color.naranja))
+                .build().show();
     }
 
     // ===== MODO CLASICO =====
