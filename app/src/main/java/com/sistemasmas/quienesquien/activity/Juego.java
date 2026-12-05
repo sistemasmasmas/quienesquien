@@ -1,5 +1,7 @@
 package com.sistemasmas.quienesquien.activity;
 
+import com.sistemasmas.quienesquien.service.MaquinaIA;
+
 import com.sistemasmas.quienesquien.ui.ConfettiView;
 
 import com.sistemasmas.quienesquien.ui.StyleableToast;
@@ -159,6 +161,7 @@ public class Juego extends Activity {
     private long tiempoInicio;
     private boolean partidaRegistrada = false;
     private int sonidoGanar, sonidoPerder;
+    private int dificultad = MaquinaIA.NORMAL;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -191,6 +194,7 @@ public class Juego extends Activity {
         sonidoGanar = soundPool.load(getBaseContext(), R.raw.ganar, 1);
         sonidoPerder = soundPool.load(getBaseContext(), R.raw.perder, 1);
         tiempoInicio = System.currentTimeMillis();
+        dificultad = MaquinaIA.getDificultad(this);
         //CARGO EL ESTADO PARA VER SI SE DAN VUELTA AUTOMATICAMENTE O MANUALMENTE
         giroAutomatico = settings.getBoolean(Preferences.PREFS_GIRO, false);
         //CARGO EL ESTADO PARA VER QUIEN EMPIEZA
@@ -1188,6 +1192,16 @@ public class Juego extends Activity {
         cerrarX.setTypeface(type);
         tvGiroAutomatico.setTypeface(type);
         btnGiroAutomatico.setTypeface(type);
+        MaquinaIA.configurarBoton(this, (Button) dialogOpciones.findViewById(R.id.btnDificultad),
+                (TextView) dialogOpciones.findViewById(R.id.tvDificultad), type, new Runnable() {
+                    @Override
+                    public void run() {
+                        dificultad = MaquinaIA.getDificultad(Juego.this);
+                        if (sonidos != EstadoSonido.SOUND_OFF) {
+                            soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                        }
+                    }
+                });
 
 
         //SETEO
@@ -1339,44 +1353,30 @@ public class Juego extends Activity {
 
 //VER TEMA DE LOS PERSONAJES QUE ADIVINA EL CONTRINCANTE...HACER ALGO DE RANDOM SEGUN LA CANT DE PERSONAJES VALIDOS PARA EL CONTRINCANTE
     public void adivinarOPreguntarContrincante(){
-        //ELIJO UN NUMERO DEL 1 AL 10
-        Random rn = new Random();
-        int random =rn.nextInt(10) + 1;
-
-        //si me queda un personaje o al contrincante le queda un personaje, que adivine
-        if(listaDePersonajesATachar1.size()==23 || listaDePersonajesATacharContrincante.size()==23){
+        // Una sola acción por turno: o adivina o pregunta (antes podían abrirse las dos).
+        int quedanMaquina = 24 - listaDePersonajesATacharContrincante.size();
+        int quedanJugador = 24 - listaDePersonajesATachar1.size();
+        dificultad = MaquinaIA.getDificultad(this);
+        if (MaquinaIA.debeAdivinar(dificultad, quedanMaquina, quedanJugador)) {
             adivinaContrincante();
-        }
-        //cuando le quedan dos personajes, que adivine el 70% de las veces
-        if(listaDePersonajesATacharContrincante.size()==22){
-            if(random>3){
-                adivinaContrincante();
-            }else{
-                dialogPreguntaContrincante();
-            }
-        }
-        //cuando me queden 2 personajes, que adivine el 50% de las veces
-        if(listaDePersonajesATachar1.size()==22){
-            if(random>5){
-                adivinaContrincante();
-            }else{
-                dialogPreguntaContrincante();
-            }
-        }
-
-        //cuando me queden o le queden 3 personajes, que adivine el 20% de las veces
-        if(listaDePersonajesATachar1.size() == 21 || listaDePersonajesATacharContrincante.size()==21){
-            if(random>8){
-                adivinaContrincante();
-            }else{
-                dialogPreguntaContrincante();
-            }
-        }
-        //si le quedan más de 21 personajes que pregunte siempre
-        if(listaDePersonajesATachar1.size()<21){
+        } else {
             dialogPreguntaContrincante();
         }
+    }
 
+    // La máquina adivinó mal: tacha a ese personaje para no repetirlo.
+    private void maquinaFallo(Personaje p) {
+        personajeContrincanteService.tacharPersonajeValidoAlResolverMal(p.getId());
+        if (!listaDePersonajesATacharContrincante.contains(p.getId())) {
+            listaDePersonajesATacharContrincante.add(p.getId());
+        }
+        new StyleableToast.Builder(Juego.this)
+                .text(getString(R.string.maquina_fallo))
+                .typeface(type)
+                .textColor(Color.WHITE)
+                .backgroundColor(ContextCompat.getColor(Juego.this, R.color.verde))
+                .duration(LENGTH_LONG)
+                .build().show();
     }
 
 
@@ -1416,6 +1416,8 @@ public class Juego extends Activity {
                 if(personajeRandomAAdivinar==personaje1){
                     resultado=2;
                     resultado();
+                } else {
+                    maquinaFallo(personajeRandomAAdivinar);
                 }
                 dialogAdivinaContrincante.dismiss();
             }
@@ -1428,6 +1430,8 @@ public class Juego extends Activity {
                 if(personajeRandomAAdivinar==personaje1){
                     resultado=2;
                     resultado();
+                } else {
+                    maquinaFallo(personajeRandomAAdivinar);
                 }
                 dialogAdivinaContrincante.dismiss();
             }
@@ -1466,7 +1470,13 @@ public class Juego extends Activity {
         //PONGO LA FOTO DE MI PERSONAJE
         personaje.setImageResource(resId);
         //PREGUNTA ALEATORIA DEL CONTRINCANTE
-        preguntaContrincante = personajeContrincanteService.preguntaRandom(personaje1);
+        dificultad = MaquinaIA.getDificultad(this);
+        preguntaContrincante = MaquinaIA.elegirPregunta(dificultad,
+                personajeContrincanteService.getPreguntas(),
+                personajeContrincanteService.getPersonajesValidos());
+        if (preguntaContrincante == null) {
+            preguntaContrincante = personajeContrincanteService.preguntaRandom(personaje1);
+        }
         String textoPreguntaContrincante = preguntaContrincante.getPregunta();
         preguntaSeleccionadaContrincante = preguntaContrincante.getId();
         tvPregunta.setText(textoPreguntaContrincante);

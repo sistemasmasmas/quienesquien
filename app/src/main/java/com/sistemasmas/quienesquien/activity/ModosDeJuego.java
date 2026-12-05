@@ -1,5 +1,7 @@
 package com.sistemasmas.quienesquien.activity;
 
+import com.sistemasmas.quienesquien.service.MaquinaIA;
+
 import com.sistemasmas.quienesquien.Estadisticas;
 
 import com.sistemasmas.quienesquien.ui.StyleableToast;
@@ -258,7 +260,7 @@ public class ModosDeJuego extends Activity {
         });
 
         if(rbToogleA.isChecked()){
-            tvModoJuego.setText(getString(R.string.juega_android));
+            tvModoJuego.setText(textoModoMaquina());
             tvModoJuego.setTextColor(getResources().getColor(R.color.rosa));
             modo=1;
             /*btnJugar.setVisibility(View.VISIBLE);
@@ -282,7 +284,7 @@ public class ModosDeJuego extends Activity {
         rbToogleA.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                tvModoJuego.setText(getString(R.string.juega_android));
+                tvModoJuego.setText(textoModoMaquina());
                 tvModoJuego.setTextColor(getResources().getColor(R.color.rosa));
 
                 /*StyleableToast st = new StyleableToast
@@ -521,6 +523,18 @@ public class ModosDeJuego extends Activity {
         cerrarX.setTypeface(type);
         tvGiroAutomatico.setTypeface(type);
         btnGiroAutomatico.setTypeface(type);
+        MaquinaIA.configurarBoton(this, (Button) dialogOpciones.findViewById(R.id.btnDificultad),
+                (TextView) dialogOpciones.findViewById(R.id.tvDificultad), type, new Runnable() {
+                    @Override
+                    public void run() {
+                        if (sonidos != EstadoSonido.SOUND_OFF) {
+                            soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                        }
+                        if (modo == 1) {
+                            tvModoJuego.setText(textoModoMaquina());
+                        }
+                    }
+                });
 
 
         //SETEO
@@ -644,6 +658,15 @@ public class ModosDeJuego extends Activity {
         dialogOpciones.show();
     }
 
+
+    // "Juega contra la máquina!" + la dificultad elegida, más chica abajo
+    private CharSequence textoModoMaquina() {
+        String titulo = getString(R.string.juega_android);
+        String sub = getString(R.string.dificultad) + ": " + MaquinaIA.nombre(this);
+        android.text.SpannableString sp = new android.text.SpannableString(titulo + "\n" + sub);
+        sp.setSpan(new android.text.style.RelativeSizeSpan(0.45f), titulo.length() + 1, sp.length(), 0);
+        return sp;
+    }
 
     //PANTALLA DE ESTADISTICAS (BOTON DEL TROFEO)
     private boolean confirmarReinicio = false;

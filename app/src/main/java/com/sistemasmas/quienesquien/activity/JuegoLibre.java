@@ -750,6 +750,7 @@ public class JuegoLibre extends Activity {
         tvGiroAutomatico.setTypeface(type);
         btnGiroAutomatico.setTypeface(type);
         relativeGiroAutomatico.setVisibility(View.GONE);
+        dialogOpciones.findViewById(R.id.relativeDificultad).setVisibility(View.GONE);
 
 
 

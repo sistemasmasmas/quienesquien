@@ -80,4 +80,9 @@
     <string name="nuevo_record">NUOVO RECORD!</string>
     <string name="reiniciar_confirmar">Tocca di nuovo per cancellare tutto</string>
     <string name="reiniciado">Statistiche cancellate</string>
+    <string name="dificultad">Difficoltà macchina</string>
+    <string name="dificultad_facil">Facile</string>
+    <string name="dificultad_normal">Normale</string>
+    <string name="dificultad_dificil">Difficile</string>
+    <string name="maquina_fallo">La macchina ha sbagliato! Non era il tuo personaggio.</string>
 </resources>

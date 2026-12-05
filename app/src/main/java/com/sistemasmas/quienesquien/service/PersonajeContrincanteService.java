@@ -44,4 +44,6 @@ public interface PersonajeContrincanteService {
     PersonajesFiltrados buscarPersonajePorTieneRulos(boolean tieneRulos);
     PersonajesFiltrados buscarPersonajePorTieneAritos(boolean tieneAritos);
 
+    List<Personaje> getPersonajesValidos();
+    List<Preguntas> getPreguntas();
 }

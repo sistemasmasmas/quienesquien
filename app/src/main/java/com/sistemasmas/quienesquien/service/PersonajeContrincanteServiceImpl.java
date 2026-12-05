@@ -981,4 +981,14 @@ public class PersonajeContrincanteServiceImpl implements PersonajeContrincanteSe
         //listaPreguntasNoRealizadas = listaTemporalDePreguntasAMostrar;
         return listaPreguntasNoRealizadas;
     }
+
+    @Override
+    public List<Personaje> getPersonajesValidos() {
+        return listaPersonajesValidos;
+    }
+
+    @Override
+    public List<Preguntas> getPreguntas() {
+        return listaPreguntas;
+    }
 }
