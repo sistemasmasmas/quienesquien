@@ -91,4 +91,15 @@
     <string name="historial_maquina">Domande della macchina</string>
     <string name="historial_cerrar">Indietro</string>
     <string name="historial_intento">È questo?</string>
+    <string name="serie_titulo">Partite</string>
+    <string name="serie_unica">Singola</string>
+    <string name="serie_mejor_de">Al meglio di %1$d</string>
+    <string name="serie_marcador">Tu %1$d – %2$d Macchina</string>
+    <string name="serie_partida">Partita %1$d · al meglio di %2$d</string>
+    <string name="serie_ganaste">HAI VINTO LA SERIE!</string>
+    <string name="serie_perdiste">LA MACCHINA HA VINTO LA SERIE</string>
+    <string name="serie_siguiente">PROSSIMA PARTITA</string>
+    <string name="serie_nueva">NUOVA SERIE</string>
+    <string name="est_series_jugadas">Serie giocate</string>
+    <string name="est_series_ganadas">Serie vinte</string>
 </resources>

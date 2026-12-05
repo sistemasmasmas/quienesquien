@@ -103,4 +103,15 @@
     <string name="historial_maquina">Machine questions</string>
     <string name="historial_cerrar">Back</string>
     <string name="historial_intento">Is it this one?</string>
+    <string name="serie_titulo">Games</string>
+    <string name="serie_unica">Single</string>
+    <string name="serie_mejor_de">Best of %1$d</string>
+    <string name="serie_marcador">You %1$d – %2$d Machine</string>
+    <string name="serie_partida">Game %1$d · best of %2$d</string>
+    <string name="serie_ganaste">YOU WON THE SERIES!</string>
+    <string name="serie_perdiste">THE MACHINE WON THE SERIES</string>
+    <string name="serie_siguiente">NEXT GAME</string>
+    <string name="serie_nueva">NEW SERIES</string>
+    <string name="est_series_jugadas">Series played</string>
+    <string name="est_series_ganadas">Series won</string>
 </resources>

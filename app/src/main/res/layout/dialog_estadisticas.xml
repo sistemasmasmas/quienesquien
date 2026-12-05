@@ -22,7 +22,7 @@
             android:layout_height="wrap_content"
             android:text="@string/estadisticas"
             android:textColor="@android:color/white"
-            android:textSize="32sp" />
+            android:textSize="28sp" />
 
         <TextView
             android:id="@+id/tvSubtituloEstadisticas"
@@ -85,6 +85,23 @@
                 android:id="@+id/tvMejorTiempo"
                 style="@style/CajaEstadistica"
                 android:background="@drawable/button_states_celeste" />
+        </LinearLayout>
+
+        <!-- Fila 3: series al mejor de N -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvSeriesJugadas"
+                style="@style/CajaEstadistica"
+                android:background="@drawable/button_states_violeta" />
+
+            <TextView
+                android:id="@+id/tvSeriesGanadas"
+                style="@style/CajaEstadistica"
+                android:background="@drawable/button_states_violeta" />
         </LinearLayout>
 
         <LinearLayout

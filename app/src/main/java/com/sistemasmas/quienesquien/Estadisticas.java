@@ -15,8 +15,10 @@ public final class Estadisticas {
     private static final String MEJOR_RACHA = "mejor_racha";
     private static final String MENOS_PREGUNTAS = "menos_preguntas";
     private static final String MEJOR_TIEMPO = "mejor_tiempo";
+    private static final String SERIES_JUGADAS = "series_jugadas";
+    private static final String SERIES_GANADAS = "series_ganadas";
 
-    public final int jugadas, ganadas, racha, mejorRacha, menosPreguntas, mejorTiempoSeg;
+    public final int jugadas, ganadas, racha, mejorRacha, menosPreguntas, mejorTiempoSeg, seriesJugadas, seriesGanadas;
 
     /** Qué récords se rompieron en la última partida. */
     public boolean nuevoRecordRacha, nuevoRecordPreguntas, nuevoRecordTiempo;
@@ -28,6 +30,8 @@ public final class Estadisticas {
         mejorRacha = p.getInt(MEJOR_RACHA, 0);
         menosPreguntas = p.getInt(MENOS_PREGUNTAS, 0);
         mejorTiempoSeg = p.getInt(MEJOR_TIEMPO, 0);
+        seriesJugadas = p.getInt(SERIES_JUGADAS, 0);
+        seriesGanadas = p.getInt(SERIES_GANADAS, 0);
     }
 
     public int getPerdidas() {
@@ -86,6 +90,12 @@ public final class Estadisticas {
         despues.nuevoRecordPreguntas = recPreg;
         despues.nuevoRecordTiempo = recTiempo;
         return despues;
+    }
+
+    public static void registrarSerie(Context c, boolean gano) {
+        SharedPreferences p = prefs(c);
+        p.edit().putInt(SERIES_JUGADAS, p.getInt(SERIES_JUGADAS, 0) + 1)
+                .putInt(SERIES_GANADAS, p.getInt(SERIES_GANADAS, 0) + (gano ? 1 : 0)).apply();
     }
 
     public static void reiniciar(Context c) {

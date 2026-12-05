@@ -41,11 +41,11 @@
 
     <style name="CajaEstadistica">
         <item name="android:layout_width">120dp</item>
-        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_height">58dp</item>
         <item name="android:layout_margin">4dp</item>
         <item name="android:gravity">center</item>
-        <item name="android:padding">8dp</item>
+        <item name="android:padding">4dp</item>
         <item name="android:textColor">#ffffff</item>
-        <item name="android:textSize">15sp</item>
+        <item name="android:textSize">14sp</item>
     </style>
 </resources>

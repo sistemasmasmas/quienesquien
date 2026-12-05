@@ -1,5 +1,7 @@
 package com.sistemasmas.quienesquien.activity;
 
+import com.sistemasmas.quienesquien.Serie;
+
 import com.sistemasmas.quienesquien.ui.Historial;
 
 import com.sistemasmas.quienesquien.service.MaquinaIA;
@@ -166,6 +168,11 @@ public class Juego extends Activity {
     private int dificultad = MaquinaIA.NORMAL;
     private final Historial historial = new Historial();
 
+    //SERIE "AL MEJOR DE N"
+    private Serie serie;
+    private Serie serieDespues;
+    private boolean serieRegistrada = false;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -209,6 +216,8 @@ public class Juego extends Activity {
         sonidoCaras = soundPool.load(getBaseContext(), R.raw.double_pop, 0);
         sonidoGanar = soundPool.load(getBaseContext(), R.raw.ganar, 1);
         sonidoPerder = soundPool.load(getBaseContext(), R.raw.perder, 1);
+        serie = Serie.desde(this, getIntent());
+        mostrarMarcadorSerie();
         tiempoInicio = System.currentTimeMillis();
         dificultad = MaquinaIA.getDificultad(this);
         //CARGO EL ESTADO PARA VER SI SE DAN VUELTA AUTOMATICAMENTE O MANUALMENTE
@@ -1210,6 +1219,7 @@ public class Juego extends Activity {
         cerrarX.setTypeface(type);
         tvGiroAutomatico.setTypeface(type);
         btnGiroAutomatico.setTypeface(type);
+        dialogOpciones.findViewById(R.id.relativeSerie).setVisibility(View.GONE);
         MaquinaIA.configurarBoton(this, (Button) dialogOpciones.findViewById(R.id.btnDificultad),
                 (TextView) dialogOpciones.findViewById(R.id.tvDificultad), type, new Runnable() {
                     @Override
@@ -1929,9 +1939,23 @@ public class Juego extends Activity {
         } else {
             est = Estadisticas.leer(this);
         }
+        if (serie != null && serie.esSerie()) {
+            if (!serieRegistrada) {
+                serieRegistrada = true;
+                serieDespues = serie.conResultado(gano);
+                if (serieDespues.terminada()) {
+                    Estadisticas.registrarSerie(this, serieDespues.jugador > serieDespues.maquina);
+                }
+            }
+        } else {
+            serieDespues = null;
+        }
         String textoEst = getString(R.string.est_racha_resultado, est.racha, est.mejorRacha);
         if (gano && preguntasHechas > 0) {
             textoEst = getString(R.string.est_preguntas_resultado, preguntasHechas) + "\n" + textoEst;
+        }
+        if (serieDespues != null) {
+            textoEst = getString(R.string.serie_marcador, serieDespues.jugador, serieDespues.maquina) + "\n" + textoEst;
         }
         tvEstadisticas.setText(textoEst);
         tvEstadisticas.setTypeface(type);
@@ -1968,6 +1992,21 @@ public class Juego extends Activity {
         tvResultado.setTypeface(type);
         btnJugarDeNuevo.setTypeface(type);
         btnContinuarVideo.setTypeface(type);
+        // El botón "continuar viendo un video" no hace nada: se oculta
+        btnContinuarVideo.setVisibility(View.GONE);
+        if (serieDespues != null) {
+            if (serieDespues.terminada()) {
+                boolean ganoSerie = serieDespues.jugador > serieDespues.maquina;
+                tvResultado.setText(getString(ganoSerie ? R.string.serie_ganaste : R.string.serie_perdiste));
+                btnJugarDeNuevo.setText(getString(R.string.serie_nueva));
+                if (ganoSerie) {
+                    final ConfettiView confetiSerie = (ConfettiView) dialogResultado.findViewById(R.id.viewKonfetti);
+                    confetiSerie.burst(Color.YELLOW, Color.CYAN, Color.MAGENTA, Color.GREEN, 0xFFFF9800);
+                }
+            } else {
+                btnJugarDeNuevo.setText(getString(R.string.serie_siguiente));
+            }
+        }
 
 
         btnJugarDeNuevo.setOnClickListener(new View.OnClickListener() {
@@ -1975,6 +2014,9 @@ public class Juego extends Activity {
             public void onClick(View view) {
                 Intent atras = new Intent(Juego.this, Juego.class);
                 atras.putExtra("modo_de_juego", modoJuego);
+                if (serieDespues != null && !serieDespues.terminada()) {
+                    serieDespues.guardarEn(atras); // sigue la serie
+                }
                 startActivity(atras);
                 overridePendingTransition(R.anim.slide_out_back, R.anim.slide_in_back);
                 Juego.this.finish();
@@ -2166,6 +2208,32 @@ public class Juego extends Activity {
         btnAdivinar.startAnimation(animAnticipateOvershoot);
         btnMonedas.startAnimation(animAnticipateOvershoot);
         btnPreguntar.startAnimation(animAnticipateOvershoot);
+    }
+
+    // Marcador de la serie arriba del tablero: "Vos 1 – 0 Máquina" y número de partida
+    private void mostrarMarcadorSerie() {
+        if (serie == null || !serie.esSerie()) return;
+        float d = getResources().getDisplayMetrics().density;
+        TextView tv = new TextView(this);
+        tv.setText(getString(R.string.serie_marcador, serie.jugador, serie.maquina)
+                + "   ·   " + getString(R.string.serie_partida, serie.numeroPartida(), serie.total));
+        tv.setTextColor(Color.WHITE);
+        tv.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 15);
+        if (type != null) tv.setTypeface(type);
+        tv.setPadding((int) (16 * d), (int) (3 * d), (int) (16 * d), (int) (4 * d));
+        android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+        bg.setColor(0xCC9B59B6);
+        bg.setCornerRadius(20 * d);
+        tv.setBackground(bg);
+        android.widget.FrameLayout.LayoutParams lp = new android.widget.FrameLayout.LayoutParams(
+                android.widget.FrameLayout.LayoutParams.WRAP_CONTENT,
+                android.widget.FrameLayout.LayoutParams.WRAP_CONTENT,
+                android.view.Gravity.TOP | android.view.Gravity.CENTER_HORIZONTAL);
+        lp.topMargin = (int) (2 * d);
+        ((android.view.ViewGroup) findViewById(android.R.id.content)).addView(tv, lp);
+        tv.setTranslationY(-60 * d);
+        tv.animate().translationY(0).setStartDelay(600).setDuration(500)
+                .setInterpolator(new android.view.animation.OvershootInterpolator()).start();
     }
 
     // Vuelve el turno al jugador: botones visibles y "Adivinar" en su estado normal.

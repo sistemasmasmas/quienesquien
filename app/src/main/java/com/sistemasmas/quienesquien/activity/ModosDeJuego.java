@@ -523,6 +523,18 @@ public class ModosDeJuego extends Activity {
         cerrarX.setTypeface(type);
         tvGiroAutomatico.setTypeface(type);
         btnGiroAutomatico.setTypeface(type);
+        com.sistemasmas.quienesquien.Serie.configurarBoton(this, (Button) dialogOpciones.findViewById(R.id.btnSerie),
+                (TextView) dialogOpciones.findViewById(R.id.tvSerie), type, new Runnable() {
+                    @Override
+                    public void run() {
+                        if (sonidos != EstadoSonido.SOUND_OFF) {
+                            soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                        }
+                        if (modo == 1) {
+                            tvModoJuego.setText(textoModoMaquina());
+                        }
+                    }
+                });
         MaquinaIA.configurarBoton(this, (Button) dialogOpciones.findViewById(R.id.btnDificultad),
                 (TextView) dialogOpciones.findViewById(R.id.tvDificultad), type, new Runnable() {
                     @Override
@@ -663,6 +675,10 @@ public class ModosDeJuego extends Activity {
     private CharSequence textoModoMaquina() {
         String titulo = getString(R.string.juega_android);
         String sub = getString(R.string.dificultad) + ": " + MaquinaIA.nombre(this);
+        int largo = com.sistemasmas.quienesquien.Serie.getLargo(this);
+        if (largo > 1) {
+            sub += "  ·  " + com.sistemasmas.quienesquien.Serie.nombre(this, largo);
+        }
         android.text.SpannableString sp = new android.text.SpannableString(titulo + "\n" + sub);
         sp.setSpan(new android.text.style.RelativeSizeSpan(0.45f), titulo.length() + 1, sp.length(), 0);
         return sp;
@@ -689,7 +705,9 @@ public class ModosDeJuego extends Activity {
                 (TextView) dialog.findViewById(R.id.tvRacha),
                 (TextView) dialog.findViewById(R.id.tvMejorRacha),
                 (TextView) dialog.findViewById(R.id.tvMenosPreguntas),
-                (TextView) dialog.findViewById(R.id.tvMejorTiempo)};
+                (TextView) dialog.findViewById(R.id.tvMejorTiempo),
+                (TextView) dialog.findViewById(R.id.tvSeriesJugadas),
+                (TextView) dialog.findViewById(R.id.tvSeriesGanadas)};
         TextView titulo = (TextView) dialog.findViewById(R.id.tvTituloEstadisticas);
         TextView subtitulo = (TextView) dialog.findViewById(R.id.tvSubtituloEstadisticas);
         final Button btnReiniciar = (Button) dialog.findViewById(R.id.btnReiniciarEstadisticas);
@@ -756,6 +774,8 @@ public class ModosDeJuego extends Activity {
         c[5].setText(caja(e.mejorRacha, R.string.est_mejor_racha));
         c[6].setText((e.menosPreguntas == 0 ? "-" : String.valueOf(e.menosPreguntas)) + "\n" + getString(R.string.est_menos_preguntas));
         c[7].setText(Estadisticas.formatoTiempo(e.mejorTiempoSeg) + "\n" + getString(R.string.est_mejor_tiempo));
+        c[8].setText(caja(e.seriesJugadas, R.string.est_series_jugadas));
+        c[9].setText(caja(e.seriesGanadas, R.string.est_series_ganadas));
     }
 
     private android.text.SpannableString caja(int numero, int etiqueta) {

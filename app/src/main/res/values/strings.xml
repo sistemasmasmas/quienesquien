@@ -108,4 +108,15 @@
     <string name="historial_maquina">Preguntas de la máquina</string>
     <string name="historial_cerrar">Volver</string>
     <string name="historial_intento">¿Es este?</string>
+    <string name="serie_titulo">Partidas</string>
+    <string name="serie_unica">Única</string>
+    <string name="serie_mejor_de">Al mejor de %1$d</string>
+    <string name="serie_marcador">Vos %1$d – %2$d Máquina</string>
+    <string name="serie_partida">Partida %1$d · al mejor de %2$d</string>
+    <string name="serie_ganaste">¡GANASTE LA SERIE!</string>
+    <string name="serie_perdiste">LA MÁQUINA GANÓ LA SERIE</string>
+    <string name="serie_siguiente">SIGUIENTE PARTIDA</string>
+    <string name="serie_nueva">NUEVA SERIE</string>
+    <string name="est_series_jugadas">Series jugadas</string>
+    <string name="est_series_ganadas">Series ganadas</string>
 </resources>

@@ -751,6 +751,7 @@ public class JuegoLibre extends Activity {
         btnGiroAutomatico.setTypeface(type);
         relativeGiroAutomatico.setVisibility(View.GONE);
         dialogOpciones.findViewById(R.id.relativeDificultad).setVisibility(View.GONE);
+        dialogOpciones.findViewById(R.id.relativeSerie).setVisibility(View.GONE);
 
 
 
