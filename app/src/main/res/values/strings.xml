@@ -48,7 +48,7 @@
     <string name="giro_automatico">Giro Automático</string>
     <string name="perdiste">PERDISTE!</string>
     <string name="como_jugar">¿Cómo jugar?</string>
-    <string name="como_jugar_explicacion">El objetivo del juego es adivinar qué personaje esconde tu contrincante, antes de que él adivine el tuyo.\n \n ¿Cómo? Haciendo una pregunta por turno y dando vuelta las caras que no correspondan. \n \n Cuando estés listo podrás arriesgarte a adivinar el personaje oculto. Pero tienes que estar seguro: Si aciertas ganas la partida! Si erras pierdes el juego!</string>
+    <string name="como_jugar_explicacion">El objetivo del juego es adivinar qué personaje esconde tu contrincante, antes de que él adivine el tuyo.\n \n ¿Cómo? Haciendo una pregunta por turno y dando vuelta las caras que no correspondan. \n \n Cuando estés listo podrás arriesgarte a adivinar el personaje oculto. Pero tienes que estar seguro: Si aciertas ganas la partida! Si erras pierdes el juego! \n \n Bajar fichas (en Opciones): \n • Automático: las fichas que no cumplen se bajan solas. \n • Asistido: las bajás vos, pero solo te deja bajar las que no cumplen. \n • Clásico: como en el juego de mesa, bajás las que quieras y nadie te corrige.</string>
     <string name="info"><![CDATA[Programación: \n Pablo Villar & Sergio Crocetta \n\n Diseño: \n Pablo Villar \n\n Música y sonido: \n incompetech.com \n\n Imagenes obtenidas de \n Freepik.es & Flaticon.com \n\n Agradecimientos: \n Marko de Gigantic]]></string>
     <string name="calificar">Calificar</string>
     <string name="sugerencias">Sugerencias</string>
@@ -121,9 +121,9 @@
     <string name="est_series_ganadas">Series ganadas</string>
     <string name="fichas_titulo">Bajar fichas</string>
     <string name="fichas_automatico">Automático</string>
-    <string name="fichas_manual">Manual</string>
+    <string name="fichas_manual">Asistido</string>
     <string name="fichas_clasico">Clásico</string>
-    <string name="fichas_clasico_ayuda">Modo Clásico: bajás y levantás las fichas que quieras, como en el juego de mesa. ¡Nadie te corrige!</string>
+    <string name="fichas_clasico_ayuda">bajás y levantás las fichas que quieras, como en el juego de mesa. ¡Nadie te corrige!</string>
     <string name="clasico_primera">Bajá las fichas que quieras y tocá ¡LISTO! cuando termines</string>
     <string name="clasico_bajaste_rival">¡Ojo! Habías bajado a tu rival por error</string>
     <string name="listo">¡LISTO!</string>
@@ -215,7 +215,9 @@ Cuesta %1$d monedas.</string>
     <string name="online_modo_fichas">Fichas: %1$s (para los dos)</string>
     <string name="online_tarjeta_crear">Crear partida</string>
     <string name="online_tarjeta_unirme">Unirme a una partida</string>
-    <string name="online_ayuda_fichas">Elegís cómo se bajan las fichas para los dos.</string>
+    <string name="online_ayuda_fichas">Se usa el mismo modo para los dos.</string>
     <string name="online_ayuda_codigo">Escribí el código que te pasó tu amigo.</string>
     <string name="online_explicacion_corta">Jugá con un amigo, cada uno en su celular.</string>
+    <string name="fichas_automatico_ayuda">cuando te responden, las fichas que no cumplen se bajan solas.</string>
+    <string name="fichas_manual_ayuda">bajás vos las fichas, pero el juego solo te deja bajar las que no cumplen.</string>
 </resources>

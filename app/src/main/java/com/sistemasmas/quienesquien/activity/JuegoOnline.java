@@ -50,8 +50,15 @@ public class JuegoOnline extends Activity {
             t.setTypeface(type);
         }
 
+        final TextView tvAyudaFichas = (TextView) findViewById(R.id.tvAyudaFichas);
+        tvAyudaFichas.setText(ayudaFichas());
         ModoFichas.configurarBoton(this, (Button) findViewById(R.id.btnFichasOnline),
-                (TextView) findViewById(R.id.tvFichasOnline), type, null);
+                (TextView) findViewById(R.id.tvFichasOnline), type, new Runnable() {
+                    @Override
+                    public void run() {
+                        tvAyudaFichas.setText(ayudaFichas());
+                    }
+                });
 
         // Al escribir el código se borra el mensaje de error anterior
         etCodigo.addTextChangedListener(new android.text.TextWatcher() {
@@ -129,6 +136,11 @@ public class JuegoOnline extends Activity {
                 startActivity(Intent.createChooser(i, getString(R.string.online_compartir)));
             }
         });
+    }
+
+    private String ayudaFichas() {
+        String a = ModoFichas.ayuda(this, ModoFichas.get(this));
+        return Character.toUpperCase(a.charAt(0)) + a.substring(1) + "\n" + getString(R.string.online_ayuda_fichas);
     }
 
     private void info(String t) {

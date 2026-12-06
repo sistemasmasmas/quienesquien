@@ -47,7 +47,7 @@
     <string name="jugador_2">Giocatore 2</string>
     <string name="perdiste">PERDISTE!</string>
     <string name="como_jugar">¿Cómo jugar?</string>
-    <string name="como_jugar_explicacion">El objetivo del juego es adivinar qué personaje ha elegido el otro jugador</string>
+    <string name="como_jugar_explicacion">El objetivo del juego es adivinar qué personaje ha elegido el otro jugador \n \n Abbassa tessere (nelle Opzioni): \n • Automatico: le tessere che non corrispondono si abbassano da sole. \n • Assistito: le abbassi tu, ma solo quelle che non corrispondono. \n • Classico: come nel gioco da tavolo, abbassi quelle che vuoi e nessuno ti corregge.</string>
     <string name="info"><![CDATA[Programación: Pablo Villar & Sergio Crocceta \\nn Diseño: Pablo Villar \\nn Música y sonido: freesfx.co.uk/ \\nn Imagenes obtenidas de Freepik.es & flaticon.com]]></string>
     <string name="calificar">Calificar</string>
     <string name="sugerencias">Sugerencias</string>
@@ -104,9 +104,9 @@
     <string name="est_series_ganadas">Serie vinte</string>
     <string name="fichas_titulo">Abbassa tessere</string>
     <string name="fichas_automatico">Automatico</string>
-    <string name="fichas_manual">Manuale</string>
+    <string name="fichas_manual">Assistito</string>
     <string name="fichas_clasico">Classico</string>
-    <string name="fichas_clasico_ayuda">Modalità classica: abbassi e alzi le tessere che vuoi, come nel gioco da tavolo. Nessuno ti corregge!</string>
+    <string name="fichas_clasico_ayuda">abbassi e alzi le tessere che vuoi, come nel gioco da tavolo. Nessuno ti corregge!</string>
     <string name="clasico_primera">Abbassa le tessere che vuoi e tocca FATTO! quando hai finito</string>
     <string name="clasico_bajaste_rival">Attenzione! Avevi abbassato il tuo avversario per errore</string>
     <string name="listo">FATTO!</string>
@@ -199,7 +199,9 @@ Costa %1$d monete.</string>
     <string name="online_modo_fichas">Tessere: %1$s (per entrambi)</string>
     <string name="online_tarjeta_crear">Crea partita</string>
     <string name="online_tarjeta_unirme">Entra in una partita</string>
-    <string name="online_ayuda_fichas">Scegli come si abbassano le tessere per entrambi.</string>
+    <string name="online_ayuda_fichas">Entrambi usano la stessa modalità.</string>
     <string name="online_ayuda_codigo">Scrivi il codice che ti ha dato il tuo amico.</string>
     <string name="online_explicacion_corta">Gioca con un amico, ognuno sul suo telefono.</string>
+    <string name="fichas_automatico_ayuda">quando ti rispondono, le tessere che non corrispondono si abbassano da sole.</string>
+    <string name="fichas_manual_ayuda">abbassi tu le tessere, ma il gioco ti lascia abbassare solo quelle che non corrispondono.</string>
 </resources>

@@ -7,7 +7,7 @@ import android.content.SharedPreferences;
  * Cómo se bajan las fichas después de cada respuesta:
  *
  * AUTOMATICO: se bajan solas.
- * MANUAL:     las bajás vos, pero el juego solo te deja tocar las que corresponden.
+ * MANUAL:     "Asistido": las bajás vos, pero el juego solo te deja tocar las que corresponden.
  * CLASICO:    como en el juego de mesa: bajás (o levantás) la que quieras y nadie te corrige.
  */
 public final class ModoFichas {
@@ -19,7 +19,30 @@ public final class ModoFichas {
     private static final int[] FONDOS = {R.drawable.button_states_verde, R.drawable.button_states_turquesa,
             R.drawable.button_states_rosa};
 
+    private static final int[] AYUDAS = {R.string.fichas_automatico_ayuda, R.string.fichas_manual_ayuda,
+            R.string.fichas_clasico_ayuda};
+    private static final int[] COLORES = {R.color.verde, R.color.turquesa, R.color.rosa};
+
     private ModoFichas() { }
+
+    /** Explicación corta de cómo funciona cada modo. */
+    public static String ayuda(Context c, int m) {
+        return c.getString(AYUDAS[m < 0 || m > 2 ? MANUAL : m]);
+    }
+
+    /** Cartel con la explicación del modo, del mismo color que su botón. */
+    public static void explicar(Context c, int m, android.graphics.Typeface fuente, String extra) {
+        if (m < 0 || m > 2) m = MANUAL;
+        String t = c.getString(TEXTOS[m]) + ": " + ayuda(c, m) + (extra != null ? "\n" + extra : "");
+        com.sistemasmas.quienesquien.ui.StyleableToast.Builder b =
+                new com.sistemasmas.quienesquien.ui.StyleableToast.Builder(c)
+                        .text(t)
+                        .textColor(android.graphics.Color.WHITE)
+                        .backgroundColor(androidx.core.content.ContextCompat.getColor(c, COLORES[m]))
+                        .duration(android.widget.Toast.LENGTH_LONG);
+        if (fuente != null) b.typeface(fuente);
+        b.build().show();
+    }
 
     public static int get(Context c) {
         SharedPreferences p = c.getSharedPreferences(Preferences.PREFS_NAME, 0);
@@ -35,9 +58,9 @@ public final class ModoFichas {
                 .apply();
     }
 
-    /** Fila "Bajar fichas" de Opciones: cada toque cambia Automático → Manual → Clásico. */
+    /** Fila "Bajar fichas" de Opciones: cada toque cambia Automático → Asistido → Clásico. */
     public static void configurarBoton(final Context c, final android.widget.Button boton,
-                                       android.widget.TextView etiqueta, android.graphics.Typeface fuente,
+                                       android.widget.TextView etiqueta, final android.graphics.Typeface fuente,
                                        final Runnable alTocar) {
         if (boton == null) return;
         if (etiqueta != null) {
@@ -56,10 +79,7 @@ public final class ModoFichas {
                 boton.setScaleY(0.8f);
                 boton.animate().scaleX(1f).scaleY(1f).setDuration(250)
                         .setInterpolator(new android.view.animation.OvershootInterpolator()).start();
-                if (m == CLASICO) {
-                    android.widget.Toast.makeText(c, c.getString(R.string.fichas_clasico_ayuda),
-                            android.widget.Toast.LENGTH_LONG).show();
-                }
+                explicar(c, m, fuente, null);
                 if (alTocar != null) alTocar.run();
             }
         });
@@ -71,7 +91,7 @@ public final class ModoFichas {
 
     /** En el online el modo lo elige quien crea la sala: se muestra pero no se puede cambiar. */
     public static void mostrarFijo(final Context c, android.widget.Button boton, android.widget.TextView etiqueta,
-                                   android.graphics.Typeface fuente, int modo) {
+                                   final android.graphics.Typeface fuente, final int modo) {
         if (boton == null) return;
         if (etiqueta != null) {
             etiqueta.setText(c.getString(R.string.fichas_titulo));
@@ -83,8 +103,7 @@ public final class ModoFichas {
         boton.setOnClickListener(new android.view.View.OnClickListener() {
             @Override
             public void onClick(android.view.View v) {
-                android.widget.Toast.makeText(c, c.getString(R.string.online_fichas_fijas),
-                        android.widget.Toast.LENGTH_SHORT).show();
+                explicar(c, modo, fuente, c.getString(R.string.online_fichas_fijas));
             }
         });
     }

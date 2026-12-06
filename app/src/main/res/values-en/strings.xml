@@ -47,7 +47,7 @@
     <string name="jugador_2">Player 2</string>
     <string name="perdiste">PERDISTE!</string>
     <string name="como_jugar">¿Cómo jugar?</string>
-    <string name="como_jugar_explicacion">El objetivo del juego es adivinar qué personaje ha elegido el otro jugador</string>
+    <string name="como_jugar_explicacion">El objetivo del juego es adivinar qué personaje ha elegido el otro jugador \n \n Flip cards (in Options): \n • Automatic: cards that don\'t match flip down by themselves. \n • Assisted: you flip them, but only the ones that don\'t match. \n • Classic: like the board game, flip any card and nobody corrects you.</string>
     <string name="info"><![CDATA[Programación: Pablo Villar & Sergio Crocceta \\nn Diseño: Pablo Villar \\nn Música y sonido: freesfx.co.uk/ \\nn Imagenes obtenidas de Freepik.es & flaticon.com]]></string>
     <string name="calificar">Calificar</string>
     <string name="sugerencias">Sugerencias</string>
@@ -116,9 +116,9 @@
     <string name="est_series_ganadas">Series won</string>
     <string name="fichas_titulo">Flip cards</string>
     <string name="fichas_automatico">Automatic</string>
-    <string name="fichas_manual">Manual</string>
+    <string name="fichas_manual">Assisted</string>
     <string name="fichas_clasico">Classic</string>
-    <string name="fichas_clasico_ayuda">Classic mode: flip any card you want, like the board game. Nobody corrects you!</string>
+    <string name="fichas_clasico_ayuda">flip and unflip any card you want, like the board game. Nobody corrects you!</string>
     <string name="clasico_primera">Flip down the cards you want and tap DONE! when you finish</string>
     <string name="clasico_bajaste_rival">Careful! You had flipped down your opponent by mistake</string>
     <string name="listo">DONE!</string>
@@ -211,7 +211,9 @@ Costs %1$d coins.</string>
     <string name="online_modo_fichas">Tiles: %1$s (for both)</string>
     <string name="online_tarjeta_crear">Create a game</string>
     <string name="online_tarjeta_unirme">Join a game</string>
-    <string name="online_ayuda_fichas">You choose how tiles go down, for both players.</string>
+    <string name="online_ayuda_fichas">Both players use the same mode.</string>
     <string name="online_ayuda_codigo">Type the code your friend gave you.</string>
     <string name="online_explicacion_corta">Play with a friend, each on your own phone.</string>
+    <string name="fichas_automatico_ayuda">when you get an answer, the cards that don\'t match flip down by themselves.</string>
+    <string name="fichas_manual_ayuda">you flip the cards yourself, but the game only lets you flip the ones that don\'t match.</string>
 </resources>
