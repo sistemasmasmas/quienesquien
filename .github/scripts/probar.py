@@ -138,6 +138,15 @@ def main():
         time.sleep(2)
         captura("10_historial")
 
+    # Pantalla del modo online
+    adb("root"); time.sleep(3)
+    adb("shell", "am", "start", "-n", "com.sistemasmas.quienesquien/.activity.JuegoOnline")
+    time.sleep(4)
+    captura("11_online")
+    tocar(id_="btnUnirme")
+    time.sleep(1)
+    captura("12_online_error")
+
 
 try:
     main()
