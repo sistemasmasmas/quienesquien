@@ -197,4 +197,9 @@ Costa %1$d monete.</string>
     <string name="online_rival_abandono">Il rivale ha abbandonato la partita.</string>
     <string name="online_fichas_fijas">Online lo sceglie chi crea la stanza.</string>
     <string name="online_modo_fichas">Tessere: %1$s (per entrambi)</string>
+    <string name="online_tarjeta_crear">Crea partita</string>
+    <string name="online_tarjeta_unirme">Entra in una partita</string>
+    <string name="online_ayuda_fichas">Scegli come si abbassano le tessere per entrambi.</string>
+    <string name="online_ayuda_codigo">Scrivi il codice che ti ha dato il tuo amico.</string>
+    <string name="online_explicacion_corta">Gioca con un amico, ognuno sul suo telefono.</string>
 </resources>

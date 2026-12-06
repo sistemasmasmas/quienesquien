@@ -5,7 +5,7 @@
     android:background="@drawable/fondo"
     android:gravity="center"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:padding="8dp">
 
     <TextView
         android:id="@+id/tvTituloOnline"
@@ -13,16 +13,16 @@
         android:layout_height="wrap_content"
         android:text="@string/online_titulo"
         android:textColor="#E91E63"
-        android:textSize="34sp" />
+        android:textSize="28sp" />
 
     <TextView
         android:id="@+id/tvEstadoOnline"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="12dp"
+        android:layout_marginBottom="8dp"
         android:gravity="center"
         android:maxWidth="520dp"
-        android:text="@string/online_explicacion"
+        android:text="@string/online_explicacion_corta"
         android:textColor="#444444"
         android:textSize="18sp" />
 
@@ -39,77 +39,130 @@
         android:textSize="44sp"
         android:visibility="gone" />
 
-    <!-- Modo de fichas para los dos (lo elige quien crea la sala) -->
-    <LinearLayout
-        android:id="@+id/llFichasOnline"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="10dp"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
-
-        <TextView
-            android:id="@+id/tvFichasOnline"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginRight="12dp"
-            android:text="@string/fichas_titulo"
-            android:textColor="#444444"
-            android:textSize="20sp" />
-
-        <Button
-            android:id="@+id/btnFichasOnline"
-            android:layout_width="wrap_content"
-            android:layout_height="40dp"
-            android:minWidth="140dp"
-            android:paddingLeft="18dp"
-            android:paddingRight="18dp"
-            android:textColor="#ffffff"
-            android:textSize="18sp" />
-    </LinearLayout>
-
-    <!-- Crear / unirse -->
+    <!-- Dos tarjetas: crear una partida o unirse a la de un amigo -->
     <LinearLayout
         android:id="@+id/llOpcionesOnline"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:gravity="center_vertical"
         android:orientation="horizontal">
 
-        <Button
-            android:id="@+id/btnCrearSala"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginRight="24dp"
-            android:background="@drawable/button_states_rosa"
-            android:paddingLeft="28dp"
-            android:paddingRight="28dp"
-            android:text="@string/online_crear"
-            android:textColor="#ffffff"
-            android:textSize="22sp" />
+        <LinearLayout
+            android:layout_width="300dp"
+            android:layout_height="match_parent"
+            android:layout_marginRight="20dp"
+            android:background="@drawable/tarjeta_online"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="14dp">
 
-        <EditText
-            android:id="@+id/etCodigo"
-            android:layout_width="150dp"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:hint="@string/online_codigo_hint"
-            android:inputType="number"
-            android:maxLength="4"
-            android:textColor="#222222"
-            android:textSize="26sp" />
+            <TextView
+                android:id="@+id/tvTituloCrear"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/online_tarjeta_crear"
+                android:textColor="#E91E63"
+                android:textSize="24sp" />
 
-        <Button
-            android:id="@+id/btnUnirme"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="8dp"
-            android:background="@drawable/button_states_turquesa"
-            android:paddingLeft="24dp"
-            android:paddingRight="24dp"
-            android:text="@string/online_unirme"
-            android:textColor="#ffffff"
-            android:textSize="22sp" />
+            <LinearLayout
+                android:id="@+id/llFichasOnline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvFichasOnline"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="10dp"
+                    android:text="@string/fichas_titulo"
+                    android:textColor="#444444"
+                    android:textSize="18sp" />
+
+                <Button
+                    android:id="@+id/btnFichasOnline"
+                    android:layout_width="wrap_content"
+                    android:layout_height="38dp"
+                    android:minWidth="130dp"
+                    android:paddingLeft="14dp"
+                    android:paddingRight="14dp"
+                    android:textColor="#ffffff"
+                    android:textSize="16sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvAyudaFichas"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:text="@string/online_ayuda_fichas"
+                android:textColor="#888888"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/btnCrearSala"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/button_states_rosa"
+                android:paddingLeft="28dp"
+                android:paddingRight="28dp"
+                android:text="@string/online_crear"
+                android:textColor="#ffffff"
+                android:textSize="22sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="300dp"
+            android:layout_height="match_parent"
+            android:background="@drawable/tarjeta_online"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:id="@+id/tvTituloUnirme"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/online_tarjeta_unirme"
+                android:textColor="#0FA3AD"
+                android:textSize="24sp" />
+
+            <TextView
+                android:id="@+id/tvAyudaCodigo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:text="@string/online_ayuda_codigo"
+                android:textColor="#888888"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/etCodigo"
+                android:layout_width="150dp"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:hint="@string/online_codigo_hint"
+                android:inputType="number"
+                android:maxLength="4"
+                android:textColor="#222222"
+                android:textSize="26sp" />
+
+            <Button
+                android:id="@+id/btnUnirme"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/button_states_turquesa"
+                android:paddingLeft="28dp"
+                android:paddingRight="28dp"
+                android:text="@string/online_unirme"
+                android:textColor="#ffffff"
+                android:textSize="22sp" />
+        </LinearLayout>
     </LinearLayout>
 
     <LinearLayout

@@ -209,4 +209,9 @@ Costs %1$d coins.</string>
     <string name="online_rival_abandono">Your rival left the game.</string>
     <string name="online_fichas_fijas">Online, the room creator picks this.</string>
     <string name="online_modo_fichas">Tiles: %1$s (for both)</string>
+    <string name="online_tarjeta_crear">Create a game</string>
+    <string name="online_tarjeta_unirme">Join a game</string>
+    <string name="online_ayuda_fichas">You choose how tiles go down, for both players.</string>
+    <string name="online_ayuda_codigo">Type the code your friend gave you.</string>
+    <string name="online_explicacion_corta">Play with a friend, each on your own phone.</string>
 </resources>

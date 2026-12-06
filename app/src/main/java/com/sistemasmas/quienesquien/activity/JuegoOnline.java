@@ -44,12 +44,23 @@ public class JuegoOnline extends Activity {
         etCodigo = (EditText) findViewById(R.id.etCodigo);
         Button btnVolver = (Button) findViewById(R.id.btnVolverOnline);
         for (TextView t : new TextView[]{(TextView) findViewById(R.id.tvTituloOnline), tvEstado, tvCodigo,
-                btnCrear, btnUnirme, btnCompartir, btnVolver, etCodigo}) {
+                btnCrear, btnUnirme, btnCompartir, btnVolver, etCodigo,
+                (TextView) findViewById(R.id.tvTituloCrear), (TextView) findViewById(R.id.tvTituloUnirme),
+                (TextView) findViewById(R.id.tvAyudaFichas), (TextView) findViewById(R.id.tvAyudaCodigo)}) {
             t.setTypeface(type);
         }
 
         ModoFichas.configurarBoton(this, (Button) findViewById(R.id.btnFichasOnline),
                 (TextView) findViewById(R.id.tvFichasOnline), type, null);
+
+        // Al escribir el código se borra el mensaje de error anterior
+        etCodigo.addTextChangedListener(new android.text.TextWatcher() {
+            public void beforeTextChanged(CharSequence c, int a, int b, int d) { }
+            public void onTextChanged(CharSequence c, int a, int b, int d) { }
+            public void afterTextChanged(android.text.Editable e) {
+                info(getString(R.string.online_explicacion_corta));
+            }
+        });
 
         btnVolver.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -62,7 +73,7 @@ public class JuegoOnline extends Activity {
             @Override
             public void onClick(View v) {
                 ocupado(true);
-                tvEstado.setText(getString(R.string.online_creando));
+                info(getString(R.string.online_creando));
                 fichas = ModoFichas.get(JuegoOnline.this);
                 OnlineSala.crear(fichas, getString(R.string.online_sin_conexion), new OnlineSala.Resultado() {
                     @Override
@@ -73,7 +84,7 @@ public class JuegoOnline extends Activity {
                     @Override
                     public void error(String mensaje) {
                         ocupado(false);
-                        tvEstado.setText(mensaje);
+                        error(mensaje);
                     }
                 });
             }
@@ -84,12 +95,12 @@ public class JuegoOnline extends Activity {
             public void onClick(View v) {
                 final String codigo = etCodigo.getText().toString().trim();
                 if (codigo.length() != 4) {
-                    tvEstado.setText(getString(R.string.online_codigo_invalido));
+                    error(getString(R.string.online_codigo_invalido));
                     return;
                 }
                 esconderTeclado();
                 ocupado(true);
-                tvEstado.setText(getString(R.string.online_uniendo));
+                info(getString(R.string.online_uniendo));
                 final int[] fichasSala = {ModoFichas.MANUAL};
                 OnlineSala.unirse(codigo, getString(R.string.online_no_existe), getString(R.string.online_llena),
                         getString(R.string.online_sin_conexion), fichasSala, new OnlineSala.Resultado() {
@@ -102,7 +113,7 @@ public class JuegoOnline extends Activity {
                             @Override
                             public void error(String mensaje) {
                                 ocupado(false);
-                                tvEstado.setText(mensaje);
+                                error(mensaje);
                             }
                         });
             }
@@ -118,6 +129,20 @@ public class JuegoOnline extends Activity {
                 startActivity(Intent.createChooser(i, getString(R.string.online_compartir)));
             }
         });
+    }
+
+    private void info(String t) {
+        tvEstado.setTextColor(0xFF444444);
+        tvEstado.setText(t);
+    }
+
+    private void error(String t) {
+        tvEstado.setTextColor(0xFFD32F2F);
+        tvEstado.setText(t);
+        tvEstado.setTranslationX(0);
+        tvEstado.animate().translationX(12).setDuration(60).withEndAction(new Runnable() {
+            public void run() { tvEstado.animate().translationX(0).setDuration(60).start(); }
+        }).start();
     }
 
     private void ocupado(boolean si) {
