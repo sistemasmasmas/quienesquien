@@ -62,6 +62,13 @@ public final class ModoFichas {
     public static void configurarBoton(final Context c, final android.widget.Button boton,
                                        android.widget.TextView etiqueta, final android.graphics.Typeface fuente,
                                        final Runnable alTocar) {
+        configurarBoton(c, boton, etiqueta, fuente, alTocar, true);
+    }
+
+    /** conCartel=false cuando la explicación ya se muestra en pantalla (sala online). */
+    public static void configurarBoton(final Context c, final android.widget.Button boton,
+                                       android.widget.TextView etiqueta, final android.graphics.Typeface fuente,
+                                       final Runnable alTocar, final boolean conCartel) {
         if (boton == null) return;
         if (etiqueta != null) {
             etiqueta.setText(c.getString(R.string.fichas_titulo));
@@ -79,7 +86,7 @@ public final class ModoFichas {
                 boton.setScaleY(0.8f);
                 boton.animate().scaleX(1f).scaleY(1f).setDuration(250)
                         .setInterpolator(new android.view.animation.OvershootInterpolator()).start();
-                explicar(c, m, fuente, null);
+                if (conCartel) explicar(c, m, fuente, null);
                 if (alTocar != null) alTocar.run();
             }
         });

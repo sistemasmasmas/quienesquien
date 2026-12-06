@@ -58,7 +58,7 @@ public class JuegoOnline extends Activity {
                     public void run() {
                         tvAyudaFichas.setText(ayudaFichas());
                     }
-                });
+                }, false);
 
         // Al escribir el código se borra el mensaje de error anterior
         etCodigo.addTextChangedListener(new android.text.TextWatcher() {
