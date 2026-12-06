@@ -211,4 +211,6 @@ Cuesta %1$d monedas.</string>
     <string name="online_rival_adivino">¡Tu rival adivinó tu personaje!</string>
     <string name="online_rival_fallo">¡Tu rival se equivocó al adivinar!</string>
     <string name="online_rival_abandono">Tu rival abandonó la partida.</string>
+    <string name="online_fichas_fijas">En el online lo elige quien crea la sala.</string>
+    <string name="online_modo_fichas">Fichas: %1$s (para los dos)</string>
 </resources>

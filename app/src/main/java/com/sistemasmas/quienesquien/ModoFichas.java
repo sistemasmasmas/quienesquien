@@ -65,6 +65,30 @@ public final class ModoFichas {
         });
     }
 
+    public static String nombre(Context c, int m) {
+        return c.getString(TEXTOS[m < 0 || m > 2 ? MANUAL : m]);
+    }
+
+    /** En el online el modo lo elige quien crea la sala: se muestra pero no se puede cambiar. */
+    public static void mostrarFijo(final Context c, android.widget.Button boton, android.widget.TextView etiqueta,
+                                   android.graphics.Typeface fuente, int modo) {
+        if (boton == null) return;
+        if (etiqueta != null) {
+            etiqueta.setText(c.getString(R.string.fichas_titulo));
+            if (fuente != null) etiqueta.setTypeface(fuente);
+        }
+        if (fuente != null) boton.setTypeface(fuente);
+        pintar(c, boton, modo);
+        boton.setAlpha(0.75f);
+        boton.setOnClickListener(new android.view.View.OnClickListener() {
+            @Override
+            public void onClick(android.view.View v) {
+                android.widget.Toast.makeText(c, c.getString(R.string.online_fichas_fijas),
+                        android.widget.Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
     private static void pintar(Context c, android.widget.Button b, int m) {
         b.setText(c.getString(TEXTOS[m]));
         b.setBackgroundResource(FONDOS[m]);

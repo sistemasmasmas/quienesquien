@@ -63,11 +63,11 @@ public final class OnlineSala {
         return r;
     }
 
-    public static void crear(final String sinConexion, final Resultado cb) {
-        crearIntento(sinConexion, cb, 0);
+    public static void crear(int fichas, final String sinConexion, final Resultado cb) {
+        crearIntento(fichas, sinConexion, cb, 0);
     }
 
-    private static void crearIntento(final String sinConexion, final Resultado cb, final int intento) {
+    private static void crearIntento(final int fichas, final String sinConexion, final Resultado cb, final int intento) {
         final String codigo = String.valueOf(1000 + rnd.nextInt(9000));
         final boolean[] respondio = {false};
         vigilar(respondio, cb, sinConexion);
@@ -85,6 +85,7 @@ public final class OnlineSala {
                 Map<String, Object> m = new HashMap<>();
                 m.put("estado", "esperando");
                 m.put("creada", ServerValue.TIMESTAMP);
+                m.put("fichas", fichas);
                 d.setValue(m);
                 return Transaction.success(d);
             }
@@ -94,14 +95,15 @@ public final class OnlineSala {
                 if (respondio[0]) return;
                 respondio[0] = true;
                 if (committed) cb.ok(codigo);
-                else if (error == null && intento < 6) crearIntento(sinConexion, cb, intento + 1);
+                else if (error == null && intento < 6) crearIntento(fichas, sinConexion, cb, intento + 1);
                 else cb.error(sinConexion);
             }
         });
     }
 
+    /** fichasOut[0] recibe el modo de fichas que eligió quien creó la sala. */
     public static void unirse(final String codigo, final String noExiste, final String llena,
-                              final String sinConexion, final Resultado cb) {
+                              final String sinConexion, final int[] fichasOut, final Resultado cb) {
         final boolean[] respondio = {false};
         final String[] motivo = {noExiste};
         vigilar(respondio, cb, sinConexion);
@@ -118,6 +120,8 @@ public final class OnlineSala {
                     motivo[0] = llena;
                     return Transaction.abort();
                 }
+                Object f = d.child("fichas").getValue();
+                if (f instanceof Long) fichasOut[0] = ((Long) f).intValue();
                 d.child("j2").setValue(true);
                 d.child("estado").setValue("jugando");
                 return Transaction.success(d);

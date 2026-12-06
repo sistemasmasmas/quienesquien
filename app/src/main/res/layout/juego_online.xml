@@ -39,6 +39,35 @@
         android:textSize="44sp"
         android:visibility="gone" />
 
+    <!-- Modo de fichas para los dos (lo elige quien crea la sala) -->
+    <LinearLayout
+        android:id="@+id/llFichasOnline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tvFichasOnline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginRight="12dp"
+            android:text="@string/fichas_titulo"
+            android:textColor="#444444"
+            android:textSize="20sp" />
+
+        <Button
+            android:id="@+id/btnFichasOnline"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:minWidth="140dp"
+            android:paddingLeft="18dp"
+            android:paddingRight="18dp"
+            android:textColor="#ffffff"
+            android:textSize="18sp" />
+    </LinearLayout>
+
     <!-- Crear / unirse -->
     <LinearLayout
         android:id="@+id/llOpcionesOnline"

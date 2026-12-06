@@ -180,7 +180,7 @@ public class Juego extends Activity {
     private int idAdivinar = 0;
 
     //MODO ONLINE
-    public static final String EXTRA_ONLINE = "online", EXTRA_SALA = "sala", EXTRA_YO = "yo";
+    public static final String EXTRA_ONLINE = "online", EXTRA_SALA = "sala", EXTRA_YO = "yo", EXTRA_FICHAS = "fichas";
     private boolean online = false;
     private String sala;
     private int yo = 1;
@@ -265,7 +265,8 @@ public class Juego extends Activity {
         tiempoInicio = System.currentTimeMillis();
         dificultad = MaquinaIA.getDificultad(this);
         //CARGO EL ESTADO PARA VER SI SE DAN VUELTA AUTOMATICAMENTE O MANUALMENTE
-        modoFichas = ModoFichas.get(this);
+        modoFichas = online ? getIntent().getIntExtra(EXTRA_FICHAS, ModoFichas.MANUAL) : ModoFichas.get(this);
+        if (modoFichas < 0 || modoFichas > 2) modoFichas = ModoFichas.MANUAL;
         giroAutomatico = modoFichas == ModoFichas.AUTOMATICO;
         //CARGO EL ESTADO PARA VER QUIEN EMPIEZA
         empiezaJ1=settings.getBoolean(Preferences.PREFS_EMPIEZA, true);
@@ -1316,6 +1317,7 @@ public class Juego extends Activity {
         tvGiroAutomatico.setTypeface(type);
         btnGiroAutomatico.setTypeface(type);
         dialogOpciones.findViewById(R.id.relativeSerie).setVisibility(View.GONE);
+        if (online) dialogOpciones.findViewById(R.id.relativeDificultad).setVisibility(View.GONE);
         MaquinaIA.configurarBoton(this, (Button) dialogOpciones.findViewById(R.id.btnDificultad),
                 (TextView) dialogOpciones.findViewById(R.id.tvDificultad), type, new Runnable() {
                     @Override
@@ -1473,7 +1475,10 @@ public class Juego extends Activity {
             }
         });
         // "Bajar fichas": Automático/Manual se aplican al instante; si entra o sale el Clásico, desde la próxima partida
-        ModoFichas.configurarBoton(this, btnGiroAutomatico, tvGiroAutomatico, type, new Runnable() {
+        if (online) {
+            // En el online el modo de fichas es el mismo para los dos y no se cambia en la partida
+            ModoFichas.mostrarFijo(this, btnGiroAutomatico, tvGiroAutomatico, type, modoFichas);
+        } else ModoFichas.configurarBoton(this, btnGiroAutomatico, tvGiroAutomatico, type, new Runnable() {
             @Override
             public void run() {
                 if (sonidos != EstadoSonido.SOUND_OFF) {
@@ -2487,7 +2492,8 @@ public class Juego extends Activity {
     private void aceptarPersonajeOnline() {
         ocultarBotones();
         OnlineSala.ponerPersonaje(sala, yo, nroPersonaje1);
-        avisoOnline(getString(R.string.online_esperando_personaje));
+        avisoOnline(getString(R.string.online_esperando_personaje) + "\n"
+                + getString(R.string.online_modo_fichas, ModoFichas.nombre(this, modoFichas)));
         final int otro = yo == 1 ? 2 : 1;
         escuchaPersonajeRival = OnlineSala.esperarNumero(sala, "p" + otro, new OnlineSala.Numero() {
             @Override

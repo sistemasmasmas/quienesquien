@@ -530,6 +530,11 @@ public class ModosDeJuego extends Activity {
         cerrarX.setTypeface(type);
         tvGiroAutomatico.setTypeface(type);
         btnGiroAutomatico.setTypeface(type);
+        // Dificultad y "al mejor de" son solo contra la máquina
+        if (modo != 1) {
+            dialogOpciones.findViewById(R.id.relativeDificultad).setVisibility(View.GONE);
+            dialogOpciones.findViewById(R.id.relativeSerie).setVisibility(View.GONE);
+        }
         com.sistemasmas.quienesquien.Serie.configurarBoton(this, (Button) dialogOpciones.findViewById(R.id.btnSerie),
                 (TextView) dialogOpciones.findViewById(R.id.tvSerie), type, new Runnable() {
                     @Override

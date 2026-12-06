@@ -207,4 +207,6 @@ Costs %1$d coins.</string>
     <string name="online_rival_adivino">Your rival guessed your character!</string>
     <string name="online_rival_fallo">Your rival guessed wrong!</string>
     <string name="online_rival_abandono">Your rival left the game.</string>
+    <string name="online_fichas_fijas">Online, the room creator picks this.</string>
+    <string name="online_modo_fichas">Tiles: %1$s (for both)</string>
 </resources>
