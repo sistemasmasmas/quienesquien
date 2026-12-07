@@ -245,4 +245,7 @@ Costs %1$d coins.</string>
     <string name="elegir_tablero">Choose the board</string>
     <string name="elegir_tablero_ayuda">To play face to face, each on your own phone: both choose the same board.</string>
     <string name="tablero_numero">Board %1$d</string>
+    <string name="est_victorias">wins</string>
+    <string name="est_ganadas_perdidas">%1$d won · %2$d lost</string>
+    <string name="est_series">Series won</string>
 </resources>

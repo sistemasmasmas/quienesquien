@@ -734,30 +734,11 @@ public class ModosDeJuego extends Activity {
         Display dm = getWindowManager().getDefaultDisplay();
         dialog.getWindow().setLayout(dm.getWidth(), dm.getHeight());
 
-        final TextView[] cajas = {
-                (TextView) dialog.findViewById(R.id.tvJugadas),
-                (TextView) dialog.findViewById(R.id.tvGanadas),
-                (TextView) dialog.findViewById(R.id.tvPerdidas),
-                (TextView) dialog.findViewById(R.id.tvPorcentaje),
-                (TextView) dialog.findViewById(R.id.tvRacha),
-                (TextView) dialog.findViewById(R.id.tvMejorRacha),
-                (TextView) dialog.findViewById(R.id.tvMenosPreguntas),
-                (TextView) dialog.findViewById(R.id.tvMejorTiempo),
-                (TextView) dialog.findViewById(R.id.tvSeriesJugadas),
-                (TextView) dialog.findViewById(R.id.tvSeriesGanadas)};
-        TextView titulo = (TextView) dialog.findViewById(R.id.tvTituloEstadisticas);
-        TextView subtitulo = (TextView) dialog.findViewById(R.id.tvSubtituloEstadisticas);
+        // Toda la letra con la tipografía del juego
+        aplicarFuente(dialog.findViewById(R.id.cajaEstadisticas));
         final Button btnReiniciar = (Button) dialog.findViewById(R.id.btnReiniciarEstadisticas);
         Button btnCerrar = (Button) dialog.findViewById(R.id.btnCerrarEstadisticas);
-
-        titulo.setTypeface(type);
-        subtitulo.setTypeface(type);
-        subtitulo.setText(getString(R.string.estadisticas_subtitulo) + "   ·   "
-                + getString(R.string.monedas_saldo, com.sistemasmas.quienesquien.Monedas.saldo(this)));
-        btnReiniciar.setTypeface(type);
-        btnCerrar.setTypeface(type);
-        for (TextView t : cajas) t.setTypeface(type);
-        llenarEstadisticas(cajas);
+        llenarEstadisticas(dialog);
 
         confirmarReinicio = false;
         btnReiniciar.setOnClickListener(new View.OnClickListener() {
@@ -769,11 +750,13 @@ public class ModosDeJuego extends Activity {
                 if (!confirmarReinicio) {
                     confirmarReinicio = true;
                     btnReiniciar.setText(getString(R.string.reiniciar_confirmar));
+                    btnReiniciar.setTextColor(0xFFE53935);
                 } else {
                     confirmarReinicio = false;
                     Estadisticas.reiniciar(ModosDeJuego.this);
                     btnReiniciar.setText(getString(R.string.reiniciar));
-                    llenarEstadisticas(cajas);
+                    btnReiniciar.setTextColor(0xFF999999);
+                    llenarEstadisticas(dialog);
                     new StyleableToast.Builder(ModosDeJuego.this)
                             .text(getString(R.string.reiniciado))
                             .textColor(Color.WHITE)
@@ -785,7 +768,6 @@ public class ModosDeJuego extends Activity {
         });
 
         Button btnLogros = (Button) dialog.findViewById(R.id.btnLogros);
-        btnLogros.setTypeface(type);
         btnLogros.setText(getString(R.string.logros) + "  " + com.sistemasmas.quienesquien.Logros.cantidadDesbloqueados(this)
                 + "/" + com.sistemasmas.quienesquien.Logros.TODOS.length);
         btnLogros.setOnClickListener(new View.OnClickListener() {
@@ -810,26 +792,48 @@ public class ModosDeJuego extends Activity {
         });
 
         dialog.show();
-        for (int k = 0; k < cajas.length; k++) {
-            cajas[k].setScaleX(0f);
-            cajas[k].setScaleY(0f);
-            cajas[k].animate().scaleX(1f).scaleY(1f).setStartDelay(60L * k).setDuration(300)
+        // Los datos aparecen uno atrás de otro
+        android.view.ViewGroup grid = (android.view.ViewGroup) ((View) dialog.findViewById(R.id.datoPartidasNum))
+                .getParent().getParent().getParent();
+        for (int k = 0; k < grid.getChildCount(); k++) {
+            View v = grid.getChildAt(k);
+            v.setScaleX(0f);
+            v.setScaleY(0f);
+            v.animate().scaleX(1f).scaleY(1f).setStartDelay(70L * k).setDuration(280)
                     .setInterpolator(new android.view.animation.OvershootInterpolator()).start();
         }
     }
 
-    private void llenarEstadisticas(TextView[] c) {
+    private void aplicarFuente(View v) {
+        if (v instanceof TextView) {
+            ((TextView) v).setTypeface(type);
+        } else if (v instanceof android.view.ViewGroup) {
+            android.view.ViewGroup g = (android.view.ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) aplicarFuente(g.getChildAt(i));
+        }
+    }
+
+    private void dato(Dialog d, int idNum, int idTxt, String num, int texto) {
+        ((TextView) d.findViewById(idNum)).setText(num);
+        ((TextView) d.findViewById(idTxt)).setText(getString(texto));
+    }
+
+    private void llenarEstadisticas(Dialog d) {
         Estadisticas e = Estadisticas.leer(this);
-        c[0].setText(caja(e.jugadas, R.string.est_jugadas));
-        c[1].setText(caja(e.ganadas, R.string.est_ganadas));
-        c[2].setText(caja(e.getPerdidas(), R.string.est_perdidas));
-        c[3].setText(e.getPorcentajeVictorias() + "%\n" + getString(R.string.est_porcentaje));
-        c[4].setText(caja(e.racha, R.string.est_racha));
-        c[5].setText(caja(e.mejorRacha, R.string.est_mejor_racha));
-        c[6].setText((e.menosPreguntas == 0 ? "-" : String.valueOf(e.menosPreguntas)) + "\n" + getString(R.string.est_menos_preguntas));
-        c[7].setText(Estadisticas.formatoTiempo(e.mejorTiempoSeg) + "\n" + getString(R.string.est_mejor_tiempo));
-        c[8].setText(caja(e.seriesJugadas, R.string.est_series_jugadas));
-        c[9].setText(caja(e.seriesGanadas, R.string.est_series_ganadas));
+        ((TextView) d.findViewById(R.id.tvPorcentaje)).setText(e.getPorcentajeVictorias() + "%");
+        ((TextView) d.findViewById(R.id.tvGanadasPerdidas)).setText(
+                getString(R.string.est_ganadas_perdidas, e.ganadas, e.getPerdidas()));
+        ((com.sistemasmas.quienesquien.ui.AnilloView) d.findViewById(R.id.anilloVictorias))
+                .setValores(e.ganadas, e.getPerdidas());
+        dato(d, R.id.datoPartidasNum, R.id.datoPartidasTxt, String.valueOf(e.jugadas), R.string.est_jugadas);
+        dato(d, R.id.datoRachaNum, R.id.datoRachaTxt, String.valueOf(e.racha), R.string.est_racha);
+        dato(d, R.id.datoMejorRachaNum, R.id.datoMejorRachaTxt, String.valueOf(e.mejorRacha), R.string.est_mejor_racha);
+        dato(d, R.id.datoPreguntasNum, R.id.datoPreguntasTxt,
+                e.menosPreguntas == 0 ? "-" : String.valueOf(e.menosPreguntas), R.string.est_menos_preguntas);
+        dato(d, R.id.datoTiempoNum, R.id.datoTiempoTxt, Estadisticas.formatoTiempo(e.mejorTiempoSeg), R.string.est_mejor_tiempo);
+        dato(d, R.id.datoSeriesNum, R.id.datoSeriesTxt, e.seriesGanadas + " / " + e.seriesJugadas, R.string.est_series);
+        ((TextView) d.findViewById(R.id.tvMonedasEst)).setText(
+                String.valueOf(com.sistemasmas.quienesquien.Monedas.saldo(this)));
     }
 
     private android.text.SpannableString caja(int numero, int etiqueta) {

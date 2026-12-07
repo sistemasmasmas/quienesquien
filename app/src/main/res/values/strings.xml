@@ -249,4 +249,7 @@ Cuesta %1$d monedas.</string>
     <string name="elegir_tablero">Elegí el tablero</string>
     <string name="elegir_tablero_ayuda">Para jugar cara a cara, cada uno en su celular: elijan los dos el mismo tablero.</string>
     <string name="tablero_numero">Tablero %1$d</string>
+    <string name="est_victorias">victorias</string>
+    <string name="est_ganadas_perdidas">%1$d ganadas · %2$d perdidas</string>
+    <string name="est_series">Series ganadas</string>
 </resources>

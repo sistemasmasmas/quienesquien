@@ -233,4 +233,7 @@ Costa %1$d monete.</string>
     <string name="elegir_tablero">Scegli il tabellone</string>
     <string name="elegir_tablero_ayuda">Per giocare faccia a faccia, ognuno sul suo telefono: scegliete lo stesso tabellone.</string>
     <string name="tablero_numero">Tabellone %1$d</string>
+    <string name="est_victorias">vittorie</string>
+    <string name="est_ganadas_perdidas">%1$d vinte · %2$d perse</string>
+    <string name="est_series">Serie vinte</string>
 </resources>
