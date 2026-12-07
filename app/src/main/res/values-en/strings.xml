@@ -207,7 +207,7 @@ Costs %1$d coins.</string>
     <string name="online_rival_adivino">Your rival guessed your character!</string>
     <string name="online_rival_fallo">Your rival guessed wrong!</string>
     <string name="online_rival_abandono">Your rival left the game.</string>
-    <string name="online_fichas_fijas">Online, the room creator picks this.</string>
+    <string name="online_fichas_fijas">Online, cards always flip down by themselves.</string>
     <string name="online_modo_fichas">Tiles: %1$s (for both)</string>
     <string name="online_tarjeta_crear">Create a game</string>
     <string name="online_tarjeta_unirme">Join a game</string>
@@ -270,4 +270,5 @@ Costs %1$d coins.</string>
     <string name="compartir_emoji">📤 Share</string>
     <string name="calificar_emoji">⭐ Rate</string>
     <string name="sugerencias_emoji">💬 Feedback</string>
+    <string name="online_ayuda_automatico">Cards flip down by themselves so nobody waits. Both play with the same board.</string>
 </resources>

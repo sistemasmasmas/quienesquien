@@ -195,7 +195,7 @@ Costa %1$d monete.</string>
     <string name="online_rival_adivino">Il rivale ha indovinato il tuo personaggio!</string>
     <string name="online_rival_fallo">Il rivale ha sbagliato!</string>
     <string name="online_rival_abandono">Il rivale ha abbandonato la partita.</string>
-    <string name="online_fichas_fijas">Online lo sceglie chi crea la stanza.</string>
+    <string name="online_fichas_fijas">Online le tessere si abbassano sempre da sole.</string>
     <string name="online_modo_fichas">Tessere: %1$s (per entrambi)</string>
     <string name="online_tarjeta_crear">Crea partita</string>
     <string name="online_tarjeta_unirme">Entra in una partita</string>
@@ -258,4 +258,5 @@ Costa %1$d monete.</string>
     <string name="compartir_emoji">📤 Condividi</string>
     <string name="calificar_emoji">⭐ Valuta</string>
     <string name="sugerencias_emoji">💬 Suggerimenti</string>
+    <string name="online_ayuda_automatico">Le tessere si abbassano da sole, così nessuno aspetta. Entrambi giocano con lo stesso tabellone.</string>
 </resources>

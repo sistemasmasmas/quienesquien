@@ -268,7 +268,8 @@ public class Juego extends Activity {
         tiempoInicio = System.currentTimeMillis();
         dificultad = MaquinaIA.getDificultad(this);
         //CARGO EL ESTADO PARA VER SI SE DAN VUELTA AUTOMATICAMENTE O MANUALMENTE
-        modoFichas = online ? getIntent().getIntExtra(EXTRA_FICHAS, ModoFichas.MANUAL) : ModoFichas.get(this);
+        // En el online las fichas se bajan siempre solas, así ninguno espera al otro
+        modoFichas = online ? ModoFichas.AUTOMATICO : ModoFichas.get(this);
         if (modoFichas < 0 || modoFichas > 2) modoFichas = ModoFichas.MANUAL;
         giroAutomatico = modoFichas == ModoFichas.AUTOMATICO;
         //CARGO EL ESTADO PARA VER QUIEN EMPIEZA
@@ -2586,8 +2587,7 @@ public class Juego extends Activity {
     private void aceptarPersonajeOnline() {
         ocultarBotones();
         OnlineSala.ponerPersonaje(sala, yo, nroPersonaje1);
-        avisoOnline(getString(R.string.online_esperando_personaje) + "\n"
-                + getString(R.string.online_modo_fichas, ModoFichas.nombre(this, modoFichas)));
+        avisoOnline(getString(R.string.online_esperando_personaje));
         final int otro = yo == 1 ? 2 : 1;
         escuchaPersonajeRival = OnlineSala.esperarNumero(sala, "p" + otro, new OnlineSala.Numero() {
             @Override

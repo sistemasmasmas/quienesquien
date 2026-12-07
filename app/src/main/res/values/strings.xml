@@ -211,7 +211,7 @@ Cuesta %1$d monedas.</string>
     <string name="online_rival_adivino">¡Tu rival adivinó tu personaje!</string>
     <string name="online_rival_fallo">¡Tu rival se equivocó al adivinar!</string>
     <string name="online_rival_abandono">Tu rival abandonó la partida.</string>
-    <string name="online_fichas_fijas">En el online lo elige quien crea la sala.</string>
+    <string name="online_fichas_fijas">En el online las fichas se bajan siempre solas.</string>
     <string name="online_modo_fichas">Fichas: %1$s (para los dos)</string>
     <string name="online_tarjeta_crear">Crear partida</string>
     <string name="online_tarjeta_unirme">Unirme a una partida</string>
@@ -274,4 +274,5 @@ Cuesta %1$d monedas.</string>
     <string name="compartir_emoji">📤 Compartir</string>
     <string name="calificar_emoji">⭐ Calificar</string>
     <string name="sugerencias_emoji">💬 Sugerencias</string>
+    <string name="online_ayuda_automatico">Las fichas se bajan solas, así nadie espera. Los dos juegan con el mismo tablero.</string>
 </resources>

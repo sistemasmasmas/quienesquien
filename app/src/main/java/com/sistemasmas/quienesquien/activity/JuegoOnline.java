@@ -28,7 +28,7 @@ public class JuegoOnline extends Activity {
     private String codigoCreado = null;
     private ValueEventListener esperandoRival;
     private boolean entrando = false;
-    private int fichas = ModoFichas.MANUAL;
+    private int fichas = ModoFichas.AUTOMATICO; // en el online siempre automático
     private long tablero = -1;
 
     @Override
@@ -53,13 +53,12 @@ public class JuegoOnline extends Activity {
         }
 
         final TextView tvAyudaFichas = (TextView) findViewById(R.id.tvAyudaFichas);
-        tvAyudaFichas.setText(ayudaFichas());
+        tvAyudaFichas.setText(getString(R.string.online_ayuda_automatico));
+        findViewById(R.id.llFichasOnline).setVisibility(View.GONE);
         ModoFichas.configurarBoton(this, (Button) findViewById(R.id.btnFichasOnline),
                 (TextView) findViewById(R.id.tvFichasOnline), type, new Runnable() {
                     @Override
-                    public void run() {
-                        tvAyudaFichas.setText(ayudaFichas());
-                    }
+                    public void run() { }
                 }, false);
 
         // Al escribir el código se borra el mensaje de error anterior
@@ -86,7 +85,6 @@ public class JuegoOnline extends Activity {
             public void onClick(View v) {
                 ocupado(true);
                 info(getString(R.string.online_creando));
-                fichas = ModoFichas.get(JuegoOnline.this);
                 tablero = TableroAleatorio.nuevaSemilla(JuegoOnline.this);
                 OnlineSala.crear(fichas, tablero, getString(R.string.online_sin_conexion), new OnlineSala.Resultado() {
                     @Override
@@ -120,7 +118,7 @@ public class JuegoOnline extends Activity {
                         getString(R.string.online_sin_conexion), fichasSala, tableroSala, new OnlineSala.Resultado() {
                             @Override
                             public void ok(String c) {
-                                fichas = fichasSala[0];
+                                fichas = ModoFichas.AUTOMATICO;
                                 tablero = tableroSala[0];
                                 empezar(c, 2);
                             }
@@ -177,12 +175,10 @@ public class JuegoOnline extends Activity {
         findViewById(R.id.llOpcionesOnline).setVisibility(View.GONE);
         ((TextView) findViewById(R.id.tvTituloOnline)).setText(getString(R.string.mundo_titulo));
         info(getString(R.string.mundo_buscando));
-        fichas = ModoFichas.get(this);
         tablero = TableroAleatorio.nuevaSemilla(this);
         OnlineSala.buscarPublica(fichas, tablero, getString(R.string.online_sin_conexion), new OnlineSala.Emparejado() {
             @Override
             public void listo(final String codigo, int yo, int f, long t) {
-                fichas = f;
                 tablero = t;
                 if (yo == 2) {
                     empezar(codigo, 2);
@@ -226,7 +222,6 @@ public class JuegoOnline extends Activity {
         tvCodigo.setVisibility(View.VISIBLE);
         btnCompartir.setVisibility(View.VISIBLE);
         tvEstado.setText(getString(R.string.online_pasale_codigo) + "\n"
-                + getString(R.string.online_modo_fichas, ModoFichas.nombre(this, fichas)) + " · "
                 + getString(R.string.tablero_titulo) + ": " + TableroAleatorio.nombre(this, tablero < 0 ? 0 : 1));
         esperandoRival = OnlineSala.esperarNumero(codigo, "j2", new OnlineSala.Numero() {
             @Override
