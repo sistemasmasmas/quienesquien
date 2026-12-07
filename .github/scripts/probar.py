@@ -111,9 +111,20 @@ def main():
     tocar(id_="tarjeta1")
     time.sleep(5)
     captura("04_elegir_personaje")
-    tocar(id_="btnAceptar")
+    if not tocar(id_="btnAceptar", intentos=1):
+        # el diálogo no lo ve uiautomator: botón ACEPTAR por coordenadas
+        adb("shell", "input", "tap", "1138", "621")
+        pasos.append("👆 Aceptar (coordenadas)")
     time.sleep(3)
     captura("05_tablero")
+    # Doble toque rápido en Preguntar: solo se tiene que abrir una vez
+    if tocar(id_="btnPreguntar", intentos=1):
+        tocar(id_="btnPreguntar", intentos=1)
+        time.sleep(2)
+        captura("05b_doble_preguntar")
+        reabrir()
+        tocar(id_="tarjeta1"); time.sleep(5)
+        adb("shell", "input", "tap", "1138", "621"); time.sleep(3)
 
     for ronda in range(1, 4):
         if not tocar(id_="btnPreguntar"):
