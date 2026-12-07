@@ -1,5 +1,8 @@
 name: Probar instalación en varios Android
-on: workflow_dispatch
+on:
+  push:
+    paths: ['.github/workflows/probar-instalacion.yml']
+  workflow_dispatch:
 jobs:
   instalar:
     runs-on: ubuntu-latest
@@ -11,7 +14,9 @@ jobs:
       - name: Bajar el APK
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release download ultima-version -R ${{ github.repository }} -p QuienEsQuien.apk
+        run: |
+          for i in 1 2 3 4 5 6; do gh release download ultima-version -R ${{ github.repository }} -p QuienEsQuien.apk && break; sleep 60; done
+          ls -la QuienEsQuien.apk
       - name: Habilitar aceleración del emulador
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
