@@ -92,13 +92,12 @@ def main():
     if tocar(id_="btnOpciones"):
         time.sleep(2)
         captura("03_opciones")
+        # Tocar "Tablero" para pasarlo a Aleatorio (el diálogo no se ve con uiautomator: por coordenadas)
+        adb("shell", "input", "tap", "1294", "920")
+        time.sleep(1)
+        captura("03d_tablero_aleatorio")
         reabrir()
 
-    # Probar el tablero aleatorio: se activa la opción en las preferencias de la app
-    adb("shell", "am", "force-stop", PKG)
-    adb("shell", "run-as " + PKG + " sed -i 's#</map>#<int name=\"tablero_modo\" value=\"1\" /></map>#' shared_prefs/MyPrefsFile.xml")
-    pasos.append("🎲 tablero aleatorio: " + adb("shell", "run-as", PKG, "cat", "shared_prefs/MyPrefsFile.xml")[-160:])
-    reabrir()
 
     if tocar(id_="btnMiTablero"):
         time.sleep(3)
