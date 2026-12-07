@@ -248,6 +248,7 @@ public class Juego extends Activity {
     private boolean monedasEntregadas = false;
     private int monedasGanadas = 0;
     private boolean usoSalvavidas = false;
+    private boolean misionRegistrada = false;
     private int erroresRespuesta = 0;
     private List<Logros.Logro> logrosNuevos = new ArrayList<Logros.Logro>();
 
@@ -2227,6 +2228,15 @@ public class Juego extends Activity {
         } else {
             est = Estadisticas.leer(this);
         }
+        String avisoMisiones = "";
+        if (!misionRegistrada) {
+            misionRegistrada = true;
+            avisoMisiones = com.sistemasmas.quienesquien.Misiones.registrarPartida(this,
+                    online ? com.sistemasmas.quienesquien.Misiones.ONLINE
+                            : diario ? com.sistemasmas.quienesquien.Misiones.DIARIO
+                            : com.sistemasmas.quienesquien.Misiones.MAQUINA,
+                    gano, dificultad, usoSalvavidas, preguntasHechas, clasico());
+        }
         if (serie != null && serie.esSerie()) {
             if (!serieRegistrada) {
                 serieRegistrada = true;
@@ -2295,6 +2305,7 @@ public class Juego extends Activity {
                 textoEst = textoEst + "\n" + getString(R.string.era_este_nombre, personajeContrincante.getNombre());
             }
         }
+        if (!avisoMisiones.isEmpty()) textoEst = textoEst + "\n" + avisoMisiones;
         tvEstadisticas.setText(textoEst);
         tvEstadisticas.setTypeface(type);
         tvRecord.setTypeface(type);

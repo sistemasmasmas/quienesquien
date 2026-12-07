@@ -110,6 +110,29 @@
             android:scaleType="fitCenter"
             android:src="@drawable/ic_opciones" />
 
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+
+            <ImageButton
+                android:id="@+id/btnMisiones"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:layout_marginLeft="8dp"
+                android:background="@drawable/button_states_blanco"
+                android:contentDescription="@string/misiones_titulo"
+                android:padding="9dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_misiones" />
+
+            <TextView
+                android:id="@+id/puntoMisiones"
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:layout_gravity="top|end"
+                android:background="@drawable/punto_rojo"
+                android:visibility="gone" />
+        </FrameLayout>
         <ImageButton
             android:id="@+id/btnMonedas"
             android:layout_width="52dp"

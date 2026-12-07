@@ -1104,6 +1104,18 @@ public class ModosDeJuego extends Activity {
         }
         actualizarTarjetas();
         armarDiario();
+        findViewById(R.id.btnMisiones).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (sonidos != EstadoSonido.SOUND_OFF) {
+                    soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                }
+                dialogMisiones();
+            }
+        });
+        // Punto rojo si hoy todavía no jugaste (la racha espera)
+        findViewById(R.id.puntoMisiones).setVisibility(
+                com.sistemasmas.quienesquien.Misiones.jugoHoy(this) ? View.GONE : View.VISIBLE);
 
         // Tablerito de 8 caras que se dan vuelta solas
         android.widget.GridLayout grid = (android.widget.GridLayout) findViewById(R.id.gridCaras);
@@ -1311,6 +1323,77 @@ public class ModosDeJuego extends Activity {
             }
         });
         d.findViewById(R.id.btnDiarioCerrar).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                d.dismiss();
+            }
+        });
+        d.show();
+    }
+
+    // ===== MISIONES Y RACHA =====
+    private void dialogMisiones() {
+        final Dialog d = new Dialog(ModosDeJuego.this, R.style.PauseDialog2);
+        d.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        d.getWindow().setFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
+        d.setCancelable(true);
+        d.setCanceledOnTouchOutside(true);
+        d.setContentView(R.layout.dialog_misiones);
+        Display dm = getWindowManager().getDefaultDisplay();
+        d.getWindow().setLayout(dm.getWidth(), dm.getHeight());
+        int racha = com.sistemasmas.quienesquien.Misiones.racha(this);
+        boolean jugo = com.sistemasmas.quienesquien.Misiones.jugoHoy(this);
+        ((TextView) d.findViewById(R.id.tvRacha)).setText(getString(R.string.racha_dias, racha,
+                com.sistemasmas.quienesquien.Misiones.mejorRacha(this)));
+        ((TextView) d.findViewById(R.id.tvRachaSub)).setText(jugo
+                ? getString(R.string.racha_manana, com.sistemasmas.quienesquien.Misiones.premioRacha(racha + 1))
+                : getString(R.string.racha_hoy, com.sistemasmas.quienesquien.Misiones.premioRacha(racha + 1)));
+        LinearLayout lista = (LinearLayout) d.findViewById(R.id.listaMisiones);
+        float den = getResources().getDisplayMetrics().density;
+        for (int id : com.sistemasmas.quienesquien.Misiones.deHoy()) {
+            int meta = com.sistemasmas.quienesquien.Misiones.meta(id);
+            int prog = Math.min(meta, com.sistemasmas.quienesquien.Misiones.progreso(this, id));
+            boolean hecha = prog >= meta;
+            LinearLayout fila = new LinearLayout(this);
+            fila.setOrientation(LinearLayout.HORIZONTAL);
+            fila.setGravity(android.view.Gravity.CENTER_VERTICAL);
+            fila.setBackgroundResource(R.drawable.caja_dato);
+            fila.setPadding((int) (10 * den), (int) (6 * den), (int) (12 * den), (int) (6 * den));
+            LinearLayout.LayoutParams lpf = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT);
+            lpf.setMargins(0, (int) (3 * den), 0, (int) (3 * den));
+            TextView emoji = new TextView(this);
+            emoji.setText(com.sistemasmas.quienesquien.Misiones.emoji(id));
+            emoji.setTextSize(24);
+            emoji.setPadding(0, 0, (int) (10 * den), 0);
+            fila.addView(emoji);
+            LinearLayout centro = new LinearLayout(this);
+            centro.setOrientation(LinearLayout.VERTICAL);
+            TextView tx = new TextView(this);
+            tx.setText(getString(com.sistemasmas.quienesquien.Misiones.texto(id)));
+            tx.setTypeface(type);
+            tx.setTextSize(17);
+            tx.setTextColor(hecha ? 0xFF2ECC71 : 0xFF333333);
+            centro.addView(tx);
+            android.widget.ProgressBar barra = new android.widget.ProgressBar(this, null,
+                    android.R.attr.progressBarStyleHorizontal);
+            barra.setMax(meta);
+            barra.setProgress(prog);
+            barra.setProgressTintList(android.content.res.ColorStateList.valueOf(hecha ? 0xFF2ECC71 : 0xFFFF9000));
+            centro.addView(barra, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, (int) (10 * den)));
+            fila.addView(centro, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+            TextView premio = new TextView(this);
+            premio.setText(hecha ? "✅" : prog + "/" + meta + "   +" + com.sistemasmas.quienesquien.Misiones.premio(id) + " 🪙");
+            premio.setTypeface(type);
+            premio.setTextSize(16);
+            premio.setTextColor(0xFF555555);
+            premio.setPadding((int) (10 * den), 0, 0, 0);
+            fila.addView(premio);
+            lista.addView(fila, lpf);
+        }
+        aplicarFuente(d.findViewById(R.id.cajaMisiones));
+        d.findViewById(R.id.btnCerrarMisiones).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 d.dismiss();

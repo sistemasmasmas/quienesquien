@@ -333,4 +333,19 @@ Cuesta %1$d monedas.</string>
     <string name="cat_nariz_boca">👄 Nariz y boca</string>
     <string name="cat_extras">🎩 Extras</string>
     <string name="que_preguntar">¿Qué querés preguntar?</string>
+    <string name="misiones_titulo">📋 Misiones de hoy</string>
+    <string name="mision_ganar1">Ganale a la máquina</string>
+    <string name="mision_ganar3">Ganá 3 partidas contra la máquina</string>
+    <string name="mision_dificil">Ganá en Difícil</string>
+    <string name="mision_sin_salvavidas">Ganá sin usar salvavidas</string>
+    <string name="mision_pocas">Adiviná en 5 preguntas o menos</string>
+    <string name="mision_diario">Jugá el Personaje del día</string>
+    <string name="mision_online">Jugá una partida online</string>
+    <string name="mision_clasico">Ganá en modo Clásico</string>
+    <string name="mision_jugar3">Jugá 3 partidas</string>
+    <string name="racha_dias">Racha: %1$d días seguidos (mejor: %2$d)</string>
+    <string name="racha_hoy">Jugá una partida hoy y ganás %1$d monedas</string>
+    <string name="racha_manana">Mañana, si volvés a jugar: +%1$d monedas</string>
+    <string name="racha_aviso">🔥 Racha de %1$d días: +%2$d monedas</string>
+    <string name="mision_cumplida">%1$s ¡Misión cumplida! +%2$d monedas</string>
 </resources>

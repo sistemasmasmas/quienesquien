@@ -95,6 +95,10 @@ def main():
         reabrir()
 
 
+    if tocar(id_="btnMisiones"):
+        time.sleep(2)
+        captura("03g_misiones")
+        reabrir()
     if tocar(id_="btnAyuda"):
         time.sleep(2)
         captura("03e_como_jugar")

@@ -329,4 +329,19 @@ Costs %1$d coins.</string>
     <string name="cat_nariz_boca">👄 Nose and mouth</string>
     <string name="cat_extras">🎩 Extras</string>
     <string name="que_preguntar">What do you want to ask?</string>
+    <string name="misiones_titulo">📋 Today\'s missions</string>
+    <string name="mision_ganar1">Beat the phone</string>
+    <string name="mision_ganar3">Win 3 games against the phone</string>
+    <string name="mision_dificil">Win on Hard</string>
+    <string name="mision_sin_salvavidas">Win without lifelines</string>
+    <string name="mision_pocas">Guess in 5 questions or less</string>
+    <string name="mision_diario">Play the Daily character</string>
+    <string name="mision_online">Play an online game</string>
+    <string name="mision_clasico">Win in Classic mode</string>
+    <string name="mision_jugar3">Play 3 games</string>
+    <string name="racha_dias">Streak: %1$d days in a row (best: %2$d)</string>
+    <string name="racha_hoy">Play a game today and get %1$d coins</string>
+    <string name="racha_manana">Tomorrow, if you play again: +%1$d coins</string>
+    <string name="racha_aviso">🔥 %1$d-day streak: +%2$d coins</string>
+    <string name="mision_cumplida">%1$s Mission complete! +%2$d coins</string>
 </resources>

@@ -317,4 +317,19 @@ Costa %1$d monete.</string>
     <string name="cat_nariz_boca">👄 Naso e bocca</string>
     <string name="cat_extras">🎩 Extra</string>
     <string name="que_preguntar">Cosa vuoi chiedere?</string>
+    <string name="misiones_titulo">📋 Missioni di oggi</string>
+    <string name="mision_ganar1">Batti il telefono</string>
+    <string name="mision_ganar3">Vinci 3 partite contro il telefono</string>
+    <string name="mision_dificil">Vinci in Difficile</string>
+    <string name="mision_sin_salvavidas">Vinci senza salvagente</string>
+    <string name="mision_pocas">Indovina in 5 domande o meno</string>
+    <string name="mision_diario">Gioca il Personaggio del giorno</string>
+    <string name="mision_online">Gioca una partita online</string>
+    <string name="mision_clasico">Vinci in modalità Classica</string>
+    <string name="mision_jugar3">Gioca 3 partite</string>
+    <string name="racha_dias">Serie: %1$d giorni di fila (migliore: %2$d)</string>
+    <string name="racha_hoy">Gioca una partita oggi e ricevi %1$d monete</string>
+    <string name="racha_manana">Domani, se giochi ancora: +%1$d monete</string>
+    <string name="racha_aviso">🔥 Serie di %1$d giorni: +%2$d monete</string>
+    <string name="mision_cumplida">%1$s Missione compiuta! +%2$d monete</string>
 </resources>
