@@ -223,7 +223,9 @@ with open(os.path.join(OUT, "resultado.txt"), "w") as f:
     f.write("\n".join(pasos) + "\n\n")
     if crashes or "FATAL EXCEPTION" in log:
         f.write("💥 HUBO UN CIERRE INESPERADO:\n\n")
-        lines = [l for l in log.splitlines() if "AndroidRuntime" in l]
+        ruido = ("RuntimeInit", "default boot image", "lock profiling", "Calling main entry",
+                 "Shutting down VM", "VM exiting")
+        lines = [l for l in log.splitlines() if "AndroidRuntime" in l and not any(r in l for r in ruido)]
         f.write("\n".join(lines[:80]))
     else:
         f.write("✅ Sin cierres inesperados\n")
