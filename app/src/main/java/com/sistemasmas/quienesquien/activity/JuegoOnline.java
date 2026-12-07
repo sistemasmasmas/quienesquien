@@ -95,7 +95,7 @@ public class JuegoOnline extends Activity {
                     @Override
                     public void error(String mensaje) {
                         ocupado(false);
-                        error(mensaje);
+                        JuegoOnline.this.error(mensaje);
                     }
                 });
             }
@@ -126,7 +126,7 @@ public class JuegoOnline extends Activity {
                             @Override
                             public void error(String mensaje) {
                                 ocupado(false);
-                                error(mensaje);
+                                JuegoOnline.this.error(mensaje);
                             }
                         });
             }
