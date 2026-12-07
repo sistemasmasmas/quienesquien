@@ -275,4 +275,13 @@ Cuesta %1$d monedas.</string>
     <string name="calificar_emoji">⭐ Calificar</string>
     <string name="sugerencias_emoji">💬 Sugerencias</string>
     <string name="online_ayuda_automatico">Las fichas se bajan solas, así nadie espera. Los dos juegan con el mismo tablero.</string>
+    <string name="color_fichas">🎨 Color de las fichas:</string>
+    <string name="color_verde">Verde</string>
+    <string name="color_azul">Azul</string>
+    <string name="color_rojo">Rojo</string>
+    <string name="color_violeta">Violeta</string>
+    <string name="color_naranja">Naranja</string>
+    <string name="color_rosa">Rosa</string>
+    <string name="color_turquesa">Turquesa</string>
+    <string name="color_gris">Gris</string>
 </resources>

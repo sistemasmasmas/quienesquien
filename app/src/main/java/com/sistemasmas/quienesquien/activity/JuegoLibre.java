@@ -201,17 +201,21 @@ public class JuegoLibre extends Activity {
             TableroPropio.iniciar(this);
             imagenFrente[i] = (ImageView) findViewById(res.getIdentifier(idNameFrente, "id", getPackageName()));
             TableroPropio.poner(imagenFrente[i], i);
+            com.sistemasmas.quienesquien.ColorTablero.aplicar(imagenFrente[i]);
             //IMAGENES TRASERAS
             String idNameAtras = "personaje_" + i + "_atras";
             imagenAtras[i] = (ImageView) findViewById(res.getIdentifier(idNameAtras, "id", getPackageName()));
+            com.sistemasmas.quienesquien.ColorTablero.aplicar(imagenAtras[i]);
 
             //IMAGENES FRONTALES CONTRINCANTE
             String idNameFrenteB = "personaje_" + i + "_frenteB";
             imagenFrenteContrincante[i] = (ImageView) findViewById(res.getIdentifier(idNameFrenteB, "id", getPackageName()));
             TableroPropio.poner(imagenFrenteContrincante[i], i);
+            com.sistemasmas.quienesquien.ColorTablero.aplicar(imagenFrenteContrincante[i]);
             //IMAGENES TRASERAS
             String idNameAtrasB = "personaje_" + i + "_atrasB";
             imagenAtrasContrincante[i] = (ImageView) findViewById(res.getIdentifier(idNameAtrasB, "id", getPackageName()));
+            com.sistemasmas.quienesquien.ColorTablero.aplicar(imagenAtrasContrincante[i]);
 
         }
 
@@ -765,7 +769,7 @@ public class JuegoLibre extends Activity {
         Button cerrarX = (Button) dialogOpciones.findViewById(R.id.cerrarX);
         TextView tvGiroAutomatico = (TextView) dialogOpciones.findViewById(R.id.tvGiroAutomatico);
         final Button btnGiroAutomatico = (Button) dialogOpciones.findViewById(R.id.btnGiroAutomatico);
-        RelativeLayout relativeGiroAutomatico= (RelativeLayout) dialogOpciones.findViewById(R.id.relativeGiroAutomatico);
+        View relativeGiroAutomatico = dialogOpciones.findViewById(R.id.relativeGiroAutomatico);
 
         tvSonido.setTypeface(type);
         btnSonido.setTypeface(type);

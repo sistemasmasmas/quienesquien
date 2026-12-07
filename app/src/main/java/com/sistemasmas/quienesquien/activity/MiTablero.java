@@ -159,6 +159,54 @@ public class MiTablero extends Activity {
             }
         }
         refrescarFichas();
+        for (int i = 1; i <= 24; i++) com.sistemasmas.quienesquien.ColorTablero.aplicar(fichas[i]);
+        armarColores();
+    }
+
+    // Muestras de color: tocás una y cambian las fichas de todo el juego
+    private final java.util.List<View> muestras = new java.util.ArrayList<>();
+
+    private void armarColores() {
+        LinearLayout fila = (LinearLayout) findViewById(R.id.filaColores);
+        ((TextView) findViewById(R.id.tvColorFichas)).setTypeface(type);
+        for (int k = 0; k < com.sistemasmas.quienesquien.ColorTablero.ARRIBA.length; k++) {
+            final int color = k;
+            View m = new View(this);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(30), dp(30));
+            lp.setMargins(dp(4), 0, dp(4), 0);
+            fila.addView(m, lp);
+            m.setContentDescription(getString(com.sistemasmas.quienesquien.ColorTablero.NOMBRES[k]));
+            m.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    com.sistemasmas.quienesquien.ColorTablero.set(MiTablero.this, color);
+                    pintarColores();
+                    for (int i = 1; i <= 24; i++) com.sistemasmas.quienesquien.ColorTablero.aplicar(fichas[i]);
+                    v.animate().scaleX(1.25f).scaleY(1.25f).setDuration(120).withEndAction(new Runnable() {
+                        @Override
+                        public void run() {
+                            pintarColores();
+                        }
+                    }).start();
+                }
+            });
+            muestras.add(m);
+        }
+        pintarColores();
+    }
+
+    private void pintarColores() {
+        int elegido = com.sistemasmas.quienesquien.ColorTablero.get(this);
+        for (int k = 0; k < muestras.size(); k++) {
+            android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
+            g.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+            g.setColor(com.sistemasmas.quienesquien.ColorTablero.ARRIBA[k]);
+            g.setStroke(dp(k == elegido ? 4 : 2), k == elegido ? 0xFF222222 : 0x33000000);
+            View m = muestras.get(k);
+            m.setBackground(g);
+            m.setScaleX(k == elegido ? 1.15f : 1f);
+            m.setScaleY(k == elegido ? 1.15f : 1f);
+        }
     }
 
     private void refrescarFichas() {

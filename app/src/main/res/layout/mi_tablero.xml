@@ -71,6 +71,26 @@
         android:textColor="#555555"
         android:textSize="15sp" />
 
+    <!-- Color de las fichas (para todo el juego) -->
+    <LinearLayout
+        android:id="@+id/filaColores"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="2dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tvColorFichas"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginRight="8dp"
+            android:text="@string/color_fichas"
+            android:textColor="#333333"
+            android:textSize="16sp" />
+    </LinearLayout>
+
     <!-- Las 24 fichas se agregan desde el código -->
     <LinearLayout
         android:id="@+id/grillaTablero"

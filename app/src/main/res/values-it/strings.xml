@@ -259,4 +259,13 @@ Costa %1$d monete.</string>
     <string name="calificar_emoji">⭐ Valuta</string>
     <string name="sugerencias_emoji">💬 Suggerimenti</string>
     <string name="online_ayuda_automatico">Le tessere si abbassano da sole, così nessuno aspetta. Entrambi giocano con lo stesso tabellone.</string>
+    <string name="color_fichas">🎨 Colore delle tessere:</string>
+    <string name="color_verde">Verde</string>
+    <string name="color_azul">Blu</string>
+    <string name="color_rojo">Rosso</string>
+    <string name="color_violeta">Viola</string>
+    <string name="color_naranja">Arancione</string>
+    <string name="color_rosa">Rosa</string>
+    <string name="color_turquesa">Turchese</string>
+    <string name="color_gris">Grigio</string>
 </resources>

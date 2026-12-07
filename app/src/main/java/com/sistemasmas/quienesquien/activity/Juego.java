@@ -359,6 +359,8 @@ public class Juego extends Activity {
             String idNameFrente = "personaje_" + i + "_frente";
             imagenFrente[i] = (ImageView) findViewById(res.getIdentifier(idNameFrente, "id", getPackageName()));
             TableroPropio.poner(imagenFrente[i], i);
+            com.sistemasmas.quienesquien.ColorTablero.aplicar(imagenFrente[i]);
+            com.sistemasmas.quienesquien.ColorTablero.aplicar(findViewById(res.getIdentifier("personaje_" + i + "_atras", "id", getPackageName())));
             //IMAGENES TRASERAS
             String idNameAtras = "personaje_" + i + "_atras";
             imagenAtras[i] = (ImageView) findViewById(res.getIdentifier(idNameAtras, "id", getPackageName()));
@@ -544,6 +546,7 @@ public class Juego extends Activity {
         resId = this.getResources().getIdentifier("personaje" + nroPersonaje1, "drawable", this.getPackageName());
         TableroPropio.poner(personaje, nroPersonaje1);
         tvNombreElegido = (TextView) dialogJugador.findViewById(R.id.tvNombrePersonaje);
+        com.sistemasmas.quienesquien.ColorTablero.aplicar(personaje);
         tvNombreElegido.setTypeface(type);
         tvNombreElegido.setText(personaje1.getNombre());
 
@@ -2030,6 +2033,8 @@ public class Juego extends Activity {
             String idNameFrente = "personaje_" + i + "_frente";
             imagenFrenteContrincante[i] = (ImageView) dialogTableroContrincante.findViewById(res.getIdentifier(idNameFrente, "id", getPackageName()));
             TableroPropio.poner(imagenFrenteContrincante[i], i);
+            com.sistemasmas.quienesquien.ColorTablero.aplicar(imagenFrenteContrincante[i]);
+            com.sistemasmas.quienesquien.ColorTablero.aplicar(dialogTableroContrincante.findViewById(res.getIdentifier("personaje_" + i + "_atras", "id", getPackageName())));
             //IMAGENES TRASERAS
             String idNameAtras = "personaje_" + i + "_atras";
             imagenAtrasContrincante[i] = (ImageView) dialogTableroContrincante.findViewById(res.getIdentifier(idNameAtras, "id", getPackageName()));

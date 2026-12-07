@@ -1117,6 +1117,7 @@ public class ModosDeJuego extends Activity {
             iv.setLayoutParams(lp);
             iv.setBackgroundResource(R.drawable.button_states_ficha_verde);
             iv.setPadding(margen, margen, margen, margen);
+            com.sistemasmas.quienesquien.ColorTablero.aplicar(iv);
             pjMenu[i] = todos.get(i);
             ponerCaraMenu(iv, pjMenu[i]);
             grid.addView(iv);

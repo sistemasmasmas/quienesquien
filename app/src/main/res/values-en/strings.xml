@@ -271,4 +271,13 @@ Costs %1$d coins.</string>
     <string name="calificar_emoji">⭐ Rate</string>
     <string name="sugerencias_emoji">💬 Feedback</string>
     <string name="online_ayuda_automatico">Cards flip down by themselves so nobody waits. Both play with the same board.</string>
+    <string name="color_fichas">🎨 Card color:</string>
+    <string name="color_verde">Green</string>
+    <string name="color_azul">Blue</string>
+    <string name="color_rojo">Red</string>
+    <string name="color_violeta">Purple</string>
+    <string name="color_naranja">Orange</string>
+    <string name="color_rosa">Pink</string>
+    <string name="color_turquesa">Turquoise</string>
+    <string name="color_gris">Grey</string>
 </resources>
