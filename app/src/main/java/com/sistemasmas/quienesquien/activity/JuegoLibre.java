@@ -753,6 +753,8 @@ public class JuegoLibre extends Activity {
         dialogOpciones.setCancelable(false);
         //establecemos el contenido de nuestro dialog
         dialogOpciones.setContentView(R.layout.dialog_opciones);
+        dialogOpciones.getWindow().setLayout(getWindowManager().getDefaultDisplay().getWidth(),
+                getWindowManager().getDefaultDisplay().getHeight());
         ((TextView) dialogOpciones.findViewById(R.id.tvTituloOpciones)).setTypeface(type);
         dialogOpciones.findViewById(R.id.relativeTablero).setVisibility(View.GONE);
 

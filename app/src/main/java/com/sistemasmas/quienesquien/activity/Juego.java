@@ -1330,6 +1330,8 @@ public class Juego extends Activity {
         dialogOpciones.setCancelable(false);
         //establecemos el contenido de nuestro dialog
         dialogOpciones.setContentView(R.layout.dialog_opciones);
+        dialogOpciones.getWindow().setLayout(getWindowManager().getDefaultDisplay().getWidth(),
+                getWindowManager().getDefaultDisplay().getHeight());
         ((TextView) dialogOpciones.findViewById(R.id.tvTituloOpciones)).setTypeface(type);
 
         TextView tvSonido = (TextView) dialogOpciones.findViewById(R.id.tvSonido);
