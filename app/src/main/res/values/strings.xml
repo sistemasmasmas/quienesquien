@@ -223,4 +223,5 @@ Cuesta %1$d monedas.</string>
     <string name="tablero_titulo">Tablero</string>
     <string name="tablero_clasico">Clásico</string>
     <string name="tablero_aleatorio">Aleatorio</string>
+    <string name="tu_personaje">Tu personaje:</string>
 </resources>

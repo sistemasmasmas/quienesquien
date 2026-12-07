@@ -207,4 +207,5 @@ Costa %1$d monete.</string>
     <string name="tablero_titulo">Tabellone</string>
     <string name="tablero_clasico">Classico</string>
     <string name="tablero_aleatorio">Casuale</string>
+    <string name="tu_personaje">Il tuo personaggio:</string>
 </resources>

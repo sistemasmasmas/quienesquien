@@ -1578,27 +1578,57 @@ public class Juego extends Activity {
         //PREGUNTA ALEATORIA DEL CONTRINCANTE
         tvPregunta.setText(getString(R.string.adivina_contrincante));
 
-        //LE RESPONDO QUE NO
-        btnNo.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                if(personajeRandomAAdivinar.getId()==personaje1.getId()){
-                    resultado=2;
-                    resultado();
-                } else {
-                    maquinaFallo(personajeRandomAAdivinar);
-                    turnoJugador();
-                }
-                dialogAdivinaContrincante.dismiss();
-            }
-        });
+        // Al lado, tu personaje en chiquito para que puedas comparar
+        final boolean esElMio = personajeRandomAAdivinar.getId() == personaje1.getId();
+        try {
+            android.view.ViewGroup caja = (android.view.ViewGroup) personaje.getParent();
+            LinearLayout fila = new LinearLayout(this);
+            fila.setOrientation(LinearLayout.HORIZONTAL);
+            fila.setGravity(android.view.Gravity.CENTER);
+            TextView tvTuyo = new TextView(this);
+            tvTuyo.setText(getString(R.string.tu_personaje));
+            tvTuyo.setTypeface(type);
+            tvTuyo.setTextColor(Color.WHITE);
+            tvTuyo.setTextSize(16);
+            ImageView mio = new ImageView(this);
+            int lado = (int) (56 * getResources().getDisplayMetrics().density);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(lado, lado);
+            lp.leftMargin = lado / 6;
+            mio.setLayoutParams(lp);
+            mio.setBackgroundResource(R.drawable.button_states_ficha_amarillo);
+            TableroPropio.poner(mio, nroPersonaje1);
+            fila.addView(tvTuyo);
+            fila.addView(mio);
+            caja.addView(fila, caja.indexOfChild(personaje) + 1);
+        } catch (Exception ignorada) { }
 
-        //LE RESPONDO QUE SI
-        btnSi.setOnClickListener(new View.OnClickListener() {
+        View.OnClickListener responder = new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if(personajeRandomAAdivinar.getId()==personaje1.getId()){
-                    resultado=2;
+                boolean dijoSi = view.getId() == R.id.btnSi;
+                if (dijoSi != esElMio) {
+                    // Respuesta equivocada: tiembla la ventana y se le muestra la correcta
+                    erroresRespuesta++;
+                    View ventana = ((android.view.ViewGroup) dialogAdivinaContrincante
+                            .findViewById(android.R.id.content)).getChildAt(0);
+                    if (ventana != null) {
+                        ventana.startAnimation(AnimationUtils.loadAnimation(Juego.this, R.anim.temblor));
+                    }
+                    view.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS,
+                            android.view.HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
+                    if (sonidos != EstadoSonido.SOUND_OFF) {
+                        soundPool.play(sonidoPerder, 0.5f, 0.5f, 1, 0, 1.6f);
+                    }
+                    new StyleableToast.Builder(Juego.this)
+                            .text(getString(esElMio ? R.string.fijate_si : R.string.fijate_no))
+                            .typeface(type)
+                            .textColor(Color.WHITE)
+                            .backgroundColor(ContextCompat.getColor(Juego.this, R.color.naranja))
+                            .build().show();
+                    return;
+                }
+                if (esElMio) {
+                    resultado = 2;
                     resultado();
                 } else {
                     maquinaFallo(personajeRandomAAdivinar);
@@ -1606,7 +1636,9 @@ public class Juego extends Activity {
                 }
                 dialogAdivinaContrincante.dismiss();
             }
-        });
+        };
+        btnNo.setOnClickListener(responder);
+        btnSi.setOnClickListener(responder);
 
         dialogAdivinaContrincante.show();
 

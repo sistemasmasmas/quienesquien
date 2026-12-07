@@ -219,4 +219,5 @@ Costs %1$d coins.</string>
     <string name="tablero_titulo">Board</string>
     <string name="tablero_clasico">Classic</string>
     <string name="tablero_aleatorio">Random</string>
+    <string name="tu_personaje">Your character:</string>
 </resources>
