@@ -344,4 +344,11 @@ Costs %1$d coins.</string>
     <string name="racha_manana">Tomorrow, if you play again: +%1$d coins</string>
     <string name="racha_aviso">🔥 %1$d-day streak: +%2$d coins</string>
     <string name="mision_cumplida">%1$s Mission complete! +%2$d coins</string>
+    <string name="tienda_saldo">You have %1$d coins 🪙</string>
+    <string name="tienda_faltan">You need %1$d more coins (you have %2$d). Earn them by playing, with streaks and missions.</string>
+    <string name="tienda_comprar">Buy · %1$d 🪙</string>
+    <string name="tienda_color_titulo">%1$s cards</string>
+    <string name="tienda_color_detalle">Your board in this color, in every game.</string>
+    <string name="tienda_fotos_titulo">Your board with photos</string>
+    <string name="tienda_fotos_detalle">Put photos of your family or friends on the cards and play with them.</string>
 </resources>

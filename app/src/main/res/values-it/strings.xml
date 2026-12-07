@@ -332,4 +332,11 @@ Costa %1$d monete.</string>
     <string name="racha_manana">Domani, se giochi ancora: +%1$d monete</string>
     <string name="racha_aviso">🔥 Serie di %1$d giorni: +%2$d monete</string>
     <string name="mision_cumplida">%1$s Missione compiuta! +%2$d monete</string>
+    <string name="tienda_saldo">Hai %1$d monete 🪙</string>
+    <string name="tienda_faltan">Ti mancano %1$d monete (ne hai %2$d). Guadagnale giocando, con la serie e le missioni.</string>
+    <string name="tienda_comprar">Compra · %1$d 🪙</string>
+    <string name="tienda_color_titulo">Tessere %1$s</string>
+    <string name="tienda_color_detalle">Il tuo tabellone di questo colore, in tutte le partite.</string>
+    <string name="tienda_fotos_titulo">Il tuo tabellone con foto</string>
+    <string name="tienda_fotos_detalle">Metti le foto di famiglia o amici sulle tessere e gioca con loro.</string>
 </resources>

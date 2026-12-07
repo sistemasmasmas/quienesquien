@@ -33,6 +33,19 @@
             android:textColor="#E91E63"
             android:textSize="28sp" />
 
+        <TextView
+            android:id="@+id/tvSaldoTablero"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginRight="12dp"
+            android:background="@drawable/caja_dato"
+            android:paddingBottom="4dp"
+            android:paddingLeft="12dp"
+            android:paddingRight="12dp"
+            android:paddingTop="4dp"
+            android:textColor="#555555"
+            android:textSize="18sp" />
+
         <Button
             android:id="@+id/btnUsarTablero"
             android:layout_width="wrap_content"

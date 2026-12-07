@@ -161,6 +161,14 @@ public class MiTablero extends Activity {
         refrescarFichas();
         for (int i = 1; i <= 24; i++) com.sistemasmas.quienesquien.ColorTablero.aplicar(fichas[i]);
         armarColores();
+        actualizarSaldo();
+    }
+
+    private void actualizarSaldo() {
+        TextView tv = (TextView) findViewById(R.id.tvSaldoTablero);
+        if (tv == null) return;
+        tv.setTypeface(type);
+        tv.setText("🪙 " + com.sistemasmas.quienesquien.Monedas.saldo(this));
     }
 
     // Muestras de color: tocás una y cambian las fichas de todo el juego
@@ -178,7 +186,21 @@ public class MiTablero extends Activity {
             m.setContentDescription(getString(com.sistemasmas.quienesquien.ColorTablero.NOMBRES[k]));
             m.setOnClickListener(new View.OnClickListener() {
                 @Override
-                public void onClick(View v) {
+                public void onClick(final View v) {
+                    if (!com.sistemasmas.quienesquien.Tienda.colorComprado(MiTablero.this, color)) {
+                        String nombre = getString(com.sistemasmas.quienesquien.ColorTablero.NOMBRES[color]);
+                        com.sistemasmas.quienesquien.Tienda.ofrecer(MiTablero.this, type, "🎨",
+                                getString(R.string.tienda_color_titulo, nombre), getString(R.string.tienda_color_detalle),
+                                com.sistemasmas.quienesquien.ColorTablero.PRECIO[color], "color" + color,
+                                new com.sistemasmas.quienesquien.Tienda.AlComprar() {
+                                    @Override
+                                    public void comprado() {
+                                        v.performClick();
+                                        actualizarSaldo();
+                                    }
+                                });
+                        return;
+                    }
                     com.sistemasmas.quienesquien.ColorTablero.set(MiTablero.this, color);
                     pintarColores();
                     for (int i = 1; i <= 24; i++) com.sistemasmas.quienesquien.ColorTablero.aplicar(fichas[i]);
@@ -203,6 +225,17 @@ public class MiTablero extends Activity {
             g.setColor(com.sistemasmas.quienesquien.ColorTablero.ARRIBA[k]);
             g.setStroke(dp(k == elegido ? 4 : 2), k == elegido ? 0xFF222222 : 0x33000000);
             View m = muestras.get(k);
+            if (!com.sistemasmas.quienesquien.Tienda.colorComprado(this, k)) {
+                // Bloqueado: más clarito y con candado
+                android.graphics.drawable.LayerDrawable ld = new android.graphics.drawable.LayerDrawable(
+                        new android.graphics.drawable.Drawable[]{g, getResources().getDrawable(R.drawable.candado)});
+                int pad = dp(7);
+                ld.setLayerInset(1, pad, pad, pad, pad);
+                m.setBackground(ld);
+                m.setAlpha(0.75f);
+                continue;
+            }
+            m.setAlpha(1f);
             m.setBackground(g);
             m.setScaleX(k == elegido ? 1.15f : 1f);
             m.setScaleY(k == elegido ? 1.15f : 1f);
@@ -230,6 +263,18 @@ public class MiTablero extends Activity {
     // ---------- Editor de un personaje ----------
 
     private void editar(final int id) {
+        if (!com.sistemasmas.quienesquien.Tienda.fotosDesbloqueadas(this)) {
+            com.sistemasmas.quienesquien.Tienda.ofrecer(this, type, "📷", getString(R.string.tienda_fotos_titulo),
+                    getString(R.string.tienda_fotos_detalle), com.sistemasmas.quienesquien.Tienda.PRECIO_FOTOS, "fotos",
+                    new com.sistemasmas.quienesquien.Tienda.AlComprar() {
+                        @Override
+                        public void comprado() {
+                            actualizarSaldo();
+                            editar(id);
+                        }
+                    });
+            return;
+        }
         idEditando = id;
         boolean[] guardadas = TableroPropio.caracteristicasGuardadas(id);
         respuestas = guardadas != null ? guardadas : TableroPropio.desdePersonaje(original(id));

@@ -22,7 +22,7 @@ public final class ColorTablero {
     public static final int[] NOMBRES = {R.string.color_verde, R.string.color_azul, R.string.color_rojo,
             R.string.color_violeta, R.string.color_naranja, R.string.color_rosa, R.string.color_turquesa,
             R.string.color_gris};
-    public static final int[] PRECIO = {0, 0, 0, 0, 0, 0, 0, 0};
+    public static final int[] PRECIO = {0, 0, 0, 40, 40, 40, 60, 60};
 
     private ColorTablero() { }
 

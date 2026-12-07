@@ -348,4 +348,11 @@ Cuesta %1$d monedas.</string>
     <string name="racha_manana">Mañana, si volvés a jugar: +%1$d monedas</string>
     <string name="racha_aviso">🔥 Racha de %1$d días: +%2$d monedas</string>
     <string name="mision_cumplida">%1$s ¡Misión cumplida! +%2$d monedas</string>
+    <string name="tienda_saldo">Tenés %1$d monedas 🪙</string>
+    <string name="tienda_faltan">Te faltan %1$d monedas (tenés %2$d). Ganalas jugando, con la racha y las misiones.</string>
+    <string name="tienda_comprar">Comprar · %1$d 🪙</string>
+    <string name="tienda_color_titulo">Fichas color %1$s</string>
+    <string name="tienda_color_detalle">Tu tablero con este color, en todas las partidas.</string>
+    <string name="tienda_fotos_titulo">Tu tablero con fotos</string>
+    <string name="tienda_fotos_detalle">Poné fotos de tu familia o tus amigos en las fichas y jugá con ellos.</string>
 </resources>
