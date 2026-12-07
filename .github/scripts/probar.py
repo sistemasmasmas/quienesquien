@@ -14,7 +14,7 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 
-PKG = "com.sistemasmas.quienesquien"
+PKG = "com.sistemasmas.caraacara"
 APK, OUT = sys.argv[1], sys.argv[2]
 os.makedirs(OUT, exist_ok=True)
 pasos = []
@@ -165,7 +165,7 @@ def main():
 
     # Pantalla del modo online
     adb("root"); time.sleep(3)
-    adb("shell", "am", "start", "-n", "com.sistemasmas.quienesquien/.activity.JuegoOnline")
+    adb("shell", "am", "start", "-n", "com.sistemasmas.caraacara/com.sistemasmas.quienesquien.activity.JuegoOnline")
     time.sleep(4)
     captura("11_online")
     tocar(id_="btnUnirme")
