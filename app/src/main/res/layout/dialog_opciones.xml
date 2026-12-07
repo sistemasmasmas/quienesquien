@@ -32,9 +32,8 @@
             android:columnCount="2">
 
             <LinearLayout
-                android:layout_width="0dp"
+                android:layout_width="290dp"
                 android:layout_height="wrap_content"
-                android:layout_columnWeight="1"
                 android:layout_margin="4dp"
                 android:background="@drawable/caja_dato"
                 android:gravity="center_vertical"
@@ -79,9 +78,8 @@
             </LinearLayout>
 
             <LinearLayout
-                android:layout_width="0dp"
+                android:layout_width="290dp"
                 android:layout_height="wrap_content"
-                android:layout_columnWeight="1"
                 android:layout_margin="4dp"
                 android:background="@drawable/caja_dato"
                 android:gravity="center_vertical"
@@ -125,9 +123,8 @@
             </LinearLayout>
 
             <LinearLayout android:id="@+id/relativeDificultad"
-                android:layout_width="0dp"
+                android:layout_width="290dp"
                 android:layout_height="wrap_content"
-                android:layout_columnWeight="1"
                 android:layout_margin="4dp"
                 android:background="@drawable/caja_dato"
                 android:gravity="center_vertical"
@@ -171,9 +168,8 @@
             </LinearLayout>
 
             <LinearLayout android:id="@+id/relativeSerie"
-                android:layout_width="0dp"
+                android:layout_width="290dp"
                 android:layout_height="wrap_content"
-                android:layout_columnWeight="1"
                 android:layout_margin="4dp"
                 android:background="@drawable/caja_dato"
                 android:gravity="center_vertical"
@@ -217,9 +213,8 @@
             </LinearLayout>
 
             <LinearLayout android:id="@+id/relativeTablero"
-                android:layout_width="0dp"
+                android:layout_width="290dp"
                 android:layout_height="wrap_content"
-                android:layout_columnWeight="1"
                 android:layout_margin="4dp"
                 android:background="@drawable/caja_dato"
                 android:gravity="center_vertical"
@@ -263,9 +258,8 @@
             </LinearLayout>
 
             <LinearLayout android:id="@+id/relativeGiroAutomatico"
-                android:layout_width="0dp"
+                android:layout_width="290dp"
                 android:layout_height="wrap_content"
-                android:layout_columnWeight="1"
                 android:layout_margin="4dp"
                 android:background="@drawable/caja_dato"
                 android:gravity="center_vertical"

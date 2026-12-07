@@ -95,6 +95,15 @@ def main():
         reabrir()
 
 
+    if tocar(id_="btnAyuda"):
+        time.sleep(2)
+        captura("03e_como_jugar")
+        reabrir()
+    if tocar(id_="btnInfo"):
+        time.sleep(2)
+        captura("03f_info")
+        reabrir()
+
     if tocar(id_="btnMiTablero"):
         time.sleep(3)
         captura("03b_mi_tablero")
@@ -113,7 +122,7 @@ def main():
     captura("04_elegir_personaje")
     if not tocar(id_="btnAceptar", intentos=1):
         # el diálogo no lo ve uiautomator: botón ACEPTAR por coordenadas
-        adb("shell", "input", "tap", "1138", "621")
+        adb("shell", "input", "tap", "1138", "714")
         pasos.append("👆 Aceptar (coordenadas)")
     time.sleep(3)
     captura("05_tablero")
@@ -124,7 +133,7 @@ def main():
         captura("05b_doble_preguntar")
         reabrir()
         tocar(id_="tarjeta1"); time.sleep(5)
-        adb("shell", "input", "tap", "1138", "621"); time.sleep(3)
+        adb("shell", "input", "tap", "1138", "714"); time.sleep(3)
 
     for ronda in range(1, 4):
         if not tocar(id_="btnPreguntar"):
