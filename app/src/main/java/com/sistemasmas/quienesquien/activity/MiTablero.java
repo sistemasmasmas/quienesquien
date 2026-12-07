@@ -58,6 +58,7 @@ public class MiTablero extends Activity {
         super.onCreate(savedInstanceState);
         getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN);
         setContentView(R.layout.mi_tablero);
+        com.sistemasmas.quienesquien.TableroAleatorio.preparar(-1);
         TableroPropio.iniciar(this);
         type = Typeface.createFromAsset(getAssets(), "Fonts/DK Harimau Dua.otf");
 

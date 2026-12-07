@@ -63,11 +63,11 @@ public final class OnlineSala {
         return r;
     }
 
-    public static void crear(int fichas, final String sinConexion, final Resultado cb) {
-        crearIntento(fichas, sinConexion, cb, 0);
+    public static void crear(int fichas, long tablero, final String sinConexion, final Resultado cb) {
+        crearIntento(fichas, tablero, sinConexion, cb, 0);
     }
 
-    private static void crearIntento(final int fichas, final String sinConexion, final Resultado cb, final int intento) {
+    private static void crearIntento(final int fichas, final long tablero, final String sinConexion, final Resultado cb, final int intento) {
         final String codigo = String.valueOf(1000 + rnd.nextInt(9000));
         final boolean[] respondio = {false};
         vigilar(respondio, cb, sinConexion);
@@ -86,6 +86,7 @@ public final class OnlineSala {
                 m.put("estado", "esperando");
                 m.put("creada", ServerValue.TIMESTAMP);
                 m.put("fichas", fichas);
+                m.put("tablero", tablero);
                 d.setValue(m);
                 return Transaction.success(d);
             }
@@ -95,15 +96,16 @@ public final class OnlineSala {
                 if (respondio[0]) return;
                 respondio[0] = true;
                 if (committed) cb.ok(codigo);
-                else if (error == null && intento < 6) crearIntento(fichas, sinConexion, cb, intento + 1);
+                else if (error == null && intento < 6) crearIntento(fichas, tablero, sinConexion, cb, intento + 1);
                 else cb.error(sinConexion);
             }
         });
     }
 
-    /** fichasOut[0] recibe el modo de fichas que eligió quien creó la sala. */
+    /** fichasOut[0] recibe el modo de fichas y tableroOut[0] la semilla del tablero (-1 = clásico). */
     public static void unirse(final String codigo, final String noExiste, final String llena,
-                              final String sinConexion, final int[] fichasOut, final Resultado cb) {
+                              final String sinConexion, final int[] fichasOut, final long[] tableroOut,
+                              final Resultado cb) {
         final boolean[] respondio = {false};
         final String[] motivo = {noExiste};
         vigilar(respondio, cb, sinConexion);
@@ -122,6 +124,8 @@ public final class OnlineSala {
                 }
                 Object f = d.child("fichas").getValue();
                 if (f instanceof Long) fichasOut[0] = ((Long) f).intValue();
+                Object t = d.child("tablero").getValue();
+                tableroOut[0] = t instanceof Long ? (Long) t : -1;
                 d.child("j2").setValue(true);
                 d.child("estado").setValue("jugando");
                 return Transaction.success(d);

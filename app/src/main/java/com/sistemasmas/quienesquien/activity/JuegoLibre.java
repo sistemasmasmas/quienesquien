@@ -98,6 +98,8 @@ public class JuegoLibre extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.juego_libre);
+        com.sistemasmas.quienesquien.TableroAleatorio.preparar(
+                com.sistemasmas.quienesquien.TableroAleatorio.nuevaSemilla(this));
 
         //FIREBASE LOGIN GOOGLE
 
@@ -747,6 +749,7 @@ public class JuegoLibre extends Activity {
         dialogOpciones.setCancelable(false);
         //establecemos el contenido de nuestro dialog
         dialogOpciones.setContentView(R.layout.dialog_opciones);
+        dialogOpciones.findViewById(R.id.relativeTablero).setVisibility(View.GONE);
 
         TextView tvSonido = (TextView) dialogOpciones.findViewById(R.id.tvSonido);
         final Button btnSonido = (Button) dialogOpciones.findViewById(R.id.btnSonido);

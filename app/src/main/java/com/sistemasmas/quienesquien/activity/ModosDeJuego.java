@@ -530,6 +530,16 @@ public class ModosDeJuego extends Activity {
         cerrarX.setTypeface(type);
         tvGiroAutomatico.setTypeface(type);
         btnGiroAutomatico.setTypeface(type);
+        com.sistemasmas.quienesquien.TableroAleatorio.configurarBoton(this,
+                (Button) dialogOpciones.findViewById(R.id.btnTablero),
+                (TextView) dialogOpciones.findViewById(R.id.tvTablero), type, new Runnable() {
+                    @Override
+                    public void run() {
+                        if (sonidos != EstadoSonido.SOUND_OFF) {
+                            soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                        }
+                    }
+                });
         // Dificultad y "al mejor de" son solo contra la máquina
         if (modo != 1) {
             dialogOpciones.findViewById(R.id.relativeDificultad).setVisibility(View.GONE);

@@ -204,4 +204,7 @@ Costa %1$d monete.</string>
     <string name="online_explicacion_corta">Gioca con un amico, ognuno sul suo telefono.</string>
     <string name="fichas_automatico_ayuda">quando ti rispondono, le tessere che non corrispondono si abbassano da sole.</string>
     <string name="fichas_manual_ayuda">abbassi tu le tessere, ma il gioco ti lascia abbassare solo quelle che non corrispondono.</string>
+    <string name="tablero_titulo">Tabellone</string>
+    <string name="tablero_clasico">Classico</string>
+    <string name="tablero_aleatorio">Casuale</string>
 </resources>

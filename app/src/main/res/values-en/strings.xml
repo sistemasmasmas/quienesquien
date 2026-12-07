@@ -216,4 +216,7 @@ Costs %1$d coins.</string>
     <string name="online_explicacion_corta">Play with a friend, each on your own phone.</string>
     <string name="fichas_automatico_ayuda">when you get an answer, the cards that don\'t match flip down by themselves.</string>
     <string name="fichas_manual_ayuda">you flip the cards yourself, but the game only lets you flip the ones that don\'t match.</string>
+    <string name="tablero_titulo">Board</string>
+    <string name="tablero_clasico">Classic</string>
+    <string name="tablero_aleatorio">Random</string>
 </resources>

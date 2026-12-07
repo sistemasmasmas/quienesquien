@@ -178,6 +178,43 @@
         </RelativeLayout>
 
         <RelativeLayout
+            android:id="@+id/relativeTablero"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/button_selector_amarillo"
+            android:layout_margin="2dp">
+
+            <TextView
+                android:id="@+id/tvTablero"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_marginLeft="10dp"
+                android:textColor="@android:color/black"
+                android:textSize="18sp"
+                android:text="@string/tablero_titulo"/>
+
+            <Button
+                android:minHeight="0dp"
+                android:paddingTop="4dp"
+                android:paddingBottom="6dp"
+                android:paddingLeft="16dp"
+                android:paddingRight="16dp"
+                android:id="@+id/btnTablero"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="110dp"
+                android:background="@drawable/button_states_violeta"
+                android:text="@string/tablero_clasico"
+                android:textColor="@android:color/white"
+                android:textSize="18sp"
+                android:layout_alignParentRight="true"
+                android:layout_alignParentEnd="true"/>
+
+        </RelativeLayout>
+
+        <RelativeLayout
             android:id="@+id/relativeGiroAutomatico"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

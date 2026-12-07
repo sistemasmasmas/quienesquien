@@ -94,6 +94,12 @@ def main():
         captura("03_opciones")
         reabrir()
 
+    # Probar el tablero aleatorio: se activa la opción en las preferencias de la app
+    adb("shell", "am", "force-stop", PKG)
+    adb("shell", "run-as " + PKG + " sed -i 's#</map>#<int name=\"tablero_modo\" value=\"1\" /></map>#' shared_prefs/MyPrefsFile.xml")
+    pasos.append("🎲 tablero aleatorio: " + adb("shell", "run-as", PKG, "cat", "shared_prefs/MyPrefsFile.xml")[-160:])
+    reabrir()
+
     if tocar(id_="btnMiTablero"):
         time.sleep(3)
         captura("03b_mi_tablero")

@@ -220,4 +220,7 @@ Cuesta %1$d monedas.</string>
     <string name="online_explicacion_corta">Jugá con un amigo, cada uno en su celular.</string>
     <string name="fichas_automatico_ayuda">cuando te responden, las fichas que no cumplen se bajan solas.</string>
     <string name="fichas_manual_ayuda">bajás vos las fichas, pero el juego solo te deja bajar las que no cumplen.</string>
+    <string name="tablero_titulo">Tablero</string>
+    <string name="tablero_clasico">Clásico</string>
+    <string name="tablero_aleatorio">Aleatorio</string>
 </resources>

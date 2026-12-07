@@ -92,6 +92,7 @@ public final class TableroPropio {
     /** Pone en el ImageView la foto propia (si corresponde) o el dibujo original del personaje. */
     public static void poner(ImageView iv, int id) {
         if (iv == null || id < 1 || id > 24) return;
+        if (TableroAleatorio.poner(iv, id)) return;
         Context c = iv.getContext();
         if (app == null) iniciar(c);
         if (activo() && tieneFoto(id)) {
@@ -223,6 +224,7 @@ public final class TableroPropio {
 
     /** Lo llama el DAO: reemplaza las características de los lugares con foto propia. */
     public static void aplicar(List<Personaje> lista) {
+        if (TableroAleatorio.aplicar(lista)) return;
         if (lista == null || !activo()) return;
         for (Personaje p : lista) {
             if (!tieneFoto(p.getId())) continue;

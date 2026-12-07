@@ -14,6 +14,7 @@ import android.widget.TextView;
 import com.google.firebase.database.ValueEventListener;
 import com.sistemasmas.quienesquien.ModoFichas;
 import com.sistemasmas.quienesquien.OnlineSala;
+import com.sistemasmas.quienesquien.TableroAleatorio;
 import com.sistemasmas.quienesquien.R;
 
 /**
@@ -28,6 +29,7 @@ public class JuegoOnline extends Activity {
     private ValueEventListener esperandoRival;
     private boolean entrando = false;
     private int fichas = ModoFichas.MANUAL;
+    private long tablero = -1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -69,6 +71,9 @@ public class JuegoOnline extends Activity {
             }
         });
 
+        TableroAleatorio.configurarBoton(this, (Button) findViewById(R.id.btnTableroOnline),
+                (TextView) findViewById(R.id.tvTableroOnline), type, null);
+
         btnVolver.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -82,7 +87,8 @@ public class JuegoOnline extends Activity {
                 ocupado(true);
                 info(getString(R.string.online_creando));
                 fichas = ModoFichas.get(JuegoOnline.this);
-                OnlineSala.crear(fichas, getString(R.string.online_sin_conexion), new OnlineSala.Resultado() {
+                tablero = TableroAleatorio.nuevaSemilla(JuegoOnline.this);
+                OnlineSala.crear(fichas, tablero, getString(R.string.online_sin_conexion), new OnlineSala.Resultado() {
                     @Override
                     public void ok(String codigo) {
                         salaCreada(codigo);
@@ -109,11 +115,13 @@ public class JuegoOnline extends Activity {
                 ocupado(true);
                 info(getString(R.string.online_uniendo));
                 final int[] fichasSala = {ModoFichas.MANUAL};
+                final long[] tableroSala = {-1};
                 OnlineSala.unirse(codigo, getString(R.string.online_no_existe), getString(R.string.online_llena),
-                        getString(R.string.online_sin_conexion), fichasSala, new OnlineSala.Resultado() {
+                        getString(R.string.online_sin_conexion), fichasSala, tableroSala, new OnlineSala.Resultado() {
                             @Override
                             public void ok(String c) {
                                 fichas = fichasSala[0];
+                                tablero = tableroSala[0];
                                 empezar(c, 2);
                             }
 
@@ -172,7 +180,8 @@ public class JuegoOnline extends Activity {
         tvCodigo.setVisibility(View.VISIBLE);
         btnCompartir.setVisibility(View.VISIBLE);
         tvEstado.setText(getString(R.string.online_pasale_codigo) + "\n"
-                + getString(R.string.online_modo_fichas, ModoFichas.nombre(this, fichas)));
+                + getString(R.string.online_modo_fichas, ModoFichas.nombre(this, fichas)) + " · "
+                + getString(R.string.tablero_titulo) + ": " + TableroAleatorio.nombre(this, tablero < 0 ? 0 : 1));
         esperandoRival = OnlineSala.esperarNumero(codigo, "j2", new OnlineSala.Numero() {
             @Override
             public void llego(int valor) {
@@ -193,6 +202,7 @@ public class JuegoOnline extends Activity {
         i.putExtra(Juego.EXTRA_SALA, codigo);
         i.putExtra(Juego.EXTRA_YO, yo);
         i.putExtra(Juego.EXTRA_FICHAS, fichas);
+        i.putExtra(Juego.EXTRA_TABLERO, tablero);
         startActivity(i);
         overridePendingTransition(R.anim.slide_in, R.anim.slide_out);
         finish();

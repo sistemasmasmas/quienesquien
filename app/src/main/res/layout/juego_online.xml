@@ -91,6 +91,33 @@
                     android:textSize="16sp" />
             </LinearLayout>
 
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvTableroOnline"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="10dp"
+                    android:text="@string/tablero_titulo"
+                    android:textColor="#444444"
+                    android:textSize="18sp" />
+
+                <Button
+                    android:id="@+id/btnTableroOnline"
+                    android:layout_width="wrap_content"
+                    android:layout_height="38dp"
+                    android:minWidth="130dp"
+                    android:paddingLeft="14dp"
+                    android:paddingRight="14dp"
+                    android:textColor="#ffffff"
+                    android:textSize="16sp" />
+            </LinearLayout>
+
             <TextView
                 android:id="@+id/tvAyudaFichas"
                 android:layout_width="wrap_content"

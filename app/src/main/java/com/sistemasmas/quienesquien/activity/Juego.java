@@ -1,5 +1,7 @@
 package com.sistemasmas.quienesquien.activity;
 
+import com.sistemasmas.quienesquien.TableroAleatorio;
+
 import com.sistemasmas.quienesquien.OnlineSala;
 
 import com.sistemasmas.quienesquien.TableroPropio;
@@ -180,7 +182,7 @@ public class Juego extends Activity {
     private int idAdivinar = 0;
 
     //MODO ONLINE
-    public static final String EXTRA_ONLINE = "online", EXTRA_SALA = "sala", EXTRA_YO = "yo", EXTRA_FICHAS = "fichas";
+    public static final String EXTRA_ONLINE = "online", EXTRA_SALA = "sala", EXTRA_YO = "yo", EXTRA_FICHAS = "fichas", EXTRA_TABLERO = "tablero";
     private boolean online = false;
     private String sala;
     private int yo = 1;
@@ -284,6 +286,9 @@ public class Juego extends Activity {
         if (sala == null) online = false;
         TableroPropio.setForzarOriginal(online);
         TableroPropio.iniciar(this);
+        // Tablero clásico o 24 personajes sorteados (en el online la semilla la elige quien crea la sala)
+        TableroAleatorio.preparar(online ? getIntent().getLongExtra(EXTRA_TABLERO, -1)
+                : TableroAleatorio.nuevaSemilla(this));
         personajeService = new PersonajeServiceImpl();
         personajeContrincanteService = new PersonajeContrincanteServiceImpl();
 
@@ -1317,6 +1322,7 @@ public class Juego extends Activity {
         tvGiroAutomatico.setTypeface(type);
         btnGiroAutomatico.setTypeface(type);
         dialogOpciones.findViewById(R.id.relativeSerie).setVisibility(View.GONE);
+        dialogOpciones.findViewById(R.id.relativeTablero).setVisibility(View.GONE);
         if (online) dialogOpciones.findViewById(R.id.relativeDificultad).setVisibility(View.GONE);
         MaquinaIA.configurarBoton(this, (Button) dialogOpciones.findViewById(R.id.btnDificultad),
                 (TextView) dialogOpciones.findViewById(R.id.tvDificultad), type, new Runnable() {
