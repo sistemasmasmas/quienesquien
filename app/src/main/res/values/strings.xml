@@ -284,4 +284,14 @@ Cuesta %1$d monedas.</string>
     <string name="color_rosa">Rosa</string>
     <string name="color_turquesa">Turquesa</string>
     <string name="color_gris">Gris</string>
+    <string name="diario_titulo">Personaje del día #%1$d</string>
+    <string name="diario_sub">El mismo para todos. ¿En cuántas preguntas?</string>
+    <string name="diario_hecho_gane">✅ Lo adivinaste en %1$d preguntas · Compartí</string>
+    <string name="diario_hecho_perdi">❌ Hoy no salió · Volvé mañana</string>
+    <string name="diario_inicio">⭐ Personaje del día #%1$d: el mismo para todos. Adivinalo en la menor cantidad de preguntas. ¡Un solo intento!</string>
+    <string name="diario_volve_manana">Mañana hay un personaje nuevo.</string>
+    <string name="diario_compartir_titulo">¿Quién es Quién? · Personaje del día #%1$d</string>
+    <string name="diario_compartir_gane">Lo adiviné en %1$d preguntas 🕵️</string>
+    <string name="diario_compartir_perdi">Hoy no lo adiviné 😅</string>
+    <string name="diario_compartir_invitacion">¿Vos en cuántas?</string>
 </resources>

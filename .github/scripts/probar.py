@@ -173,6 +173,13 @@ def main():
         time.sleep(2)
         captura("13_libre_tableros")
     reabrir()
+    if tocar(id_="tarjetaDiario"):
+        time.sleep(5)
+        captura("15_diario")
+        if tocar(id_="btnPreguntar", intentos=1):
+            time.sleep(2)
+            captura("15b_diario_preguntas")
+    reabrir()
     if tocar(id_="tarjeta2"):
         time.sleep(2)
         captura("14_online_opciones")

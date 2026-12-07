@@ -1103,6 +1103,7 @@ public class ModosDeJuego extends Activity {
                     .setInterpolator(new android.view.animation.DecelerateInterpolator()).start();
         }
         actualizarTarjetas();
+        armarDiario();
 
         // Tablerito de 8 caras que se dan vuelta solas
         android.widget.GridLayout grid = (android.widget.GridLayout) findViewById(R.id.gridCaras);
@@ -1235,5 +1236,44 @@ public class ModosDeJuego extends Activity {
             cont.addView(caja);
         }
         d.show();
+    }
+
+    // ===== PERSONAJE DEL DÍA =====
+    private void armarDiario() {
+        final int n = com.sistemasmas.quienesquien.Diario.numeroDeHoy();
+        TextView t = (TextView) findViewById(R.id.tituloDiario);
+        TextView sub = (TextView) findViewById(R.id.subDiario);
+        t.setTypeface(type);
+        sub.setTypeface(type);
+        t.setText(getString(R.string.diario_titulo, n));
+        if (com.sistemasmas.quienesquien.Diario.jugado(this, n)) {
+            int r = com.sistemasmas.quienesquien.Diario.resultado(this, n);
+            sub.setText(r < 100 ? getString(R.string.diario_hecho_gane, r) : getString(R.string.diario_hecho_perdi));
+            ((TextView) findViewById(R.id.flechaDiario)).setText("📤");
+        } else {
+            sub.setText(getString(R.string.diario_sub));
+        }
+        View tarjeta = findViewById(R.id.tarjetaDiario);
+        tarjeta.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (sonidos != EstadoSonido.SOUND_OFF) {
+                    soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                }
+                if (com.sistemasmas.quienesquien.Diario.jugado(ModosDeJuego.this, n)) {
+                    com.sistemasmas.quienesquien.Diario.compartir(ModosDeJuego.this, n);
+                    return;
+                }
+                Intent i = new Intent(ModosDeJuego.this, Juego.class);
+                i.putExtra("modo_de_juego", 1);
+                i.putExtra(Juego.EXTRA_DIARIO, true);
+                startActivity(i);
+                overridePendingTransition(R.anim.slide_in, R.anim.slide_out);
+                ModosDeJuego.this.finish();
+            }
+        });
+        tarjeta.setTranslationX(400f);
+        tarjeta.setAlpha(0f);
+        tarjeta.animate().translationX(0f).alpha(1f).setDuration(350).start();
     }
 }

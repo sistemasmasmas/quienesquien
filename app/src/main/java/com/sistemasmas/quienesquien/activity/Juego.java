@@ -181,6 +181,11 @@ public class Juego extends Activity {
     private int sonidoGanar, sonidoPerder;
     private int idAdivinar = 0;
 
+    //PERSONAJE DEL DÍA
+    public static final String EXTRA_DIARIO = "diario";
+    private boolean diario = false;
+    private int numeroDiario = 1;
+
     //MODO ONLINE
     public static final String EXTRA_ONLINE = "online", EXTRA_SALA = "sala", EXTRA_YO = "yo", EXTRA_FICHAS = "fichas", EXTRA_TABLERO = "tablero";
     private boolean online = false;
@@ -220,7 +225,7 @@ public class Juego extends Activity {
         findViewById(R.id.btnSalvavidas).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (!miTurno || adivinar) return;
+                if (!miTurno || adivinar || diario) return;
                 if (sonidos != EstadoSonido.SOUND_OFF) {
                     soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
                 }
@@ -258,10 +263,10 @@ public class Juego extends Activity {
         sonidoCaras = soundPool.load(getBaseContext(), R.raw.double_pop, 0);
         sonidoGanar = soundPool.load(getBaseContext(), R.raw.ganar, 1);
         sonidoPerder = soundPool.load(getBaseContext(), R.raw.perder, 1);
-        serie = online ? new Serie(1, 0, 0) : Serie.desde(this, getIntent());
+        serie = (online || diario) ? new Serie(1, 0, 0) : Serie.desde(this, getIntent());
         mostrarMarcadorSerie();
-        if (online) {
-            // Las partidas online no cuentan para estadísticas, monedas ni logros
+        if (online || diario) {
+            // Las partidas online y el desafío del día no cuentan para estadísticas, monedas ni logros
             partidaRegistrada = true;
             monedasEntregadas = true;
         }
@@ -274,6 +279,7 @@ public class Juego extends Activity {
         giroAutomatico = modoFichas == ModoFichas.AUTOMATICO;
         //CARGO EL ESTADO PARA VER QUIEN EMPIEZA
         empiezaJ1=settings.getBoolean(Preferences.PREFS_EMPIEZA, true);
+        if (diario) empiezaJ1 = true;
 
 
         //LISTAS PERSONAJES A TACHAR
@@ -283,6 +289,8 @@ public class Juego extends Activity {
 
         //CREO UN PERSONAJESERVICE PARA CADA JUGADOR
         online = getIntent().getBooleanExtra(EXTRA_ONLINE, false);
+        diario = !online && getIntent().getBooleanExtra(EXTRA_DIARIO, false);
+        numeroDiario = com.sistemasmas.quienesquien.Diario.numeroDeHoy();
         sala = getIntent().getStringExtra(EXTRA_SALA);
         yo = getIntent().getIntExtra(EXTRA_YO, 1);
         if (sala == null) online = false;
@@ -290,6 +298,7 @@ public class Juego extends Activity {
         TableroPropio.iniciar(this);
         // Tablero clásico o 24 personajes sorteados (en el online la semilla la elige quien crea la sala)
         TableroAleatorio.preparar(online ? getIntent().getLongExtra(EXTRA_TABLERO, -1)
+                : diario ? com.sistemasmas.quienesquien.Diario.semillaTablero(numeroDiario)
                 : TableroAleatorio.nuevaSemilla(this));
         personajeService = new PersonajeServiceImpl();
         personajeContrincanteService = new PersonajeContrincanteServiceImpl();
@@ -552,6 +561,11 @@ public class Juego extends Activity {
 
         //CREO EL PERSONAJE ALEATORIO DEL CONTRINCANTE
         personajeContrincante = personajeContrincanteService.personajeRandom();
+        if (diario) {
+            // El mismo personaje secreto para todos hoy
+            personajeContrincante = personajeService.buscarPersonaje(
+                    com.sistemasmas.quienesquien.Diario.personajeSecreto(numeroDiario));
+        }
         nroPersonajeContrincante = personajeContrincante.getId();
 
         //FLECHAS PARA RECORRER LOS PERSONAJES (EMPIEZA EN UNO AL AZAR)
@@ -613,6 +627,18 @@ public class Juego extends Activity {
             }
         });
 
+        if (diario) {
+            // En el desafío del día solo preguntás vos: no hace falta elegir personaje
+            ((Button) dialogJugador.findViewById(R.id.btnAceptar)).performClick();
+            new StyleableToast.Builder(Juego.this)
+                    .text(getString(R.string.diario_inicio, numeroDiario))
+                    .typeface(type)
+                    .textColor(Color.WHITE)
+                    .backgroundColor(ContextCompat.getColor(Juego.this, R.color.violeta))
+                    .duration(LENGTH_LONG)
+                    .build().show();
+            return;
+        }
         dialogJugador.show();
 
     }
@@ -1552,6 +1578,10 @@ public class Juego extends Activity {
             terminarTurnoOnline();
             return;
         }
+        if (diario) {
+            turnoJugador(); // no hay rival que pregunte: sigue tu turno
+            return;
+        }
         // Una sola acción por turno: o adivina o pregunta (antes podían abrirse las dos).
         int quedanMaquina = 24 - listaDePersonajesATacharContrincante.size();
         int quedanJugador = 24 - listaDePersonajesATachar1.size();
@@ -2211,6 +2241,14 @@ public class Juego extends Activity {
         for (Logros.Logro l : logrosNuevos) {
             textoEst = textoEst + "\n" + getString(R.string.logro_resultado, getString(l.titulo));
         }
+        if (diario) {
+            com.sistemasmas.quienesquien.Diario.guardar(this, numeroDiario, gano, preguntasHechas);
+            textoEst = com.sistemasmas.quienesquien.Diario.textoCompartir(this, numeroDiario)
+                    .split("\n", 3)[1] + "\n" + getString(R.string.diario_volve_manana);
+            if (!gano && personajeContrincante != null) {
+                textoEst = textoEst + "\n" + getString(R.string.era_este_nombre, personajeContrincante.getNombre());
+            }
+        }
         tvEstadisticas.setText(textoEst);
         tvEstadisticas.setTypeface(type);
         tvRecord.setTypeface(type);
@@ -2265,9 +2303,18 @@ public class Juego extends Activity {
         }
 
 
+        if (diario) btnJugarDeNuevo.setText(getString(R.string.compartir_emoji));
         btnJugarDeNuevo.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                if (diario) {
+                    com.sistemasmas.quienesquien.Diario.compartir(Juego.this, numeroDiario);
+                    Intent menu = new Intent(Juego.this, ModosDeJuego.class);
+                    menu.putExtra("modo_de_juego", 1);
+                    startActivity(menu);
+                    Juego.this.finish();
+                    return;
+                }
                 if (online) {
                     startActivity(new Intent(Juego.this, JuegoOnline.class));
                     overridePendingTransition(R.anim.slide_in, R.anim.slide_out);
@@ -2475,7 +2522,7 @@ public class Juego extends Activity {
         btnOpciones.setVisibility(View.VISIBLE);
         btnBack.setVisibility(View.VISIBLE);
         btnMonedas.setVisibility(View.VISIBLE);
-        findViewById(R.id.btnSalvavidas).setVisibility(View.VISIBLE);
+        findViewById(R.id.btnSalvavidas).setVisibility(diario ? View.GONE : View.VISIBLE);
 
         btnOpciones.startAnimation(animAnticipateOvershoot);
         findViewById(R.id.btnSalvavidas).startAnimation(animAnticipateOvershoot);
@@ -2676,6 +2723,11 @@ public class Juego extends Activity {
 
     @Override
     protected void onDestroy() {
+        // Si dejás el desafío del día a mitad de camino, cuenta como no adivinado
+        if (diario && resultado != 2 && !com.sistemasmas.quienesquien.Diario.jugado(this, numeroDiario)
+                && preguntasHechas > 0) {
+            com.sistemasmas.quienesquien.Diario.guardar(this, numeroDiario, false, preguntasHechas);
+        }
         if (online && sala != null) {
             if (escuchaEventos != null) OnlineSala.sala(sala).child("eventos").removeEventListener(escuchaEventos);
             if (escuchaPersonajeRival != null) {

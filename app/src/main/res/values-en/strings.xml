@@ -280,4 +280,14 @@ Costs %1$d coins.</string>
     <string name="color_rosa">Pink</string>
     <string name="color_turquesa">Turquoise</string>
     <string name="color_gris">Grey</string>
+    <string name="diario_titulo">Daily character #%1$d</string>
+    <string name="diario_sub">Same for everyone. How many questions?</string>
+    <string name="diario_hecho_gane">✅ Guessed in %1$d questions · Share</string>
+    <string name="diario_hecho_perdi">❌ Not today · Come back tomorrow</string>
+    <string name="diario_inicio">⭐ Daily character #%1$d: the same for everyone. Guess it with as few questions as possible. Only one try!</string>
+    <string name="diario_volve_manana">A new character tomorrow.</string>
+    <string name="diario_compartir_titulo">Guess Who? · Daily character #%1$d</string>
+    <string name="diario_compartir_gane">I guessed it in %1$d questions 🕵️</string>
+    <string name="diario_compartir_perdi">Didn\'t get it today 😅</string>
+    <string name="diario_compartir_invitacion">How many did you need?</string>
 </resources>
