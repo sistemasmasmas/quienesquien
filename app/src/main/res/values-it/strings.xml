@@ -349,4 +349,5 @@ Costa %1$d monete.</string>
     <string name="pregunta28">Ha la frangia?</string>
     <string name="chip28">Frangia</string>
     <string name="subtitulo_juego">Indovina il personaggio misterioso</string>
+    <string name="abandonar_pregunta">Vuoi abbandonare la partita?</string>
 </resources>

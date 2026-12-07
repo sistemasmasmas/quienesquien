@@ -361,4 +361,5 @@ Costs %1$d coins.</string>
     <string name="pregunta28">Does it have bangs?</string>
     <string name="chip28">Bangs</string>
     <string name="subtitulo_juego">Guess the mystery character</string>
+    <string name="abandonar_pregunta">Do you want to leave the game?</string>
 </resources>

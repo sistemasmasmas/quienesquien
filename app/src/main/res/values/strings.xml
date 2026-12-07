@@ -365,4 +365,5 @@ Cuesta %1$d monedas.</string>
     <string name="pregunta28">¿Tiene flequillo?</string>
     <string name="chip28">Flequillo</string>
     <string name="subtitulo_juego">Adiviná quién es el personaje</string>
+    <string name="abandonar_pregunta">¿Querés abandonar la partida?</string>
 </resources>

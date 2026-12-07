@@ -130,6 +130,10 @@ def main():
         pasos.append("👆 Aceptar (coordenadas)")
     time.sleep(3)
     captura("05_tablero")
+    # Cartel de abandonar (botón atrás): tiene que salir centrado
+    adb("shell", "input", "keyevent", "4"); time.sleep(2)
+    captura("05c_abandonar")
+    tocar(id_="btnNo"); time.sleep(1)
     # Doble toque rápido en Preguntar: solo se tiene que abrir una vez
     if tocar(id_="btnPreguntar", intentos=1):
         tocar(id_="btnPreguntar", intentos=1)
