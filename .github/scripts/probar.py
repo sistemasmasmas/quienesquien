@@ -276,6 +276,9 @@ log = adb("logcat", "-d")
 crashes = re.findall(r"FATAL EXCEPTION.*?(?=\n\S+\s+\d+\s+\d+ [VDIWEF] (?!AndroidRuntime))", log, re.S)
 with open(os.path.join(OUT, "resultado.txt"), "w") as f:
     f.write("\n".join(pasos) + "\n\n")
+    diag = [l for l in log.splitlines() if "CaraDiag" in l]
+    if diag:
+        f.write("Diagnóstico:\n" + "\n".join(diag[-30:]) + "\n\n")
     if crashes or "FATAL EXCEPTION" in log:
         f.write("💥 HUBO UN CIERRE INESPERADO:\n\n")
         ruido = ("RuntimeInit", "default boot image", "lock profiling", "Calling main entry",
