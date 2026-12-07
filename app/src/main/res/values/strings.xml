@@ -359,4 +359,7 @@ Cuesta %1$d monedas.</string>
     <string name="recortar_ayuda">Mové la foto con un dedo y agrandala o achicala con dos. Lo que queda en el cuadrado es la ficha.</string>
     <string name="recortar_listo">✔️ Listo</string>
     <string name="recortar_girar">↻ Girar</string>
+    <string name="cierre_titulo">El juego se cerró 😕</string>
+    <string name="cierre_mensaje">La última vez el juego se cerró de golpe. ¿Querés mandar el detalle para que lo arreglemos? (Solo dice qué parte del juego falló.)</string>
+    <string name="cierre_enviar">Enviar detalle</string>
 </resources>

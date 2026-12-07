@@ -1104,6 +1104,7 @@ public class ModosDeJuego extends Activity {
         }
         actualizarTarjetas();
         armarDiario();
+        com.sistemasmas.quienesquien.Cierres.ofrecerReporte(this);
         findViewById(R.id.btnMisiones).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

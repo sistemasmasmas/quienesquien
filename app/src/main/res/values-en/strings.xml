@@ -355,4 +355,7 @@ Costs %1$d coins.</string>
     <string name="recortar_ayuda">Move the photo with one finger and zoom with two. What stays in the square is the card.</string>
     <string name="recortar_listo">✔️ Done</string>
     <string name="recortar_girar">↻ Rotate</string>
+    <string name="cierre_titulo">The game closed 😕</string>
+    <string name="cierre_mensaje">Last time the game closed suddenly. Do you want to send the details so we can fix it? (It only says which part of the game failed.)</string>
+    <string name="cierre_enviar">Send details</string>
 </resources>

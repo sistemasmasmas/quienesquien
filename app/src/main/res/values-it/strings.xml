@@ -343,4 +343,7 @@ Costa %1$d monete.</string>
     <string name="recortar_ayuda">Sposta la foto con un dito e ingrandisci con due. Ciò che resta nel quadrato è la tessera.</string>
     <string name="recortar_listo">✔️ Fatto</string>
     <string name="recortar_girar">↻ Ruota</string>
+    <string name="cierre_titulo">Il gioco si è chiuso 😕</string>
+    <string name="cierre_mensaje">L’ultima volta il gioco si è chiuso all’improvviso. Vuoi inviare i dettagli per sistemarlo? (Dice solo quale parte del gioco ha fallito.)</string>
+    <string name="cierre_enviar">Invia dettagli</string>
 </resources>
