@@ -529,4 +529,16 @@ public class MiTablero extends Activity {
             Toast.makeText(this, getString(R.string.tablero_error_foto), Toast.LENGTH_LONG).show();
         }
     }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        com.sistemasmas.quienesquien.Musica.seguir(this);
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        com.sistemasmas.quienesquien.Musica.pausar(this);
+    }
 }

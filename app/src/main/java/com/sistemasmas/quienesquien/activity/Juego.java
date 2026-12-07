@@ -640,11 +640,12 @@ public class Juego extends Activity {
                     return;
                 }
                 //MOSTRAR BOTONES DE ABAJO DEL TABLERO
-                final boolean empiezoYo = empiezaJ1;
+                // En el Personaje del día siempre arrancás vos (la máquina no pregunta)
+                final boolean empiezoYo = empiezaJ1 || diario;
                 mostrarBotones();
                 if (empiezoYo) mostrarBotonPreguntar(); // solo si arrancás vos: "Hacé una pregunta"
 
-                if(primeraVez==true && empiezoYo) {
+                if(primeraVez==true && empiezoYo && !diario) {
                     StyleableToast st = new StyleableToast
                             .Builder(Juego.this)
                             .text(getResources().getString(R.string.haz_pregunta))
@@ -660,6 +661,7 @@ public class Juego extends Activity {
                     st.show();
                 }
 
+                if (diario) return; // no cambia quién empieza la próxima partida normal
                 //SI NO EMPIEZA EL JUGADOR1, QUE EMPIECE EL CONTRINCANTE
                 if(empiezaJ1==false){
                     dialogPreguntaContrincante();

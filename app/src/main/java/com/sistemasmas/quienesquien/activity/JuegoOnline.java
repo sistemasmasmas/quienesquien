@@ -282,4 +282,16 @@ public class JuegoOnline extends Activity {
     public void onBackPressed() {
         volverAlMenu();
     }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        com.sistemasmas.quienesquien.Musica.seguir(this);
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        com.sistemasmas.quienesquien.Musica.pausar(this);
+    }
 }
