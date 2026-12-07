@@ -124,6 +124,16 @@ public final class MaquinaIA {
         return n;
     }
 
+    /** ¿Le queda alguna pregunta que la ayude a descartar a alguien? */
+    public static boolean hayPreguntaUtil(List<Preguntas> preguntas, List<Personaje> validos) {
+        if (preguntas == null || validos == null || validos.size() < 2) return false;
+        for (Preguntas q : preguntas) {
+            int si = cuantosSi(validos, q.getId());
+            if (si > 0 && si < validos.size()) return true;
+        }
+        return false;
+    }
+
     /** Elige la próxima pregunta de la máquina. */
     public static Preguntas elegirPregunta(int dificultad, List<Preguntas> preguntas, List<Personaje> validos) {
         if (preguntas == null || preguntas.isEmpty()) return null;

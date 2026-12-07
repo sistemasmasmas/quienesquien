@@ -189,6 +189,9 @@ public final class TableroAleatorio {
             for (int k = 0; k < 24; k++) if (cumple(todos.get(k), 4)) mujeres++;
             if (mujeres < 7) puntos += (7 - mujeres) * 3;
             if (mujeres > 11) puntos += (mujeres - 11) * 3;
+            // Dos personajes con las mismas respuestas no se podrían distinguir nunca: se evita
+            java.util.HashSet<String> vistos = new java.util.HashSet<>();
+            for (int k = 0; k < 24; k++) if (!vistos.add(DATOS[todos.get(k) - 1])) puntos += 100;
             for (int p = 1; p <= 27; p++) {
                 int c = 0;
                 for (int k = 0; k < 24; k++) if (cumple(todos.get(k), p)) c++;

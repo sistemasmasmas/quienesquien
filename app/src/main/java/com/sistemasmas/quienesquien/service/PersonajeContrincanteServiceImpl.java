@@ -76,6 +76,7 @@ public class PersonajeContrincanteServiceImpl implements PersonajeContrincanteSe
 
 
     public Preguntas preguntaRandom(Personaje personajeRandom) {
+        if (listaPreguntas == null || listaPreguntas.isEmpty()) return null;
         Preguntas preguntaRandom = listaPreguntas.get(new Random().nextInt(listaPreguntas.size()));
         return preguntaRandom;
     }

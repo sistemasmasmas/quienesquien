@@ -1647,7 +1647,10 @@ public class Juego extends Activity {
         int quedanMaquina = 24 - listaDePersonajesATacharContrincante.size();
         int quedanJugador = 24 - listaDePersonajesATachar1.size();
         dificultad = MaquinaIA.getDificultad(this);
-        if (MaquinaIA.debeAdivinar(dificultad, quedanMaquina, quedanJugador)) {
+        // Si ya no le sirve ninguna pregunta (por ejemplo, le quedan dos personajes iguales), arriesga
+        boolean sinPreguntas = !MaquinaIA.hayPreguntaUtil(personajeContrincanteService.getPreguntas(),
+                personajeContrincanteService.getPersonajesValidos());
+        if (sinPreguntas || MaquinaIA.debeAdivinar(dificultad, quedanMaquina, quedanJugador)) {
             adivinaContrincante();
         } else {
             dialogPreguntaContrincante();
@@ -1816,6 +1819,17 @@ public class Juego extends Activity {
         }
         if (preguntaContrincante == null) {
             preguntaContrincante = personajeContrincanteService.preguntaRandom(personaje1);
+        }
+        if (preguntaContrincante == null) {
+            // No le quedan preguntas: en vez de cerrarse el juego, la máquina arriesga
+            dialogPregunta = null;
+            if (personajeContrincanteService.getPersonajesValidos() != null
+                    && !personajeContrincanteService.getPersonajesValidos().isEmpty()) {
+                adivinaContrincante();
+            } else {
+                turnoJugador();
+            }
+            return;
         }
         String textoPreguntaContrincante = preguntaContrincante.getPregunta();
         preguntaSeleccionadaContrincante = preguntaContrincante.getId();
