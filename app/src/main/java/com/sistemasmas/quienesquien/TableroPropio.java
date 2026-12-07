@@ -252,23 +252,23 @@ public final class TableroPropio {
     /** 27 respuestas (índice 0 = pregunta 1). Si no se guardaron, devuelve null. */
     public static boolean[] caracteristicasGuardadas(int id) {
         String s = prefs().getString("c_" + id, null);
-        if (s == null || s.length() != 27) return null;
-        boolean[] r = new boolean[27];
-        for (int i = 0; i < 27; i++) r[i] = s.charAt(i) == '1';
+        if (s == null || (s.length() != 27 && s.length() != 28)) return null;
+        boolean[] r = new boolean[28];
+        for (int i = 0; i < s.length(); i++) r[i] = s.charAt(i) == '1';
         return r;
     }
 
     public static void guardarCaracteristicas(Context c, int id, boolean[] r) {
         iniciar(c);
         StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < 27; i++) sb.append(r[i] ? '1' : '0');
+        for (int i = 0; i < 28; i++) sb.append(i < r.length && r[i] ? '1' : '0');
         prefs().edit().putString("c_" + id, sb.toString()).apply();
     }
 
     /** Respuestas del personaje original (punto de partida al editar). */
     public static boolean[] desdePersonaje(Personaje p) {
-        boolean[] r = new boolean[27];
-        for (int i = 0; i < 27; i++) r[i] = MaquinaIA.cumple(p, i + 1);
+        boolean[] r = new boolean[28];
+        for (int i = 0; i < 28; i++) r[i] = MaquinaIA.cumple(p, i + 1);
         return r;
     }
 
@@ -276,6 +276,7 @@ public final class TableroPropio {
         return new Caracteristicas(id, r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8], r[9],
                 r[10], r[11], r[12], r[13], r[14], r[15], r[16], r[17], r[18], r[19],
                 r[20], r[21], r[22], r[23], r[24], r[25], r[26]);
+        // r[27] (flequillo) se pone aparte: el constructor es de las 27 originales
     }
 
     /** Lo llama el DAO: reemplaza las características de los lugares con foto propia. */
@@ -285,7 +286,10 @@ public final class TableroPropio {
         for (Personaje p : lista) {
             if (!tieneFoto(p.getId())) continue;
             boolean[] r = caracteristicasGuardadas(p.getId());
-            if (r != null) p.setCaracteristicas(aCaracteristicas(p.getId(), r));
+            if (r != null) {
+                p.setCaracteristicas(aCaracteristicas(p.getId(), r));
+                p.getCaracteristicas().setTieneFlequillo(r.length > 27 && r[27]);
+            }
         }
     }
 }

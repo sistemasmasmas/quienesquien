@@ -358,4 +358,6 @@ Costs %1$d coins.</string>
     <string name="cierre_titulo">The game closed 😕</string>
     <string name="cierre_mensaje">Last time the game closed suddenly. Do you want to send the details so we can fix it? (It only says which part of the game failed.)</string>
     <string name="cierre_enviar">Send details</string>
+    <string name="pregunta28">Does it have bangs?</string>
+    <string name="chip28">Bangs</string>
 </resources>

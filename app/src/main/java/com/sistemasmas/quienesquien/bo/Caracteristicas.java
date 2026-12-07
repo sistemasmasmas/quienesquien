@@ -30,6 +30,7 @@ package com.sistemasmas.quienesquien.bo;
     private boolean seLeVenLosDientes; //26
     private boolean tieneRulos; //27
     private boolean tieneAritos; //28
+    private boolean tieneFlequillo; // pregunta 28
 
     public Caracteristicas() {
     }
@@ -288,4 +289,12 @@ package com.sistemasmas.quienesquien.bo;
      public void setTieneAritos(boolean tieneAritos) {
          this.tieneAritos = tieneAritos;
      }
- }
+ 
+    public boolean isTieneFlequillo() {
+        return tieneFlequillo;
+    }
+
+    public void setTieneFlequillo(boolean tieneFlequillo) {
+        this.tieneFlequillo = tieneFlequillo;
+    }
+}

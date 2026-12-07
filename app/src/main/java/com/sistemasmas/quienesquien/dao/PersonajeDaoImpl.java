@@ -251,6 +251,11 @@ public class PersonajeDaoImpl implements PersonajeDao{
         listaPersonajesTableroDos.add(regina);
 
         // Fotos propias de "Mi tablero" (si está activado)
+        // Pregunta 28: flequillo (tablero clásico)
+        java.util.List<Integer> conFlequillo = java.util.Arrays.asList(1, 6, 7, 11, 14, 19, 21, 24);
+        for (Personaje p : listaPersonajesTableroDos) {
+            p.getCaracteristicas().setTieneFlequillo(conFlequillo.contains(p.getId()));
+        }
         com.sistemasmas.quienesquien.TableroPropio.aplicar(listaPersonajesTableroDos);
         return listaPersonajesTableroDos;
     }

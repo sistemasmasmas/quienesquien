@@ -40,5 +40,6 @@ public interface PersonajeService {
     PersonajesFiltrados buscarPersonajePorSeLeVenLosDientes(boolean seLeVenLosDientes);
     PersonajesFiltrados buscarPersonajePorTieneRulos(boolean tieneRulos);
     PersonajesFiltrados buscarPersonajePorTieneAritos(boolean tieneAritos);
+    PersonajesFiltrados buscarPersonajePorPregunta(int pregunta, boolean valor);
 
 }

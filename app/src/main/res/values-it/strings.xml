@@ -346,4 +346,6 @@ Costa %1$d monete.</string>
     <string name="cierre_titulo">Il gioco si è chiuso 😕</string>
     <string name="cierre_mensaje">L’ultima volta il gioco si è chiuso all’improvviso. Vuoi inviare i dettagli per sistemarlo? (Dice solo quale parte del gioco ha fallito.)</string>
     <string name="cierre_enviar">Invia dettagli</string>
+    <string name="pregunta28">Ha la frangia?</string>
+    <string name="chip28">Frangia</string>
 </resources>

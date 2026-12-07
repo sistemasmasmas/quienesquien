@@ -564,6 +564,21 @@ public class PersonajeServiceImpl implements PersonajeService{
         return new PersonajesFiltrados(listaPersonajesValidos, listaPersonajesTachados, existePersonajeReferidoAPregunta(), ok);
     }
 
+    /** Filtro genérico (para preguntas nuevas, como la del flequillo). */
+    public PersonajesFiltrados buscarPersonajePorPregunta(int pregunta, boolean valor){
+        boolean ok = false;
+        for(int i=0;i<listaPersonajesValidos.size();i++){
+            if(MaquinaIA.cumple(listaPersonajesValidos.get(i), pregunta) != valor){
+                ok = true;
+                if(!listaPersonajesTachados.contains(listaPersonajesValidos.get(i))) {
+                    listaPersonajesTachados.add(listaPersonajesValidos.get(i));
+                }
+            }
+        }
+        listaPersonajesValidos.removeAll(listaPersonajesTachados);
+        return new PersonajesFiltrados(listaPersonajesValidos, listaPersonajesTachados, existePersonajeReferidoAPregunta(), ok);
+    }
+
     public PersonajesFiltrados buscarPersonajePorTieneAritos(boolean tieneAritos){
         boolean ok = false;
         for(int i=0;i<listaPersonajesValidos.size();i++){
@@ -871,6 +886,14 @@ public class PersonajeServiceImpl implements PersonajeService{
                 mostrarPreguntaTieneRulos = false;
                 if(!listaTemporalDePreguntasAMostrar.contains(listaPreguntas.get(i).getId())) {
                     listaTemporalDePreguntasAMostrar.add(listaPreguntas.get(i));                 }
+            }
+            if (listaPreguntas.get(i).getId() == 28) {
+                int conFlequillo = 0;
+                for (Personaje pf : listaPersonajesValidos) if (MaquinaIA.cumple(pf, 28)) conFlequillo++;
+                if ((conFlequillo == 0 || conFlequillo == listaPersonajesValidos.size())
+                        && !listaTemporalDePreguntasAMostrar.contains(listaPreguntas.get(i))) {
+                    listaTemporalDePreguntasAMostrar.add(listaPreguntas.get(i));
+                }
             }
             if((contadorTieneAritos == listaPersonajesValidos.size() || contadorTieneAritos == 0) && (listaPreguntas.get(i).getId() == 27)){
                 mostrarPreguntaTieneAritos = false;

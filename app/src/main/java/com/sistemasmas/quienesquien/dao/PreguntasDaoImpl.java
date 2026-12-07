@@ -72,6 +72,7 @@ public class PreguntasDaoImpl implements PreguntasDao{
         listaPreguntas.add(tieneLabiosRojos);
         listaPreguntas.add(seVenLosDientes);
         listaPreguntas.add(tieneAritos);
+        listaPreguntas.add(new Preguntas(28, QuienEsQuienApp.getContext().getString(R.string.pregunta28), false));
 
         return listaPreguntas;
     }

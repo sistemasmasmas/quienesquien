@@ -43,6 +43,7 @@ public interface PersonajeContrincanteService {
     PersonajesFiltrados buscarPersonajePorSeLeVenLosDientes(boolean seLeVenLosDientes);
     PersonajesFiltrados buscarPersonajePorTieneRulos(boolean tieneRulos);
     PersonajesFiltrados buscarPersonajePorTieneAritos(boolean tieneAritos);
+    PersonajesFiltrados buscarPersonajePorPregunta(int pregunta, boolean valor);
 
     List<Personaje> getPersonajesValidos();
     List<Preguntas> getPreguntas();

@@ -51,7 +51,7 @@ public class MiTablero extends Activity {
             {1, 2}, {3, 4}, {5, 6}, {9, 10}, {11, 12, 13, 14}, {15, 16}, {18, 19}, {22, 23}};
 
     /** Orden en que se muestran las características (agrupadas). */
-    private static final int[] ORDEN = {3, 4, 5, 6, 1, 2, 9, 10, 11, 12, 13, 14, 15, 16, 17, 26,
+    private static final int[] ORDEN = {3, 4, 5, 6, 1, 2, 9, 10, 11, 12, 13, 14, 15, 16, 17, 26, 28,
             7, 8, 20, 21, 27, 24, 25, 18, 19, 22, 23};
 
     @Override
@@ -339,7 +339,7 @@ public class MiTablero extends Activity {
         dialogEditar.show();
     }
 
-    private final Button[] chips = new Button[28];
+    private final Button[] chips = new Button[29];
 
     private void armarCaracteristicas(GridLayout grid) {
         grid.removeAllViews();

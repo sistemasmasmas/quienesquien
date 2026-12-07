@@ -639,9 +639,11 @@ public class Juego extends Activity {
                     return;
                 }
                 //MOSTRAR BOTONES DE ABAJO DEL TABLERO
-                mostrarBotonPreguntar();
+                final boolean empiezoYo = empiezaJ1;
+                mostrarBotones();
+                if (empiezoYo) mostrarBotonPreguntar(); // solo si arrancás vos: "Hacé una pregunta"
 
-                if(primeraVez==true) {
+                if(primeraVez==true && empiezoYo) {
                     StyleableToast st = new StyleableToast
                             .Builder(Juego.this)
                             .text(getResources().getString(R.string.haz_pregunta))
@@ -871,8 +873,8 @@ public class Juego extends Activity {
         }
 
         Resources res = getResources();
-        final Button pregunta[] = new Button[28];
-        for (int i = 1; i < 28; i++) {
+        final Button pregunta[] = new Button[29];
+        for (int i = 1; i < 29; i++) {
             final int l = i;
             String textoP = "pregunta" + i;
             pregunta[i] = (Button) dialogPreguntar.findViewById(res.getIdentifier(textoP, "id", getPackageName()));
@@ -1173,6 +1175,11 @@ public class Juego extends Activity {
                 } else {
                     personajesFiltrados1 = personajeService.buscarPersonajePorTieneAritos(true);
                 }
+                break;
+            case R.id.pregunta28:
+                preguntaSeleccionada = 28;
+                cumpleCaracteristica = personajeContrincante.getCaracteristicas().isTieneFlequillo();
+                personajesFiltrados1 = personajeService.buscarPersonajePorPregunta(28, cumpleCaracteristica);
                 break;
 
 
@@ -2056,6 +2063,11 @@ public class Juego extends Activity {
                 } else {
                     personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorTieneAritos(true);
                 }
+                break;
+            case 28:
+                cumpleCaracteristicaContrincante = personaje1.getCaracteristicas().isTieneFlequillo();
+                personajesFiltradosContrincante = personajeContrincanteService.buscarPersonajePorPregunta(28,
+                        cumpleCaracteristicaContrincante);
                 break;
 
 

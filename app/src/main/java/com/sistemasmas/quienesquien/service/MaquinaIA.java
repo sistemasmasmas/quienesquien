@@ -113,6 +113,7 @@ public final class MaquinaIA {
             case 25: return c.isSeLeVenLosDientes();
             case 26: return c.isTieneRulos();
             case 27: return c.isTieneAritos();
+            case 28: return c.isTieneFlequillo();
             default: return false;
         }
     }

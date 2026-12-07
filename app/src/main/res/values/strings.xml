@@ -362,4 +362,6 @@ Cuesta %1$d monedas.</string>
     <string name="cierre_titulo">El juego se cerró 😕</string>
     <string name="cierre_mensaje">La última vez el juego se cerró de golpe. ¿Querés mandar el detalle para que lo arreglemos? (Solo dice qué parte del juego falló.)</string>
     <string name="cierre_enviar">Enviar detalle</string>
+    <string name="pregunta28">¿Tiene flequillo?</string>
+    <string name="chip28">Flequillo</string>
 </resources>
