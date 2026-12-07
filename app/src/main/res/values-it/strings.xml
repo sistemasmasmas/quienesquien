@@ -31,14 +31,14 @@
     <string name="cambiar">CAMBIO</string>
     <string name="aceptar">ACCETTARE</string>
     <string name="mi_personaje">IL MIO PERSONAGGIO</string>
-    <string name="si">SI</string>
+    <string name="si">SI <small>✅</small></string>
     <string name="preguntar">Chiedere</string>
     <string name="opciones">OPZIONI</string>
     <string name="sonido">Suono</string>
     <string name="on">On</string>
     <string name="musica">MUsica</string>
     <string name="off">Off</string>
-    <string name="no">NO</string>
+    <string name="no">NO <small>❌</small></string>
     <string name="resolver">Risolvere</string>
     <string name="adversario">Avversario</string>
     <string name="adivinaste">AVETE INDOVINATO!</string>

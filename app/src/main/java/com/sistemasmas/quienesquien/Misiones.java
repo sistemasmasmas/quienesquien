@@ -19,7 +19,7 @@ public final class Misiones {
     public static final int MAQUINA = 0, ONLINE = 1, DIARIO = 2;
 
     // id: emoji, texto, cuántas veces, premio
-    private static final String[] EMOJI = {"🏆", "🏅", "😈", "🛟", "🕵️", "⭐", "🌍", "🃏", "🎮"};
+    private static final String[] EMOJI = {"🏆", "🏅", "😈", "💪", "🕵️", "⭐", "🌍", "🃏", "🎮"};
     private static final int[] TEXTO = {R.string.mision_ganar1, R.string.mision_ganar3, R.string.mision_dificil,
             R.string.mision_sin_salvavidas, R.string.mision_pocas, R.string.mision_diario, R.string.mision_online,
             R.string.mision_clasico, R.string.mision_jugar3};

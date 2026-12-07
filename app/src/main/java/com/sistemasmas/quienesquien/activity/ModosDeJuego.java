@@ -1376,12 +1376,23 @@ public class ModosDeJuego extends Activity {
             tx.setTextSize(17);
             tx.setTextColor(hecha ? 0xFF2ECC71 : 0xFF333333);
             centro.addView(tx);
-            android.widget.ProgressBar barra = new android.widget.ProgressBar(this, null,
-                    android.R.attr.progressBarStyleHorizontal);
-            barra.setMax(meta);
-            barra.setProgress(prog);
-            barra.setProgressTintList(android.content.res.ColorStateList.valueOf(hecha ? 0xFF2ECC71 : 0xFFFF9000));
-            centro.addView(barra, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, (int) (10 * den)));
+            // Barra de progreso: parte llena y parte vacía
+            LinearLayout barra = new LinearLayout(this);
+            barra.setOrientation(LinearLayout.HORIZONTAL);
+            android.graphics.drawable.GradientDrawable fondoBarra = new android.graphics.drawable.GradientDrawable();
+            fondoBarra.setColor(0xFFF0E6D8);
+            fondoBarra.setCornerRadius(5 * den);
+            barra.setBackground(fondoBarra);
+            View lleno = new View(this);
+            android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
+            g.setColor(hecha ? 0xFF2ECC71 : 0xFFFF9000);
+            g.setCornerRadius(5 * den);
+            lleno.setBackground(g);
+            barra.addView(lleno, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, prog));
+            barra.addView(new View(this), new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, meta - prog));
+            LinearLayout.LayoutParams lpb = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, (int) (8 * den));
+            lpb.topMargin = (int) (3 * den);
+            centro.addView(barra, lpb);
             fila.addView(centro, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
             TextView premio = new TextView(this);
             premio.setText(hecha ? "✅" : prog + "/" + meta + "   +" + com.sistemasmas.quienesquien.Misiones.premio(id) + " 🪙");

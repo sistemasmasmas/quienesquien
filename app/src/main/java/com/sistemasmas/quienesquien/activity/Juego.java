@@ -249,6 +249,7 @@ public class Juego extends Activity {
     private int monedasGanadas = 0;
     private boolean usoSalvavidas = false;
     private boolean misionRegistrada = false;
+    private int sonidoError;
     private int erroresRespuesta = 0;
     private List<Logros.Logro> logrosNuevos = new ArrayList<Logros.Logro>();
 
@@ -306,6 +307,7 @@ public class Juego extends Activity {
         sonidoCaras = soundPool.load(getBaseContext(), R.raw.double_pop, 0);
         sonidoGanar = soundPool.load(getBaseContext(), R.raw.ganar, 1);
         sonidoPerder = soundPool.load(getBaseContext(), R.raw.perder, 1);
+        sonidoError = soundPool.load(getBaseContext(), R.raw.error_respuesta, 1);
         serie = (online || diario) ? new Serie(1, 0, 0) : Serie.desde(this, getIntent());
         mostrarMarcadorSerie();
         if (online || diario) {
@@ -1234,7 +1236,7 @@ public class Juego extends Activity {
         TextView tvPregunto = (TextView) dialogRespuesta.findViewById(R.id.tvPregunto);
         // Button cerrarX=(Button) dialogRespuesta.findViewById(R.id.cerrarX);
         Button btnAceptar = (Button) dialogRespuesta.findViewById(R.id.btnAceptar);
-        tvRespuesta.setText("" + respuesta);
+        tvRespuesta.setText(getText(cumpleCaracteristica ? R.string.si : R.string.no));
 
         //PARA MOSTRAR EL TEXTO DE LA PREGUNTA ELEGIDA
         String textoPregunta = "";
@@ -1734,7 +1736,7 @@ public class Juego extends Activity {
                     view.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS,
                             android.view.HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
                     if (sonidos != EstadoSonido.SOUND_OFF) {
-                        soundPool.play(sonidoPerder, 0.5f, 0.5f, 1, 0, 1.6f);
+                        soundPool.play(sonidoError, 0.9f, 0.9f, 1, 0, 1f);
                     }
                     new StyleableToast.Builder(Juego.this)
                             .text(getString(esElMio ? R.string.fijate_si : R.string.fijate_no))
@@ -2667,7 +2669,7 @@ public class Juego extends Activity {
         boton.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS,
                 android.view.HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
         if (sonidos != EstadoSonido.SOUND_OFF) {
-            soundPool.play(sonidoPerder, 0.5f, 0.5f, 1, 0, 1.6f);
+            soundPool.play(sonidoError, 0.9f, 0.9f, 1, 0, 1f);
         }
         String detalle = pregunta == null ? "" : pregunta.replace("¿", "").replace("?", "").trim();
         String msg = getString(correcta ? R.string.fijate_si : R.string.fijate_no);
