@@ -64,10 +64,10 @@ public final class OnlineSala {
     }
 
     public static void crear(int fichas, long tablero, final String sinConexion, final Resultado cb) {
-        crearIntento(fichas, tablero, sinConexion, cb, 0);
+        crearIntento(fichas, tablero, false, sinConexion, cb, 0);
     }
 
-    private static void crearIntento(final int fichas, final long tablero, final String sinConexion, final Resultado cb, final int intento) {
+    private static void crearIntento(final int fichas, final long tablero, final boolean publica, final String sinConexion, final Resultado cb, final int intento) {
         final String codigo = String.valueOf(1000 + rnd.nextInt(9000));
         final boolean[] respondio = {false};
         vigilar(respondio, cb, sinConexion);
@@ -87,6 +87,7 @@ public final class OnlineSala {
                 m.put("creada", ServerValue.TIMESTAMP);
                 m.put("fichas", fichas);
                 m.put("tablero", tablero);
+                if (publica) m.put("publica", true);
                 d.setValue(m);
                 return Transaction.success(d);
             }
@@ -96,7 +97,7 @@ public final class OnlineSala {
                 if (respondio[0]) return;
                 respondio[0] = true;
                 if (committed) cb.ok(codigo);
-                else if (error == null && intento < 6) crearIntento(fichas, tablero, sinConexion, cb, intento + 1);
+                else if (error == null && intento < 6) crearIntento(fichas, tablero, publica, sinConexion, cb, intento + 1);
                 else cb.error(sinConexion);
             }
         });
@@ -177,5 +178,87 @@ public final class OnlineSala {
 
     public static void borrar(String codigo) {
         sala(codigo).removeValue();
+    }
+
+    // ===== JUGAR CON ALGUIEN DEL MUNDO =====
+    public interface Emparejado {
+        /** yo = 1 si creaste la sala (hay que esperar al rival), 2 si te uniste a una. */
+        void listo(String codigo, int yo, int fichas, long tablero);
+        void error(String mensaje);
+    }
+
+    /** Busca una sala pública esperando rival; si no hay, crea una y queda esperando. */
+    public static void buscarPublica(final int fichas, final long tablero, final String sinConexion,
+                                     final Emparejado cb) {
+        final boolean[] respondio = {false};
+        final Runnable vigia = new Runnable() {
+            @Override
+            public void run() {
+                if (!respondio[0]) {
+                    respondio[0] = true;
+                    cb.error(sinConexion);
+                }
+            }
+        };
+        new Handler(Looper.getMainLooper()).postDelayed(vigia, ESPERA_MS);
+        salas().orderByChild("publica").equalTo(true).limitToLast(20)
+                .addListenerForSingleValueEvent(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(@NonNull DataSnapshot s) {
+                        if (respondio[0]) return;
+                        respondio[0] = true;
+                        java.util.List<String> libres = new java.util.ArrayList<>();
+                        long ahora = System.currentTimeMillis();
+                        for (DataSnapshot c : s.getChildren()) {
+                            Object est = c.child("estado").getValue();
+                            Object creada = c.child("creada").getValue();
+                            boolean reciente = creada instanceof Long && ahora - (Long) creada < 10 * 60 * 1000L;
+                            if ("esperando".equals(est) && c.child("j2").getValue() == null && reciente) {
+                                libres.add(c.getKey());
+                            }
+                        }
+                        probarUnirse(libres, 0, fichas, tablero, sinConexion, cb);
+                    }
+
+                    @Override
+                    public void onCancelled(@NonNull DatabaseError error) {
+                        if (respondio[0]) return;
+                        respondio[0] = true;
+                        cb.error(sinConexion);
+                    }
+                });
+    }
+
+    private static void probarUnirse(final java.util.List<String> libres, final int i, final int fichas,
+                                     final long tablero, final String sinConexion, final Emparejado cb) {
+        if (i >= libres.size()) {
+            // Nadie esperando: creo una sala pública y espero
+            crearIntento(fichas, tablero, true, sinConexion, new Resultado() {
+                @Override
+                public void ok(String codigo) {
+                    cb.listo(codigo, 1, fichas, tablero);
+                }
+
+                @Override
+                public void error(String mensaje) {
+                    cb.error(mensaje);
+                }
+            }, 0);
+            return;
+        }
+        final int[] f = {fichas};
+        final long[] t = {tablero};
+        unirse(libres.get(i), "", "", sinConexion, f, t, new Resultado() {
+            @Override
+            public void ok(String codigo) {
+                cb.listo(codigo, 2, f[0], t[0]);
+            }
+
+            @Override
+            public void error(String mensaje) {
+                // Alguien la ganó de mano: pruebo con la siguiente
+                probarUnirse(libres, i + 1, fichas, tablero, sinConexion, cb);
+            }
+        });
     }
 }

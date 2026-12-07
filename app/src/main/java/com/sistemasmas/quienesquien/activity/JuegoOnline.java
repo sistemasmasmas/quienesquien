@@ -134,6 +134,10 @@ public class JuegoOnline extends Activity {
             }
         });
 
+        if (getIntent().getBooleanExtra(EXTRA_MUNDO, false)) {
+            buscarEnElMundo();
+        }
+
         btnCompartir.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -163,6 +167,48 @@ public class JuegoOnline extends Activity {
         tvEstado.animate().translationX(12).setDuration(60).withEndAction(new Runnable() {
             public void run() { tvEstado.animate().translationX(0).setDuration(60).start(); }
         }).start();
+    }
+
+    public static final String EXTRA_MUNDO = "mundo";
+    private final android.os.Handler reloj = new android.os.Handler();
+
+    // Emparejar con cualquier persona que esté buscando partida
+    private void buscarEnElMundo() {
+        findViewById(R.id.llOpcionesOnline).setVisibility(View.GONE);
+        ((TextView) findViewById(R.id.tvTituloOnline)).setText(getString(R.string.mundo_titulo));
+        info(getString(R.string.mundo_buscando));
+        fichas = ModoFichas.get(this);
+        tablero = TableroAleatorio.nuevaSemilla(this);
+        OnlineSala.buscarPublica(fichas, tablero, getString(R.string.online_sin_conexion), new OnlineSala.Emparejado() {
+            @Override
+            public void listo(final String codigo, int yo, int f, long t) {
+                fichas = f;
+                tablero = t;
+                if (yo == 2) {
+                    empezar(codigo, 2);
+                    return;
+                }
+                codigoCreado = codigo;
+                info(getString(R.string.mundo_esperando));
+                reloj.postDelayed(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (!entrando && !isFinishing()) info(getString(R.string.mundo_nadie));
+                    }
+                }, 30000);
+                esperandoRival = OnlineSala.esperarNumero(codigo, "j2", new OnlineSala.Numero() {
+                    @Override
+                    public void llego(int valor) {
+                        empezar(codigo, 1);
+                    }
+                });
+            }
+
+            @Override
+            public void error(String mensaje) {
+                JuegoOnline.this.error(mensaje);
+            }
+        });
     }
 
     private void ocupado(boolean si) {

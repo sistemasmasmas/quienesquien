@@ -148,6 +148,15 @@ def main():
     time.sleep(1)
     captura("12_online_error")
 
+    reabrir()
+    if tocar(id_="tarjeta3"):
+        time.sleep(2)
+        captura("13_libre_tableros")
+    reabrir()
+    if tocar(id_="tarjeta2"):
+        time.sleep(2)
+        captura("14_online_opciones")
+
 
 try:
     main()

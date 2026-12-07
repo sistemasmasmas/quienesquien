@@ -17,6 +17,7 @@ public class QuienEsQuienApp extends Application {
     public void onCreate() {
         super.onCreate();
         mContext = this;
+        registerActivityLifecycleCallbacks(new PantallaCompleta());
 
         // Firebase (proyecto "Quien es Quien", quien-es-quien-eb703) para el modo online.
         // Se configura acá directamente, sin el plugin de google-services.

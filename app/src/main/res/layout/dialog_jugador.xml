@@ -53,6 +53,15 @@
                 android:src="@drawable/flecha_der" />
         </LinearLayout>
 
+        <TextView
+            android:id="@+id/tvNombrePersonaje"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="4dp"
+            android:textColor="#444444"
+            android:textSize="22sp" />
+
         <!-- Ya no se usa: las flechas reemplazan a "Cambiar" -->
         <Button
             android:id="@+id/btnCambiar"

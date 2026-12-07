@@ -536,6 +536,9 @@ public class Juego extends Activity {
         //Toast.makeText(this, ""+nroPersonaje, Toast.LENGTH_SHORT).show();
         resId = this.getResources().getIdentifier("personaje" + nroPersonaje1, "drawable", this.getPackageName());
         TableroPropio.poner(personaje, nroPersonaje1);
+        tvNombreElegido = (TextView) dialogJugador.findViewById(R.id.tvNombrePersonaje);
+        tvNombreElegido.setTypeface(type);
+        tvNombreElegido.setText(personaje1.getNombre());
 
         //CREO EL PERSONAJE ALEATORIO DEL CONTRINCANTE
         personajeContrincante = personajeContrincanteService.personajeRandom();
@@ -1175,22 +1178,36 @@ public class Juego extends Activity {
 
                 //MODO CLASICO: NO SE BAJAN SOLAS NI SE CORRIGE; DESPUES JUEGA LA MAQUINA
                 if (clasico()) {
+                    consejo("bajar", R.string.tip_bajar_clasico, 900);
                     habilitarFichasClasico();
                     programarTurnoMaquinaClasico();
                     return;
                 }
 
                 boolean giroHizoAlgo = false;
+                fichasEnCascada = 0;
+                consejo("bajar", giroAutomatico ? R.string.tip_bajar_auto : R.string.tip_bajar_asistido, 900);
                 //DOY VUELTA LAS TARJETAS QUE NO CUMPLEN LA CARACTERISTICA
                 for (int k = 0; k < listaDePersonajesATachar1.size(); k++) {
                     //OBTENGO LOS NUMEROS DE PERSONAJES QUE HAY QUE DAR VUELTA
                     q = listaDePersonajesATachar1.get(k);
                     if (giroAutomatico) {
                         if (!isBackVisible[q]) {
-                            setRightOut[q].setTarget(imagenFrente[q]);
-                            setLeftIn[q].setTarget(imagenAtras[q]);
-                            setRightOut[q].start();
-                            setLeftIn[q].start();
+                            // Se dan vuelta en cascada, una atrás de otra, cada una con su sonido
+                            final int fichaQ = q;
+                            new Handler().postDelayed(new Runnable() {
+                                @Override
+                                public void run() {
+                                    if (isFinishing()) return;
+                                    setRightOut[fichaQ].setTarget(imagenFrente[fichaQ]);
+                                    setLeftIn[fichaQ].setTarget(imagenAtras[fichaQ]);
+                                    setRightOut[fichaQ].start();
+                                    setLeftIn[fichaQ].start();
+                                    if (sonidos != EstadoSonido.SOUND_OFF) {
+                                        soundPool.play(sonidoCaras, 0.8f, 0.8f, 1, 0, 0.9f + (float) Math.random() * 0.25f);
+                                    }
+                                }
+                            }, 90L * fichasEnCascada++);
                             for (int i = 0; i < 25; i++) {
                                 if (q == i) {
                                     isBackVisible[q] = true;
@@ -1202,12 +1219,6 @@ public class Juego extends Activity {
                             carasClickeadas1.add(q);
 
                             compararPersonajesAtacharYdadosVuelta();
-
-                            //PARA DETERMINAR SI REPRODUCE EL SONIDO DEL BOTON O NO
-                            if (sonidos == EstadoSonido.SOUND_OFF) {
-                            } else {
-                                soundPool.play(sonidoCaras, 1, 1, 1, 0, 1);
-                            }
 
                         }
                     } else {
@@ -1655,6 +1666,7 @@ public class Juego extends Activity {
 
     //DIALOG PREGUNTA CONTRINCANTE
     public void dialogPreguntaContrincante() {
+        consejo("responder", R.string.tip_responder, 300);
         dialogPregunta = new Dialog(Juego.this, R.style.PauseDialog);
         dialogPregunta.requestWindowFeature(Window.FEATURE_NO_TITLE);
         //QUE SE MANTENGA A PANTALLA COMPLETA
@@ -2155,6 +2167,9 @@ public class Juego extends Activity {
             }
         }
         String textoEst = getString(R.string.est_racha_resultado, est.racha, est.mejorRacha);
+        if (gano && personajeContrincante != null && personajeContrincante.getNombre() != null) {
+            textoEst = getString(R.string.era_nombre, personajeContrincante.getNombre()) + "\n" + textoEst;
+        }
         if (gano && preguntasHechas > 0) {
             textoEst = getString(R.string.est_preguntas_resultado, preguntasHechas) + "\n" + textoEst;
         }
@@ -2166,7 +2181,9 @@ public class Juego extends Activity {
             textoEst = textoEst + "\n" + getString(R.string.clasico_bajaste_rival);
         }
         if (!gano) {
-            textoEst = textoEst + "\n" + getString(R.string.era_este);
+            textoEst = textoEst + "\n" + (personajeContrincante != null && personajeContrincante.getNombre() != null
+                    ? getString(R.string.era_este_nombre, personajeContrincante.getNombre())
+                    : getString(R.string.era_este));
         }
         if (monedasGanadas > 0) {
             textoEst = textoEst + "\n" + getString(R.string.monedas_ganadas, monedasGanadas, Monedas.saldo(this));
@@ -2449,6 +2466,29 @@ public class Juego extends Activity {
     }
 
     // Pasa al personaje anterior (-1) o siguiente (+1) en la pantalla de elegir personaje
+    private TextView tvNombreElegido;
+
+    // Primera partida guiada: cada consejo aparece una sola vez
+    private void consejo(final String clave, final int texto, long demora) {
+        final SharedPreferences sp = getSharedPreferences("consejos", 0);
+        if (sp.getBoolean(clave, false)) return;
+        sp.edit().putBoolean(clave, true).apply();
+        new Handler().postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                if (isFinishing()) return;
+                new StyleableToast.Builder(Juego.this)
+                        .text("💡 " + getString(texto))
+                        .typeface(type)
+                        .textColor(Color.WHITE)
+                        .backgroundColor(ContextCompat.getColor(Juego.this, R.color.turquesa))
+                        .duration(LENGTH_LONG)
+                        .build().show();
+            }
+        }, demora);
+    }
+    private int fichasEnCascada = 0;
+
     private void cambiarPersonajeElegido(final ImageView imagen, final int direccion) {
         int id = personaje1.getId() + direccion;
         if (id < 1) id = 24;
@@ -2466,6 +2506,7 @@ public class Juego extends Activity {
                     @Override
                     public void run() {
                         TableroPropio.poner(imagen, nroPersonaje1);
+                        if (tvNombreElegido != null) tvNombreElegido.setText(personaje1.getNombre());
                         imagen.setTranslationX(direccion * 40 * getResources().getDisplayMetrics().density);
                         imagen.animate().translationX(0).alpha(1f).setDuration(150).start();
                     }
@@ -2842,6 +2883,7 @@ public class Juego extends Activity {
     // Vuelve el turno al jugador: botones visibles y "Adivinar" en su estado normal.
     public void turnoJugador(){
         if (resultado == 2 || isFinishing()) return;
+        if (24 - listaDePersonajesATachar1.size() <= 6) consejo("adivinar", R.string.tip_adivinar, 400);
         if (adivinar && listaDePersonajesValidos1 != null) {
             // Salir del modo "elegí a quién adivinar" si había quedado activo
             for (int i = 0; i < listaDePersonajesValidos1.size(); i++) {
@@ -2861,6 +2903,7 @@ public class Juego extends Activity {
     }
 
     public void mostrarBotonPreguntar(){
+        consejo("preguntar", R.string.tip_preguntar, 600);
         btnPreguntar.setVisibility(View.VISIBLE);
         findViewById(R.id.btnSalvavidas).setVisibility(View.VISIBLE);
         btnPreguntar.startAnimation(animAnticipateOvershoot);

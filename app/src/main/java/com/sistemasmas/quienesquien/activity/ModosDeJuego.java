@@ -1023,6 +1023,9 @@ public class ModosDeJuego extends Activity {
         d.getWindow().setLayout(dm.getWidth(), dm.getHeight());
         Button este = (Button) d.findViewById(R.id.btnEsteCelular);
         Button onl = (Button) d.findViewById(R.id.btnOnline);
+        ((TextView) d.findViewById(R.id.tvDondeJugar)).setText(getString(R.string.online_con_quien));
+        este.setText(getString(R.string.online_con_amigo));
+        onl.setText(getString(R.string.online_con_mundo));
         ((TextView) d.findViewById(R.id.tvDondeJugar)).setTypeface(type);
         este.setTypeface(type);
         onl.setTypeface(type);
@@ -1030,8 +1033,7 @@ public class ModosDeJuego extends Activity {
             @Override
             public void onClick(View v) {
                 d.dismiss();
-                Intent intent = new Intent(ModosDeJuego.this, JuegoLibre.class);
-                intent.putExtra("modo_de_juego", 2);
+                Intent intent = new Intent(ModosDeJuego.this, JuegoOnline.class);
                 startActivity(intent);
                 overridePendingTransition(R.anim.slide_in, R.anim.slide_out);
                 ModosDeJuego.this.finish();
@@ -1041,7 +1043,8 @@ public class ModosDeJuego extends Activity {
             @Override
             public void onClick(View v) {
                 d.dismiss();
-                startActivity(new Intent(ModosDeJuego.this, JuegoOnline.class));
+                startActivity(new Intent(ModosDeJuego.this, JuegoOnline.class)
+                        .putExtra(JuegoOnline.EXTRA_MUNDO, true));
                 overridePendingTransition(R.anim.slide_in, R.anim.slide_out);
                 ModosDeJuego.this.finish();
             }
@@ -1068,6 +1071,10 @@ public class ModosDeJuego extends Activity {
             tarjeta.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
+                    if (m == 3) {
+                        dialogElegirTablero();
+                        return;
+                    }
                     modo = m;
                     if (m == 1) rbToogleA.setChecked(true);
                     else if (m == 2) rbToogleB.setChecked(true);
@@ -1143,5 +1150,74 @@ public class ModosDeJuego extends Activity {
         int largo = com.sistemasmas.quienesquien.Serie.getLargo(this);
         if (largo > 1) t += "  ·  " + com.sistemasmas.quienesquien.Serie.nombre(this, largo);
         sub.setText(t);
+    }
+
+    // Libre: elegir uno de los 4 tableros fijos
+    private void dialogElegirTablero() {
+        final Dialog d = new Dialog(ModosDeJuego.this, R.style.PauseDialog2);
+        d.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        d.getWindow().setFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
+        d.setCancelable(true);
+        d.setCanceledOnTouchOutside(true);
+        d.setContentView(R.layout.dialog_elegir_tablero);
+        Display dm = getWindowManager().getDefaultDisplay();
+        d.getWindow().setLayout(dm.getWidth(), dm.getHeight());
+        ((TextView) d.findViewById(R.id.tvElegirTablero)).setTypeface(type);
+        ((TextView) d.findViewById(R.id.tvAyudaTablero)).setTypeface(type);
+        LinearLayout cont = (LinearLayout) d.findViewById(R.id.contenedorTableros);
+        float den = getResources().getDisplayMetrics().density;
+        int[] fondos = {R.drawable.button_states_rosa, R.drawable.button_states_amarillo,
+                R.drawable.button_states_turquesa, R.drawable.button_states_verde};
+        for (int t = 0; t < 4; t++) {
+            final long semilla = com.sistemasmas.quienesquien.TableroAleatorio.FIJOS[t];
+            int[] pjs = com.sistemasmas.quienesquien.TableroAleatorio.personajesDe(semilla);
+            LinearLayout caja = new LinearLayout(this);
+            caja.setOrientation(LinearLayout.VERTICAL);
+            caja.setGravity(android.view.Gravity.CENTER_HORIZONTAL);
+            caja.setBackgroundResource(fondos[t]);
+            caja.setPadding((int) (10 * den), (int) (8 * den), (int) (10 * den), (int) (12 * den));
+            LinearLayout.LayoutParams lpc = new LinearLayout.LayoutParams(android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
+                    android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
+            lpc.setMargins((int) (6 * den), 0, (int) (6 * den), 0);
+            caja.setLayoutParams(lpc);
+            android.widget.GridLayout g = new android.widget.GridLayout(this);
+            g.setColumnCount(2);
+            for (int k = 1; k <= 4; k++) {
+                ImageView iv = new ImageView(this);
+                android.widget.GridLayout.LayoutParams lp = new android.widget.GridLayout.LayoutParams();
+                lp.width = (int) (44 * den);
+                lp.height = (int) (44 * den);
+                lp.setMargins((int) (2 * den), (int) (2 * den), (int) (2 * den), (int) (2 * den));
+                iv.setLayoutParams(lp);
+                iv.setBackgroundResource(R.drawable.tarjeta_cara);
+                String nombre = pjs == null ? "personaje" + (k * 5)
+                        : String.format(java.util.Locale.US, "pj_%03d", pjs[k * 5]);
+                iv.setImageResource(getResources().getIdentifier(nombre, "drawable", getPackageName()));
+                g.addView(iv);
+            }
+            caja.addView(g);
+            TextView tv = new TextView(this);
+            tv.setText(t == 0 ? getString(R.string.tablero_clasico) : getString(R.string.tablero_numero, t + 1));
+            tv.setTypeface(type);
+            tv.setTextColor(Color.WHITE);
+            tv.setTextSize(18);
+            tv.setGravity(android.view.Gravity.CENTER);
+            caja.addView(tv);
+            caja.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    d.dismiss();
+                    Intent intent = new Intent(ModosDeJuego.this, JuegoLibre.class);
+                    intent.putExtra("modo_de_juego", 3);
+                    intent.putExtra("tablero_fijo", semilla);
+                    startActivity(intent);
+                    overridePendingTransition(R.anim.slide_in, R.anim.slide_out);
+                    ModosDeJuego.this.finish();
+                }
+            });
+            cont.addView(caja);
+        }
+        d.show();
     }
 }

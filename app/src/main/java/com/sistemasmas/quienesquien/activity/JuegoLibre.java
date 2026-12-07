@@ -98,8 +98,8 @@ public class JuegoLibre extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.juego_libre);
-        com.sistemasmas.quienesquien.TableroAleatorio.preparar(
-                com.sistemasmas.quienesquien.TableroAleatorio.nuevaSemilla(this));
+        // En Libre cada uno juega en su celular: el tablero es uno de los fijos, igual para todos
+        com.sistemasmas.quienesquien.TableroAleatorio.preparar(getIntent().getLongExtra("tablero_fijo", -1));
 
         //FIREBASE LOGIN GOOGLE
 
@@ -423,6 +423,9 @@ public class JuegoLibre extends Activity {
         //Toast.makeText(this, ""+nroPersonaje, Toast.LENGTH_SHORT).show();
         resId = this.getResources().getIdentifier("personaje" + nroPersonaje1, "drawable", this.getPackageName());
         TableroPropio.poner(personaje, nroPersonaje1);
+        final TextView tvNombre = (TextView) dialogJugador.findViewById(R.id.tvNombrePersonaje);
+        tvNombre.setTypeface(type);
+        tvNombre.setText(personaje1.getNombre());
 
         //CREO EL PERSONAJE ALEATORIO DEL CONTRINCANTE
         personajeContrincante = personajeContrincanteService.personajeRandom();
@@ -452,6 +455,7 @@ public class JuegoLibre extends Activity {
                 nroPersonaje1 = id;
                 resId = getResources().getIdentifier("personaje" + id, "drawable", getPackageName());
                 TableroPropio.poner(personaje, id);
+                tvNombre.setText(personaje1.getNombre());
             }
         };
         dialogJugador.findViewById(R.id.btnAnterior).setOnClickListener(flechas);

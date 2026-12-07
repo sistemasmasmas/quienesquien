@@ -3,7 +3,9 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/fondo">
+    android:background="@drawable/fondo"
+    android:paddingLeft="24dp"
+    android:paddingRight="24dp">
 
     <RadioGroup
         android:id="@+id/rgToggle"

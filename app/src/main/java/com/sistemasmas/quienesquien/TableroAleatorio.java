@@ -144,6 +144,14 @@ public final class TableroAleatorio {
         c.getSharedPreferences(Preferences.PREFS_NAME, 0).edit().putInt(PREF, m).apply();
     }
 
+    /** Tableros fijos del modo Libre (iguales en todos los celulares). -1 = clásico. */
+    public static final long[] FIJOS = {-1, 1987, 2024, 3141};
+
+    /** Los 24 personajes (1..100) de un tablero, para mostrar una vista previa. */
+    public static int[] personajesDe(long s) {
+        return s < 0 ? null : sortear(s);
+    }
+
     public static boolean activo() {
         return mapa != null;
     }
