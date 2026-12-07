@@ -169,7 +169,7 @@ public class JuegoLibre extends Activity {
         this.setVolumeControlStream(AudioManager.STREAM_MUSIC);
         soundPool = new SoundPool(5, AudioManager.STREAM_MUSIC, 0);
         sonidoBtn = soundPool.load(getBaseContext(), R.raw.multiple_click, 0);
-        sonidoCaras = soundPool.load(getBaseContext(), R.raw.double_pop, 0);
+        sonidoCaras = soundPool.load(getBaseContext(), R.raw.girar_ficha, 0);
         //CARGO EL ESTADO PARA VER SI SE DAN VUELTA AUTOMATICAMENTE O MANUALMENTE
         giroAutomatico = settings.getBoolean(Preferences.PREFS_GIRO, false);
 

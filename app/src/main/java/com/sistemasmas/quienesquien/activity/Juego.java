@@ -304,7 +304,7 @@ public class Juego extends Activity {
         this.setVolumeControlStream(AudioManager.STREAM_MUSIC);
         soundPool = new SoundPool(5, AudioManager.STREAM_MUSIC, 0);
         sonidoBtn = soundPool.load(getBaseContext(), R.raw.multiple_click, 0);
-        sonidoCaras = soundPool.load(getBaseContext(), R.raw.double_pop, 0);
+        sonidoCaras = soundPool.load(getBaseContext(), R.raw.girar_ficha, 0);
         sonidoGanar = soundPool.load(getBaseContext(), R.raw.ganar, 1);
         sonidoPerder = soundPool.load(getBaseContext(), R.raw.perder, 1);
         sonidoError = soundPool.load(getBaseContext(), R.raw.error_respuesta, 1);
@@ -1366,6 +1366,15 @@ public class Juego extends Activity {
         //ESPERO 2 SEGUNDOS Y MUESTRO DIALOG CON PREGUNTA
         if(Arrays.equals(array1,array2))
         {
+            if (diario) {
+                // Desafío del día: no hay rival, apenas terminan de caer las fichas volvés a preguntar
+                new Handler().postDelayed(new Runnable() {
+                    public void run() {
+                        if (!isFinishing()) turnoJugador();
+                    }
+                }, 500L + 90L * fichasEnCascada);
+                return;
+            }
             if(primeraVez==true) {
                 StyleableToast st = new StyleableToast
                         .Builder(Juego.this)
@@ -2491,19 +2500,7 @@ public class Juego extends Activity {
         TableroPropio.poner(personaje, idAdivinar);
 
 
-        StyleableToast st = new StyleableToast
-                .Builder(Juego.this)
-                .text(getResources().getString(R.string.respondele))
-                .typeface(type)
-                .textColor(Color.WHITE)
-                .backgroundColor(ContextCompat.getColor(Juego.this, R.color.naranja))
-                .duration(LENGTH_LONG)
-                .icon(R.drawable.salvavidas_icono)
-                .spinIcon()
-                .textBold()
-                .alpha(255)
-                .build();
-        st.show();
+        // (antes acá salía "respondele a tu adversario", que no correspondía)
 
 
         //PARA CAMBIAR EL PERSONAJE SI NO ME GUSTA
