@@ -182,6 +182,48 @@ public class Juego extends Activity {
     private int idAdivinar = 0;
 
     //PERSONAJE DEL DÍA
+    private boolean reconstruyendo = false;
+
+    /** Si ya habías empezado el desafío de hoy, vuelve a hacer tus preguntas y baja las fichas. */
+    private boolean retomarDiario() {
+        int[] hechas = com.sistemasmas.quienesquien.Diario.preguntas(this, numeroDiario);
+        if (hechas.length == 0) return false;
+        reconstruyendo = true;
+        for (int q : hechas) {
+            int id = getResources().getIdentifier("pregunta" + q, "id", getPackageName());
+            if (id == 0) continue;
+            View v = new View(this);
+            v.setId(id);
+            try {
+                realizarPregunta(v);
+            } catch (Exception ignorada) { }
+        }
+        reconstruyendo = false;
+        int cascada = 0;
+        for (final int f : new java.util.ArrayList<>(listaDePersonajesATachar1)) {
+            if (f < 1 || f > 24 || isBackVisible[f]) continue;
+            isBackVisible[f] = true;
+            new Handler().postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    if (isFinishing()) return;
+                    setRightOut[f].setTarget(imagenFrente[f]);
+                    setLeftIn[f].setTarget(imagenAtras[f]);
+                    setRightOut[f].start();
+                    setLeftIn[f].start();
+                }
+            }, 600L + 60L * cascada++);
+        }
+        new StyleableToast.Builder(Juego.this)
+                .text(getString(R.string.diario_retomado, preguntasHechas))
+                .typeface(type)
+                .textColor(Color.WHITE)
+                .backgroundColor(ContextCompat.getColor(Juego.this, R.color.violeta))
+                .duration(LENGTH_LONG)
+                .build().show();
+        return true;
+    }
+
     public static final String EXTRA_DIARIO = "diario";
     private boolean diario = false;
     private int numeroDiario = 1;
@@ -274,7 +316,7 @@ public class Juego extends Activity {
         dificultad = MaquinaIA.getDificultad(this);
         //CARGO EL ESTADO PARA VER SI SE DAN VUELTA AUTOMATICAMENTE O MANUALMENTE
         // En el online las fichas se bajan siempre solas, así ninguno espera al otro
-        modoFichas = (online || diario) ? ModoFichas.AUTOMATICO : ModoFichas.get(this);
+        modoFichas = online ? ModoFichas.AUTOMATICO : ModoFichas.get(this);
         if (modoFichas < 0 || modoFichas > 2) modoFichas = ModoFichas.MANUAL;
         giroAutomatico = modoFichas == ModoFichas.AUTOMATICO;
         //CARGO EL ESTADO PARA VER QUIEN EMPIEZA
@@ -630,6 +672,7 @@ public class Juego extends Activity {
         if (diario) {
             // En el desafío del día solo preguntás vos: no hace falta elegir personaje
             ((Button) dialogJugador.findViewById(R.id.btnAceptar)).performClick();
+            if (retomarDiario()) return;
             new StyleableToast.Builder(Juego.this)
                     .text(getString(R.string.diario_inicio, numeroDiario))
                     .typeface(type)
@@ -1145,6 +1188,8 @@ public class Juego extends Activity {
 
 
         historial.agregarPregunta(true, preguntaSeleccionada, cumpleCaracteristica);
+        if (reconstruyendo) return; // retomando el desafío del día: sin carteles
+        if (diario) com.sistemasmas.quienesquien.Diario.agregarPregunta(this, numeroDiario, preguntaSeleccionada);
         dialogPreguntar.dismiss();
         //MUESTRO LA RESPUESTA
         respuesta();
@@ -2240,7 +2285,7 @@ public class Juego extends Activity {
             textoEst = textoEst + "\n" + getString(R.string.logro_resultado, getString(l.titulo));
         }
         if (diario) {
-            com.sistemasmas.quienesquien.Diario.guardar(this, numeroDiario, gano, preguntasHechas);
+            com.sistemasmas.quienesquien.Diario.guardar(this, numeroDiario, gano, preguntasHechas, modoFichas);
             textoEst = com.sistemasmas.quienesquien.Diario.textoCompartir(this, numeroDiario)
                     .split("\n", 3)[1] + "\n" + getString(R.string.diario_volve_manana);
             if (!gano && personajeContrincante != null) {
@@ -2721,11 +2766,6 @@ public class Juego extends Activity {
 
     @Override
     protected void onDestroy() {
-        // Si dejás el desafío del día a mitad de camino, cuenta como no adivinado
-        if (diario && resultado != 2 && !com.sistemasmas.quienesquien.Diario.jugado(this, numeroDiario)
-                && preguntasHechas > 0) {
-            com.sistemasmas.quienesquien.Diario.guardar(this, numeroDiario, false, preguntasHechas);
-        }
         if (online && sala != null) {
             if (escuchaEventos != null) OnlineSala.sala(sala).child("eventos").removeEventListener(escuchaEventos);
             if (escuchaPersonajeRival != null) {

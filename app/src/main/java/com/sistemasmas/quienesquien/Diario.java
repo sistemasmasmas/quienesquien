@@ -52,8 +52,29 @@ public final class Diario {
         return resultado(c, n) >= 0;
     }
 
-    public static void guardar(Context c, int n, boolean gano, int preguntas) {
-        p(c).edit().putInt("r" + n, gano ? preguntas : 100 + preguntas).apply();
+    public static void guardar(Context c, int n, boolean gano, int preguntas, int modoFichas) {
+        p(c).edit().putInt("r" + n, gano ? preguntas : 100 + preguntas).putInt("m" + n, modoFichas).apply();
+    }
+
+    /** Preguntas hechas en el desafío de hoy, para poder salir y seguir después. */
+    public static void agregarPregunta(Context c, int n, int pregunta) {
+        String actual = p(c).getString("p" + n, "");
+        p(c).edit().putString("p" + n, actual.isEmpty() ? String.valueOf(pregunta) : actual + "," + pregunta).apply();
+    }
+
+    public static int[] preguntas(Context c, int n) {
+        String s = p(c).getString("p" + n, "");
+        if (s.isEmpty()) return new int[0];
+        String[] partes = s.split(",");
+        int[] r = new int[partes.length];
+        for (int i = 0; i < partes.length; i++) {
+            try {
+                r[i] = Integer.parseInt(partes[i]);
+            } catch (NumberFormatException e) {
+                r[i] = 0;
+            }
+        }
+        return r;
     }
 
     /** Texto para compartir, estilo Wordle. */
@@ -63,7 +84,9 @@ public final class Diario {
         boolean gano = r < 100;
         int preguntas = gano ? r : r - 100;
         StringBuilder sb = new StringBuilder();
-        sb.append(c.getString(R.string.diario_compartir_titulo, n)).append("\n");
+        sb.append(c.getString(R.string.diario_compartir_titulo, n));
+        if (p(c).getInt("m" + n, 0) == ModoFichas.CLASICO) sb.append(" · 🃏 ").append(c.getString(R.string.fichas_clasico));
+        sb.append("\n");
         for (int i = 0; i < preguntas; i++) sb.append("❓");
         sb.append(gano ? "🎯" : "❌").append("\n");
         sb.append(gano ? c.getString(R.string.diario_compartir_gane, preguntas)

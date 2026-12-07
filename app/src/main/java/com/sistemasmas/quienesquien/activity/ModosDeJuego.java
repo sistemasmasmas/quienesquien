@@ -1249,6 +1249,8 @@ public class ModosDeJuego extends Activity {
             int r = com.sistemasmas.quienesquien.Diario.resultado(this, n);
             sub.setText(r < 100 ? getString(R.string.diario_hecho_gane, r) : getString(R.string.diario_hecho_perdi));
             ((TextView) findViewById(R.id.flechaDiario)).setText("📤");
+        } else if (com.sistemasmas.quienesquien.Diario.preguntas(this, n).length > 0) {
+            sub.setText(getString(R.string.diario_seguir, com.sistemasmas.quienesquien.Diario.preguntas(this, n).length));
         } else {
             sub.setText(getString(R.string.diario_sub));
         }
