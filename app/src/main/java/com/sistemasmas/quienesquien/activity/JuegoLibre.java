@@ -903,6 +903,11 @@ public class JuegoLibre extends Activity {
                 }
             }
         });
+        // Sacar las opciones ocultas para que no queden huecos en la grilla
+        android.view.ViewGroup grillaOp = (android.view.ViewGroup) dialogOpciones.findViewById(R.id.gridOpciones);
+        for (int k = grillaOp.getChildCount() - 1; k >= 0; k--) {
+            if (grillaOp.getChildAt(k).getVisibility() == View.GONE) grillaOp.removeViewAt(k);
+        }
         dialogOpciones.show();
     }
 
