@@ -57,16 +57,12 @@ def aceptar_respuesta():
 
 
 def bajar_fichas():
-    """En modo asistido: toca las fichas que hay que bajar (las únicas habilitadas)."""
-    lugares = {}
-    for n in nodos():
-        m = re.search(r":id/personaje_(\d+)_(frente|atras)$", n.get("resource-id", ""))
-        if m and n.get("enabled") == "true":
-            lugares[m.group(1)] = centro(n)
-    for x, y in lugares.values():
-        adb("shell", "input", "tap", str(x), str(y))
-        time.sleep(0.3)
-    pasos.append(f"🃏 bajé {len(lugares)} fichas")
+    """En modo asistido: toca las 24 fichas (solo responden las que hay que bajar)."""
+    for y in (114, 336, 559, 781):
+        for x in (200, 576, 952, 1328, 1704, 2081):
+            adb("shell", "input", "tap", str(x), str(y))
+            time.sleep(0.25)
+    pasos.append("🃏 toqué las 24 fichas")
 
 
 def habilitado(id_, cuando):
