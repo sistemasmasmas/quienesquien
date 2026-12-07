@@ -248,4 +248,26 @@ Costs %1$d coins.</string>
     <string name="est_victorias">wins</string>
     <string name="est_ganadas_perdidas">%1$d won · %2$d lost</string>
     <string name="est_series">Series won</string>
+    <string name="opciones_titulo">Options</string>
+    <string name="como_jugar_objetivo">Guess your rival\'s secret character before they guess yours.</string>
+    <string name="paso1_t">1. Pick</string>
+    <string name="paso1">Your secret character. Your rival has another one.</string>
+    <string name="paso2_t">2. Ask</string>
+    <string name="paso2">One yes-or-no question per turn.</string>
+    <string name="paso3_t">3. Flip down</string>
+    <string name="paso3">The faces that don\'t match the answer.</string>
+    <string name="paso4_t">4. Guess</string>
+    <string name="paso4">When you\'re sure. If you\'re wrong, you lose!</string>
+    <string name="como_jugar_fichas">In Options you choose how cards flip: Automatic, Assisted or Classic.</string>
+    <string name="entendido">Got it!</string>
+    <string name="acerca_de">About</string>
+    <string name="version_app">Version %1$s</string>
+    <string name="cred_programacion">Programming</string>
+    <string name="cred_diseno">Design</string>
+    <string name="cred_musica">Music and sound</string>
+    <string name="cred_imagenes">Images</string>
+    <string name="cred_gracias">Thanks to Marko from Gigantic 💛</string>
+    <string name="compartir_emoji">📤 Share</string>
+    <string name="calificar_emoji">⭐ Rate</string>
+    <string name="sugerencias_emoji">💬 Feedback</string>
 </resources>

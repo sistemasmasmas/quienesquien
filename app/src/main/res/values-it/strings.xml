@@ -236,4 +236,26 @@ Costa %1$d monete.</string>
     <string name="est_victorias">vittorie</string>
     <string name="est_ganadas_perdidas">%1$d vinte · %2$d perse</string>
     <string name="est_series">Serie vinte</string>
+    <string name="opciones_titulo">Opzioni</string>
+    <string name="como_jugar_objetivo">Indovina il personaggio segreto del rivale prima che lui indovini il tuo.</string>
+    <string name="paso1_t">1. Scegli</string>
+    <string name="paso1">Il tuo personaggio segreto. Il rivale ne ha un altro.</string>
+    <string name="paso2_t">2. Chiedi</string>
+    <string name="paso2">Una domanda per turno, con risposta sì o no.</string>
+    <string name="paso3_t">3. Abbassa</string>
+    <string name="paso3">Le facce che non corrispondono alla risposta.</string>
+    <string name="paso4_t">4. Indovina</string>
+    <string name="paso4">Quando sei sicuro. Se sbagli, perdi!</string>
+    <string name="como_jugar_fichas">Nelle Opzioni scegli come si abbassano le tessere: Automatico, Assistito o Classico.</string>
+    <string name="entendido">Capito!</string>
+    <string name="acerca_de">Informazioni</string>
+    <string name="version_app">Versione %1$s</string>
+    <string name="cred_programacion">Programmazione</string>
+    <string name="cred_diseno">Design</string>
+    <string name="cred_musica">Musica e suoni</string>
+    <string name="cred_imagenes">Immagini</string>
+    <string name="cred_gracias">Grazie a Marko di Gigantic 💛</string>
+    <string name="compartir_emoji">📤 Condividi</string>
+    <string name="calificar_emoji">⭐ Valuta</string>
+    <string name="sugerencias_emoji">💬 Suggerimenti</string>
 </resources>

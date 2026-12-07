@@ -252,4 +252,26 @@ Cuesta %1$d monedas.</string>
     <string name="est_victorias">victorias</string>
     <string name="est_ganadas_perdidas">%1$d ganadas · %2$d perdidas</string>
     <string name="est_series">Series ganadas</string>
+    <string name="opciones_titulo">Opciones</string>
+    <string name="como_jugar_objetivo">Adiviná qué personaje esconde tu rival antes de que él adivine el tuyo.</string>
+    <string name="paso1_t">1. Elegí</string>
+    <string name="paso1">Tu personaje secreto. Tu rival tiene otro.</string>
+    <string name="paso2_t">2. Preguntá</string>
+    <string name="paso2">Una pregunta por turno, que se responda con sí o no.</string>
+    <string name="paso3_t">3. Bajá fichas</string>
+    <string name="paso3">Las caras que no cumplen con la respuesta.</string>
+    <string name="paso4_t">4. Adiviná</string>
+    <string name="paso4">Cuando estés seguro. ¡Si le errás, perdés!</string>
+    <string name="como_jugar_fichas">En Opciones elegís cómo se bajan las fichas: Automático, Asistido o Clásico.</string>
+    <string name="entendido">¡Entendido!</string>
+    <string name="acerca_de">Acerca de</string>
+    <string name="version_app">Versión %1$s</string>
+    <string name="cred_programacion">Programación</string>
+    <string name="cred_diseno">Diseño</string>
+    <string name="cred_musica">Música y sonido</string>
+    <string name="cred_imagenes">Imágenes</string>
+    <string name="cred_gracias">Gracias a Marko de Gigantic 💛</string>
+    <string name="compartir_emoji">📤 Compartir</string>
+    <string name="calificar_emoji">⭐ Calificar</string>
+    <string name="sugerencias_emoji">💬 Sugerencias</string>
 </resources>

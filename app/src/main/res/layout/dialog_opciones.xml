@@ -2,280 +2,326 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:layout_margin="6dp"
-    >
-
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_centerVertical="true"
-        android:layout_marginLeft="20dp"
-        android:layout_marginRight="20dp"
-        android:layout_marginTop="14dp"
-        android:layout_marginBottom="6dp"
-        android:fadeScrollbars="false">
+    android:layout_margin="12dp">
 
     <LinearLayout
-        android:layout_width="match_parent"
+        android:id="@+id/cajaOpciones"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:background="@drawable/recuadro_blanco"
-        android:orientation="vertical">
+        android:layout_centerInParent="true"
+        android:background="@drawable/button_selector_blanco"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingLeft="18dp"
+        android:paddingRight="18dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="14dp">
 
-
-
-
-        <RelativeLayout
-            android:layout_width="match_parent"
+        <TextView
+            android:id="@+id/tvTituloOpciones"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:background="@drawable/button_selector_amarillo"
-            android:layout_margin="2dp"
-            >
+            android:layout_marginBottom="6dp"
+            android:text="@string/opciones_titulo"
+            android:textColor="#E91E63"
+            android:textSize="26sp" />
 
-            <TextView
-                android:id="@+id/tvSonido"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textAppearance="?android:attr/textAppearanceLarge"
-                android:layout_centerVertical="true"
-                android:layout_marginLeft="10dp"
-                android:textColor="@android:color/black"
-                android:textSize="18sp"
-                android:gravity="left"
-                android:text="@string/sonido"/>
-
-            <Button
-                android:minHeight="0dp"
-                android:paddingTop="4dp"
-                android:paddingBottom="6dp"
-                android:paddingLeft="16dp"
-                android:paddingRight="16dp"
-                android:id="@+id/btnSonido"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@drawable/button_states_verde"
-                android:text="@string/on"
-                android:textColor="@android:color/white"
-                android:textSize="18sp"
-                android:layout_gravity="end"
-                android:layout_alignParentRight="true"
-                android:layout_alignParentEnd="true"
-                />
-
-        </RelativeLayout>
-
-        <RelativeLayout
-            android:layout_width="match_parent"
+        <GridLayout
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:background="@drawable/button_selector_amarillo"
-            android:layout_margin="2dp"
-            >
+            android:columnCount="2">
 
-            <TextView
-                android:id="@+id/tvMusica"
-                android:layout_width="fill_parent"
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:textAppearance="?android:attr/textAppearanceLarge"
-                android:layout_centerVertical="true"
-                android:layout_marginLeft="10dp"
-                android:textColor="@android:color/black"
-                android:textSize="18sp"
-                android:gravity="left"
-                android:text="@string/musica"/>
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/caja_dato"
+                android:gravity="center_vertical"
+                android:minWidth="280dp"
+                android:orientation="horizontal"
+                android:paddingLeft="10dp"
+                android:paddingRight="8dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp">
 
-            <Button
-                android:minHeight="0dp"
-                android:paddingTop="4dp"
-                android:paddingBottom="6dp"
-                android:paddingLeft="16dp"
-                android:paddingRight="16dp"
-                android:id="@+id/btnMusica"
-                android:layout_width="wrap_content"
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="8dp"
+                    android:text="🔊"
+                    android:textSize="22sp" />
+
+                <TextView
+                    android:id="@+id/tvSonido"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/sonido"
+                    android:textColor="#333333"
+                    android:textSize="17sp" />
+
+                <Button
+                        android:minHeight="0dp"
+                        android:paddingTop="4dp"
+                        android:paddingBottom="6dp"
+                        android:paddingLeft="16dp"
+                        android:paddingRight="16dp"
+                        android:id="@+id/btnSonido"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/button_states_verde"
+                        android:text="@string/on"
+                        android:textColor="@android:color/white"
+                        android:textSize="18sp"
+                        android:layout_gravity="end"
+                        />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:background="@drawable/button_states_verde"
-                android:text="@string/on"
-                android:textColor="@android:color/white"
-                android:textSize="18sp"
-                android:layout_gravity="end"
-                android:layout_alignParentRight="true"
-                android:layout_alignParentEnd="true" />
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/caja_dato"
+                android:gravity="center_vertical"
+                android:minWidth="280dp"
+                android:orientation="horizontal"
+                android:paddingLeft="10dp"
+                android:paddingRight="8dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp">
 
-        </RelativeLayout>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="8dp"
+                    android:text="🎵"
+                    android:textSize="22sp" />
 
-        <RelativeLayout
-            android:id="@+id/relativeDificultad"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/button_selector_amarillo"
-            android:layout_margin="2dp">
+                <TextView
+                    android:id="@+id/tvMusica"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/musica"
+                    android:textColor="#333333"
+                    android:textSize="17sp" />
 
-            <TextView
-                android:id="@+id/tvDificultad"
-                android:layout_width="wrap_content"
+                <Button
+                        android:minHeight="0dp"
+                        android:paddingTop="4dp"
+                        android:paddingBottom="6dp"
+                        android:paddingLeft="16dp"
+                        android:paddingRight="16dp"
+                        android:id="@+id/btnMusica"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/button_states_verde"
+                        android:text="@string/on"
+                        android:textColor="@android:color/white"
+                        android:textSize="18sp"
+                        android:layout_gravity="end" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/relativeDificultad"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_centerVertical="true"
-                android:textAppearance="?android:attr/textAppearanceLarge"
-                android:layout_marginLeft="10dp"
-                android:textColor="@android:color/black"
-                android:textSize="18sp"
-                android:text="@string/dificultad"/>
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/caja_dato"
+                android:gravity="center_vertical"
+                android:minWidth="280dp"
+                android:orientation="horizontal"
+                android:paddingLeft="10dp"
+                android:paddingRight="8dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp">
 
-            <Button
-                android:minHeight="0dp"
-                android:paddingTop="4dp"
-                android:paddingBottom="6dp"
-                android:paddingLeft="16dp"
-                android:paddingRight="16dp"
-                android:id="@+id/btnDificultad"
-                android:layout_width="wrap_content"
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="8dp"
+                    android:text="🎯"
+                    android:textSize="22sp" />
+
+                <TextView
+                    android:id="@+id/tvDificultad"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/dificultad"
+                    android:textColor="#333333"
+                    android:textSize="17sp" />
+
+                <Button
+                        android:minHeight="0dp"
+                        android:paddingTop="4dp"
+                        android:paddingBottom="6dp"
+                        android:paddingLeft="16dp"
+                        android:paddingRight="16dp"
+                        android:id="@+id/btnDificultad"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minWidth="110dp"
+                        android:background="@drawable/button_states_turquesa"
+                        android:text="@string/dificultad_normal"
+                        android:textColor="@android:color/white"
+                        android:textSize="18sp"/>
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/relativeSerie"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:minWidth="110dp"
-                android:background="@drawable/button_states_turquesa"
-                android:text="@string/dificultad_normal"
-                android:textColor="@android:color/white"
-                android:textSize="18sp"
-                android:layout_alignParentRight="true"
-                android:layout_alignParentEnd="true"/>
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/caja_dato"
+                android:gravity="center_vertical"
+                android:minWidth="280dp"
+                android:orientation="horizontal"
+                android:paddingLeft="10dp"
+                android:paddingRight="8dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp">
 
-        </RelativeLayout>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="8dp"
+                    android:text="🏆"
+                    android:textSize="22sp" />
 
-        <RelativeLayout
-            android:id="@+id/relativeSerie"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/button_selector_amarillo"
-            android:layout_margin="2dp">
+                <TextView
+                    android:id="@+id/tvSerie"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/serie_titulo"
+                    android:textColor="#333333"
+                    android:textSize="17sp" />
 
-            <TextView
-                android:id="@+id/tvSerie"
-                android:layout_width="wrap_content"
+                <Button
+                        android:minHeight="0dp"
+                        android:paddingTop="4dp"
+                        android:paddingBottom="6dp"
+                        android:paddingLeft="16dp"
+                        android:paddingRight="16dp"
+                        android:id="@+id/btnSerie"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minWidth="110dp"
+                        android:background="@drawable/button_states_violeta"
+                        android:text="@string/serie_unica"
+                        android:textColor="@android:color/white"
+                        android:textSize="18sp"/>
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/relativeTablero"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_centerVertical="true"
-                android:textAppearance="?android:attr/textAppearanceLarge"
-                android:layout_marginLeft="10dp"
-                android:textColor="@android:color/black"
-                android:textSize="18sp"
-                android:text="@string/serie_titulo"/>
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/caja_dato"
+                android:gravity="center_vertical"
+                android:minWidth="280dp"
+                android:orientation="horizontal"
+                android:paddingLeft="10dp"
+                android:paddingRight="8dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp">
 
-            <Button
-                android:minHeight="0dp"
-                android:paddingTop="4dp"
-                android:paddingBottom="6dp"
-                android:paddingLeft="16dp"
-                android:paddingRight="16dp"
-                android:id="@+id/btnSerie"
-                android:layout_width="wrap_content"
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="8dp"
+                    android:text="🎲"
+                    android:textSize="22sp" />
+
+                <TextView
+                    android:id="@+id/tvTablero"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/tablero_titulo"
+                    android:textColor="#333333"
+                    android:textSize="17sp" />
+
+                <Button
+                        android:minHeight="0dp"
+                        android:paddingTop="4dp"
+                        android:paddingBottom="6dp"
+                        android:paddingLeft="16dp"
+                        android:paddingRight="16dp"
+                        android:id="@+id/btnTablero"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minWidth="110dp"
+                        android:background="@drawable/button_states_violeta"
+                        android:text="@string/tablero_clasico"
+                        android:textColor="@android:color/white"
+                        android:textSize="18sp"/>
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/relativeGiroAutomatico"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:minWidth="110dp"
-                android:background="@drawable/button_states_violeta"
-                android:text="@string/serie_unica"
-                android:textColor="@android:color/white"
-                android:textSize="18sp"
-                android:layout_alignParentRight="true"
-                android:layout_alignParentEnd="true"/>
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/caja_dato"
+                android:gravity="center_vertical"
+                android:minWidth="280dp"
+                android:orientation="horizontal"
+                android:paddingLeft="10dp"
+                android:paddingRight="8dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp">
 
-        </RelativeLayout>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="8dp"
+                    android:text="🃏"
+                    android:textSize="22sp" />
 
-        <RelativeLayout
-            android:id="@+id/relativeTablero"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/button_selector_amarillo"
-            android:layout_margin="2dp">
+                <TextView
+                    android:id="@+id/tvGiroAutomatico"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/giro_automatico"
+                    android:textColor="#333333"
+                    android:textSize="17sp" />
 
-            <TextView
-                android:id="@+id/tvTablero"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_centerVertical="true"
-                android:textAppearance="?android:attr/textAppearanceLarge"
-                android:layout_marginLeft="10dp"
-                android:textColor="@android:color/black"
-                android:textSize="18sp"
-                android:text="@string/tablero_titulo"/>
+                <Button
+                        android:minHeight="0dp"
+                        android:paddingTop="4dp"
+                        android:paddingBottom="6dp"
+                        android:paddingLeft="16dp"
+                        android:paddingRight="16dp"
+                        android:id="@+id/btnGiroAutomatico"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/button_states_verde"
+                        android:text="@string/on"
+                        android:textColor="@android:color/white"
+                        android:textSize="18sp"
+                        android:layout_gravity="end"
+                        />
+            </LinearLayout>
 
-            <Button
-                android:minHeight="0dp"
-                android:paddingTop="4dp"
-                android:paddingBottom="6dp"
-                android:paddingLeft="16dp"
-                android:paddingRight="16dp"
-                android:id="@+id/btnTablero"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:minWidth="110dp"
-                android:background="@drawable/button_states_violeta"
-                android:text="@string/tablero_clasico"
-                android:textColor="@android:color/white"
-                android:textSize="18sp"
-                android:layout_alignParentRight="true"
-                android:layout_alignParentEnd="true"/>
-
-        </RelativeLayout>
-
-        <RelativeLayout
-            android:id="@+id/relativeGiroAutomatico"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:background="@drawable/button_selector_amarillo"
-            android:layout_margin="2dp"
-            >
-
-            <TextView
-                android:id="@+id/tvGiroAutomatico"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textAppearance="?android:attr/textAppearanceLarge"
-                android:layout_centerVertical="true"
-                android:layout_marginLeft="10dp"
-                android:textColor="@android:color/black"
-                android:textSize="18sp"
-                android:gravity="left"
-                android:text="@string/giro_automatico"/>
-
-            <Button
-                android:minHeight="0dp"
-                android:paddingTop="4dp"
-                android:paddingBottom="6dp"
-                android:paddingLeft="16dp"
-                android:paddingRight="16dp"
-                android:id="@+id/btnGiroAutomatico"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@drawable/button_states_verde"
-                android:text="@string/on"
-                android:textColor="@android:color/white"
-                android:textSize="18sp"
-                android:layout_gravity="end"
-                android:layout_alignParentRight="true"
-                android:layout_alignParentEnd="true"
-                />
-
-        </RelativeLayout>
-
-
-
-
-
-
+        </GridLayout>
     </LinearLayout>
-    </ScrollView>
 
     <Button
         android:id="@+id/cerrarX"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="X"
-        android:textSize="18sp"
-        android:textColor="@color/blanco"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_alignRight="@id/cajaOpciones"
+        android:layout_alignTop="@id/cajaOpciones"
+        android:layout_marginRight="-10dp"
+        android:layout_marginTop="-10dp"
         android:background="@drawable/button_states_amarillo"
-        android:textAlignment="center"
-        android:layout_alignParentRight="true"
-        android:layout_alignParentEnd="true"
-        android:layout_marginTop="10dp"
-        android:layout_marginRight="10dp"/>
-
-
+        android:text="X"
+        android:textColor="@color/blanco"
+        android:textSize="18sp" />
 </RelativeLayout>

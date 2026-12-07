@@ -220,6 +220,7 @@ public class Juego extends Activity {
         findViewById(R.id.btnSalvavidas).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                if (!miTurno || adivinar) return;
                 if (sonidos != EstadoSonido.SOUND_OFF) {
                     soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
                 }
@@ -385,6 +386,8 @@ public class Juego extends Activity {
                     terminarFichasClasico();
                     return;
                 }
+                if (!miTurno || adivinar) return;
+                setMiTurno(false); // evita tocarlo dos veces
                 preguntar();
 
 
@@ -394,6 +397,7 @@ public class Juego extends Activity {
         btnAdivinar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                    if (!miTurno && !adivinar) return;
                     //SI TOQUE ADIVINAR, Y VUELVO A TOCAR EL BOTON (QUE AHORA SE LLAMA CANCELAR), CANCELA
                     if(adivinar==false) {
                         btnBack.setVisibility(View.INVISIBLE);
@@ -409,6 +413,7 @@ public class Juego extends Activity {
                                 .build().show();
 
                         adivinar = true;
+                        actualizarBloqueo();
                         for (int i = 0; i < listaDePersonajesValidos1.size(); i++) {
                             q = listaDePersonajesValidos1.get(i);
                             imagenAtras[q].setEnabled(true);
@@ -429,6 +434,7 @@ public class Juego extends Activity {
                             btnPreguntar.setVisibility(View.VISIBLE);
                             btnAdivinar.setText(getString(R.string.adivinar));
                             adivinar=false;
+                            actualizarBloqueo();
                             for (int i = 0; i < listaDePersonajesValidos1.size(); i++) {
                                 q = listaDePersonajesValidos1.get(i);
                                 imagenAtras[q].setEnabled(false);
@@ -739,6 +745,7 @@ public class Juego extends Activity {
                     imagenAtras[i].setEnabled(false);
                     imagenFrente[i].setEnabled(false);
                     adivinar=false;
+                    actualizarBloqueo();
                 }
             resIdAdivinar = this.getResources().getIdentifier("personaje" + p, "drawable", this.getPackageName());
             idAdivinar = p;
@@ -822,6 +829,7 @@ public class Juego extends Activity {
             @Override
             public void onClick(View view) {
                 dialogPreguntar.dismiss();
+                setMiTurno(true);
                 //PARA DETERMINAR SI REPRODUCE EL SONIDO DEL BOTON O NO
                 if (sonidos == EstadoSonido.SOUND_OFF) {
                 } else {
@@ -1322,6 +1330,7 @@ public class Juego extends Activity {
         dialogOpciones.setCancelable(false);
         //establecemos el contenido de nuestro dialog
         dialogOpciones.setContentView(R.layout.dialog_opciones);
+        ((TextView) dialogOpciones.findViewById(R.id.tvTituloOpciones)).setTypeface(type);
 
         TextView tvSonido = (TextView) dialogOpciones.findViewById(R.id.tvSonido);
         final Button btnSonido = (Button) dialogOpciones.findViewById(R.id.btnSonido);
@@ -1562,6 +1571,7 @@ public class Juego extends Activity {
 
     //DIALOG ADIVINA CONTRINCANTE
     public void adivinaContrincante() {
+        setMiTurno(false);
         dialogAdivinaContrincante = new Dialog(Juego.this, R.style.PauseDialog);
         dialogAdivinaContrincante.requestWindowFeature(Window.FEATURE_NO_TITLE);
         //QUE SE MANTENGA A PANTALLA COMPLETA
@@ -1666,6 +1676,7 @@ public class Juego extends Activity {
 
     //DIALOG PREGUNTA CONTRINCANTE
     public void dialogPreguntaContrincante() {
+        setMiTurno(false);
         consejo("responder", R.string.tip_responder, 300);
         dialogPregunta = new Dialog(Juego.this, R.style.PauseDialog);
         dialogPregunta.requestWindowFeature(Window.FEATURE_NO_TITLE);
@@ -2031,32 +2042,28 @@ public class Juego extends Activity {
             }
         }
 
-        //DOY VUELTA LOS PERSONAJES QUE NO CUMPLEN LA CARACTERISTICA
-        int n;
+        //DOY VUELTA LOS PERSONAJES QUE NO CUMPLEN LA CARACTERISTICA (en cascada, como las tuyas)
+        int cascadaRival = 0;
         for (int k = 0; k < listaDePersonajesATacharContrincante.size(); k++) {
-            //OBTENGO LOS NUMEROS DE PERSONAJES QUE HAY QUE DAR VUELTA
-            n = listaDePersonajesATacharContrincante.get(k);
-            if (!isBackVisibleContrincante[n]) {
-                for (int i = 0; i < 25; i++) {
-                    if (n == i) {
-                        setRightOut[n].setTarget(imagenFrenteContrincante[n]);
-                        setLeftIn[n].setTarget(imagenAtrasContrincante[n]);
-                        setRightOut[n].start();
-                        setLeftIn[n].start();
-
-                        isBackVisibleContrincante[n] = true;
-
-
+            final int n = listaDePersonajesATacharContrincante.get(k);
+            if (n < 1 || n > 24 || isBackVisibleContrincante[n]) continue;
+            isBackVisibleContrincante[n] = true;
+            final ImageView frente = imagenFrenteContrincante[n], atras = imagenAtrasContrincante[n];
+            new Handler().postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    if (isFinishing()) return;
+                    setRightOut[n].setTarget(frente);
+                    setLeftIn[n].setTarget(atras);
+                    setRightOut[n].start();
+                    setLeftIn[n].start();
+                    if (sonidos != EstadoSonido.SOUND_OFF) {
+                        soundPool.play(sonidoCaras, 0.8f, 0.8f, 1, 0, 0.9f + (float) Math.random() * 0.25f);
                     }
                 }
-            }
-            //PARA DETERMINAR SI REPRODUCE EL SONIDO DEL BOTON O NO
-            if (sonidos == EstadoSonido.SOUND_OFF) {
-            } else {
-                soundPool.play(sonidoCaras, 1, 1, 1, 0, 1);
-            }
-
+            }, 400L + 90L * cascadaRival++);
         }
+        final long esperaRival = 2500L + 90L * cascadaRival;
 
         /*if (listaDePersonajesATacharContrincante.size() == 23) {
                      resultado=2;
@@ -2074,7 +2081,7 @@ public class Juego extends Activity {
                     turnoJugador();
                 }
             }
-        }, 2500
+        }, esperaRival
         );
 
         /*cerrarX.setOnClickListener(new View.OnClickListener() {
@@ -2603,8 +2610,7 @@ public class Juego extends Activity {
     private void terminarTurnoOnline() {
         if (finOnline) return;
         OnlineSala.enviar(sala, yo, "pregunta", preguntaSeleccionada);
-        btnPreguntar.setVisibility(View.INVISIBLE);
-        btnAdivinar.setVisibility(View.INVISIBLE);
+        setMiTurno(false);
         avisoOnline(getString(R.string.online_turno_rival));
     }
 
@@ -2815,7 +2821,8 @@ public class Juego extends Activity {
         btnPreguntar.setText(getString(R.string.listo));
         btnPreguntar.setBackgroundResource(R.drawable.button_states_verde);
         btnPreguntar.setVisibility(View.VISIBLE);
-        btnAdivinar.setVisibility(View.INVISIBLE);
+        btnAdivinar.setVisibility(View.VISIBLE);
+        setMiTurno(false);
         if (!avisoClasicoMostrado) {
             avisoClasicoMostrado = true;
             new StyleableToast.Builder(Juego.this)
@@ -2834,8 +2841,7 @@ public class Juego extends Activity {
         btnPreguntar.setText(getString(R.string.preguntar));
         btnPreguntar.setBackgroundResource(R.drawable.button_states_rosa);
         // Durante el turno de la máquina no se puede preguntar ni adivinar
-        btnPreguntar.setVisibility(View.INVISIBLE);
-        btnAdivinar.setVisibility(View.INVISIBLE);
+        setMiTurno(false);
         new Handler().postDelayed(new Runnable() {
             public void run() {
                 if (!isFinishing() && resultado != 2) {
@@ -2900,13 +2906,36 @@ public class Juego extends Activity {
         if (btnPreguntar.getVisibility() != View.VISIBLE || btnAdivinar.getVisibility() != View.VISIBLE) {
             mostrarBotones();
         }
+        setMiTurno(true);
     }
 
     public void mostrarBotonPreguntar(){
         consejo("preguntar", R.string.tip_preguntar, 600);
-        btnPreguntar.setVisibility(View.VISIBLE);
-        findViewById(R.id.btnSalvavidas).setVisibility(View.VISIBLE);
-        btnPreguntar.startAnimation(animAnticipateOvershoot);
+        mostrarBotones();
+        setMiTurno(true);
+    }
+
+    // ===== BLOQUEO DE BOTONES SEGÚN DE QUIÉN ES EL TURNO =====
+    private boolean miTurno = false;
+
+    private void setMiTurno(boolean t) {
+        miTurno = t;
+        actualizarBloqueo();
+    }
+
+    private void actualizarBloqueo() {
+        boolean preguntarOk = esperandoListo || (miTurno && !adivinar);
+        boolean adivinarOk = adivinar || miTurno;
+        boolean salvavidasOk = miTurno && !adivinar;
+        bloquear(btnPreguntar, preguntarOk);
+        bloquear(btnAdivinar, adivinarOk);
+        bloquear(findViewById(R.id.btnSalvavidas), salvavidasOk);
+    }
+
+    private void bloquear(View b, boolean habilitado) {
+        if (b == null) return;
+        b.setEnabled(habilitado);
+        b.animate().alpha(habilitado ? 1f : 0.4f).setDuration(200).start();
     }
 
     public void ocultarBotones(){

@@ -518,6 +518,7 @@ public class ModosDeJuego extends Activity {
         dialogOpciones.setCancelable(false);
         //establecemos el contenido de nuestro dialog
         dialogOpciones.setContentView(R.layout.dialog_opciones);
+        ((TextView) dialogOpciones.findViewById(R.id.tvTituloOpciones)).setTypeface(type);
 
         TextView tvSonido = (TextView) dialogOpciones.findViewById(R.id.tvSonido);
         final Button btnSonido = (Button) dialogOpciones.findViewById(R.id.btnSonido);
@@ -861,9 +862,7 @@ public class ModosDeJuego extends Activity {
         Button btnAceptar = (Button) dialogComoJugar.findViewById(R.id.btnAceptar);
 
 
-        tvTitulo.setTypeface(type);
-        tvComoJuego.setTypeface(type);
-        btnAceptar.setTypeface(type);
+        aplicarFuente(dialogComoJugar.findViewById(R.id.linearDialog));
 
 
         btnAceptar.setOnClickListener(new View.OnClickListener() {
@@ -907,6 +906,11 @@ public class ModosDeJuego extends Activity {
         cerrarX.setTypeface(type);
         btnCalificar.setTypeface(type);
         btnSugerencias.setTypeface(type);
+        aplicarFuente(dialogInformacion.findViewById(R.id.linearDialog));
+        try {
+            ((TextView) dialogInformacion.findViewById(R.id.tvVersion)).setText(getString(R.string.version_app,
+                    getPackageManager().getPackageInfo(getPackageName(), 0).versionName));
+        } catch (Exception ignorada) { }
 
         btnCalificar.setOnClickListener(new View.OnClickListener() {
             @Override
