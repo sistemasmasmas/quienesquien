@@ -48,6 +48,14 @@ def centro(n):
     return (a + c) // 2, (b + d) // 2
 
 
+def aceptar_respuesta():
+    """Toca el botón Aceptar del cartel de respuesta (centrado, sin posición fija)."""
+    for y in range(600, 880, 40):
+        adb("shell", "input", "tap", "1140", str(y))
+        time.sleep(0.4)
+    pasos.append("👆 Aceptar respuesta (coordenadas)")
+
+
 def bajar_fichas():
     """En modo asistido: toca las fichas que hay que bajar (las únicas habilitadas)."""
     lugares = {}
@@ -211,9 +219,12 @@ def main():
             time.sleep(2)
             captura("15b_diario_preguntas")
             # Hacer una pregunta, salir, volver a entrar y hacer otra: Preguntar tiene que seguir activo
-            if tocar(id_="pregunta1", intentos=2):
+            if True:
+                # Los diálogos no aparecen en uiautomator: se toca por coordenadas
+                adb("shell", "input", "tap", "393", "260")  # "Hombre"
                 time.sleep(2)
-                tocar(id_="btnAceptar", intentos=2)
+                captura("15b2_diario_respuesta")
+                aceptar_respuesta()
                 time.sleep(3)
                 bajar_fichas()
                 time.sleep(4)
@@ -223,9 +234,9 @@ def main():
                     time.sleep(7)
                     if tocar(id_="btnPreguntar", intentos=2):
                         time.sleep(2)
-                        tocar(id_="pregunta5", intentos=2) or tocar(id_="pregunta3", intentos=1)
+                        adb("shell", "input", "tap", "1607", "725")  # "Lentes"
                         time.sleep(2)
-                        tocar(id_="btnAceptar", intentos=2)
+                        aceptar_respuesta()
                         time.sleep(3)
                         bajar_fichas()
                         time.sleep(4)
