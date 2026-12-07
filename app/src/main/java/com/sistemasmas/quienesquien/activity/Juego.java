@@ -876,7 +876,9 @@ public class Juego extends Activity {
 
             if (listadePreguntasNoRealizadas1.size() > 0) {
                 if (!listadePreguntasNoRealizadas1.contains(i)) {
-                    pregunta[i].setVisibility(View.GONE);
+                    // Ya no sirve (todos responden igual): queda apagada
+                    pregunta[i].setEnabled(false);
+                    pregunta[i].setAlpha(0.25f);
                 }
             }
 
@@ -897,6 +899,7 @@ public class Juego extends Activity {
 
         titulo.setTypeface(type);
         cerrarX.setTypeface(type);
+        aplicarFuenteDialogo(dialogPreguntar.findViewById(R.id.cajaPreguntas));
 
         cerrarX.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -2577,6 +2580,14 @@ public class Juego extends Activity {
 
     // Pasa al personaje anterior (-1) o siguiente (+1) en la pantalla de elegir personaje
     private TextView tvNombreElegido;
+
+    private void aplicarFuenteDialogo(View v) {
+        if (v instanceof TextView) {
+            ((TextView) v).setTypeface(type);
+        } else if (v instanceof android.view.ViewGroup) {
+            for (int i = 0; i < ((android.view.ViewGroup) v).getChildCount(); i++) aplicarFuenteDialogo(((android.view.ViewGroup) v).getChildAt(i));
+        }
+    }
 
     // Primera partida guiada: cada consejo aparece una sola vez
     private void consejo(final String clave, final int texto, long demora) {
