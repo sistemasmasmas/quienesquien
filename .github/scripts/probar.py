@@ -192,6 +192,25 @@ def main():
         time.sleep(2)
         captura("14_online_opciones")
 
+    # Links compartidos y aviso diario
+    adb("shell", "am", "force-stop", PKG)
+    adb("shell", "am", "start", "-a", "android.intent.action.VIEW", "-d", "caraacara://abrir?t=ZZZZ22")
+    time.sleep(5)
+    captura("16_link_tablero")
+    tocar(texto="^(Load|Cargar|Carica)$"); time.sleep(6)
+    captura("16b_link_tablero_cargar")
+    adb("shell", "am", "force-stop", PKG)
+    adb("shell", "am", "start", "-a", "android.intent.action.VIEW", "-d", "caraacara://abrir?s=0000")
+    time.sleep(7)
+    captura("17_link_sala")
+    adb("shell", "am", "force-stop", PKG)
+    adb("shell", "am", "broadcast", "-n", PKG + "/com.sistemasmas.quienesquien.Recordatorio\\$Receptor")
+    time.sleep(3)
+    adb("shell", "cmd", "statusbar", "expand-notifications")
+    time.sleep(2)
+    captura("18_notificacion")
+    adb("shell", "cmd", "statusbar", "collapse")
+
 
 try:
     main()
