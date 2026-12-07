@@ -131,6 +131,62 @@ public final class TableroPropio {
     }
 
     /** Lee la imagen elegida, la endereza, la recorta cuadrada y la guarda. */
+    /** Abre la foto elegida (achicada a un tamaño cómodo y derecha según la cámara), para recortarla. */
+    public static Bitmap abrirFoto(Context c, Uri uri) {
+        try {
+            BitmapFactory.Options o = new BitmapFactory.Options();
+            o.inJustDecodeBounds = true;
+            InputStream in = c.getContentResolver().openInputStream(uri);
+            BitmapFactory.decodeStream(in, null, o);
+            if (in != null) in.close();
+            int lado = Math.max(o.outWidth, o.outHeight);
+            int sample = 1;
+            while (lado / (sample * 2) >= 1400) sample *= 2;
+            o = new BitmapFactory.Options();
+            o.inSampleSize = sample;
+            in = c.getContentResolver().openInputStream(uri);
+            Bitmap src = BitmapFactory.decodeStream(in, null, o);
+            if (in != null) in.close();
+            if (src == null) return null;
+            int rot = 0;
+            in = c.getContentResolver().openInputStream(uri);
+            if (in != null) {
+                ExifInterface exif = new ExifInterface(in);
+                int or = exif.getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL);
+                if (or == ExifInterface.ORIENTATION_ROTATE_90) rot = 90;
+                else if (or == ExifInterface.ORIENTATION_ROTATE_180) rot = 180;
+                else if (or == ExifInterface.ORIENTATION_ROTATE_270) rot = 270;
+                in.close();
+            }
+            if (rot != 0) {
+                Matrix m = new Matrix();
+                m.postRotate(rot);
+                src = Bitmap.createBitmap(src, 0, 0, src.getWidth(), src.getHeight(), m, true);
+            }
+            return src;
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    public static int tamFoto() {
+        return TAM_FOTO;
+    }
+
+    /** Guarda una foto ya recortada (cuadrada). */
+    public static boolean guardarFoto(Context c, int id, Bitmap cuadrada) {
+        iniciar(c);
+        try {
+            FileOutputStream out = new FileOutputStream(archivoFoto(id));
+            cuadrada.compress(Bitmap.CompressFormat.JPEG, 88, out);
+            out.close();
+            cache.remove(id);
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
     public static boolean guardarFoto(Context c, int id, Uri uri) {
         iniciar(c);
         try {

@@ -352,4 +352,7 @@ Costs %1$d coins.</string>
     <string name="tienda_fotos_titulo">Your board with photos</string>
     <string name="tienda_fotos_detalle">Put photos of your family or friends on the cards and play with them.</string>
     <string name="inicio_emoji">🏠 Home</string>
+    <string name="recortar_ayuda">Move the photo with one finger and zoom with two. What stays in the square is the card.</string>
+    <string name="recortar_listo">✔️ Done</string>
+    <string name="recortar_girar">↻ Rotate</string>
 </resources>

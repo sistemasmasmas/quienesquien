@@ -2,6 +2,7 @@ package com.sistemasmas.quienesquien.activity;
 
 import android.app.Activity;
 import android.app.Dialog;
+import android.graphics.Bitmap;
 import android.content.Intent;
 import android.graphics.Typeface;
 import android.os.Bundle;
@@ -398,7 +399,49 @@ public class MiTablero extends Activity {
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode != PEDIR_FOTO || resultCode != RESULT_OK || data == null || data.getData() == null) return;
-        if (TableroPropio.guardarFoto(this, idEditando, data.getData())) {
+        Bitmap foto = TableroPropio.abrirFoto(this, data.getData());
+        if (foto == null) {
+            Toast.makeText(this, getString(R.string.tablero_error_foto), Toast.LENGTH_LONG).show();
+            return;
+        }
+        recortar(foto);
+    }
+
+    // Recortar la foto ahí mismo: mover con un dedo, agrandar con dos
+    private void recortar(Bitmap foto) {
+        final Dialog d = new Dialog(this, android.R.style.Theme_Black_NoTitleBar_Fullscreen);
+        d.setContentView(R.layout.dialog_recortar);
+        final com.sistemasmas.quienesquien.ui.RecorteView rv =
+                (com.sistemasmas.quienesquien.ui.RecorteView) d.findViewById(R.id.recorte);
+        rv.setFoto(foto);
+        for (int id : new int[]{R.id.tvRecortarAyuda, R.id.btnRecortarListo, R.id.btnRecortarGirar, R.id.btnRecortarCancelar}) {
+            ((TextView) d.findViewById(id)).setTypeface(type);
+        }
+        d.findViewById(R.id.btnRecortarGirar).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                rv.girar();
+            }
+        });
+        d.findViewById(R.id.btnRecortarCancelar).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                d.dismiss();
+            }
+        });
+        d.findViewById(R.id.btnRecortarListo).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Bitmap r = rv.recorte(TableroPropio.tamFoto());
+                d.dismiss();
+                guardarRecorte(r);
+            }
+        });
+        d.show();
+    }
+
+    private void guardarRecorte(Bitmap recorte) {
+        if (recorte != null && TableroPropio.guardarFoto(this, idEditando, recorte)) {
             // Se guardan también las características marcadas hasta ahora
             TableroPropio.guardarCaracteristicas(this, idEditando, respuestas);
             if (imgEditando != null) TableroPropio.ponerEnEditor(imgEditando, idEditando);

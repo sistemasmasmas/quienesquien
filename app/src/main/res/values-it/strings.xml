@@ -340,4 +340,7 @@ Costa %1$d monete.</string>
     <string name="tienda_fotos_titulo">Il tuo tabellone con foto</string>
     <string name="tienda_fotos_detalle">Metti le foto di famiglia o amici sulle tessere e gioca con loro.</string>
     <string name="inicio_emoji">🏠 Inizio</string>
+    <string name="recortar_ayuda">Sposta la foto con un dito e ingrandisci con due. Ciò che resta nel quadrato è la tessera.</string>
+    <string name="recortar_listo">✔️ Fatto</string>
+    <string name="recortar_girar">↻ Ruota</string>
 </resources>

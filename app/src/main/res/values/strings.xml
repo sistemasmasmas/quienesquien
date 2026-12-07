@@ -356,4 +356,7 @@ Cuesta %1$d monedas.</string>
     <string name="tienda_fotos_titulo">Tu tablero con fotos</string>
     <string name="tienda_fotos_detalle">Poné fotos de tu familia o tus amigos en las fichas y jugá con ellos.</string>
     <string name="inicio_emoji">🏠 Inicio</string>
+    <string name="recortar_ayuda">Mové la foto con un dedo y agrandala o achicala con dos. Lo que queda en el cuadrado es la ficha.</string>
+    <string name="recortar_listo">✔️ Listo</string>
+    <string name="recortar_girar">↻ Girar</string>
 </resources>
