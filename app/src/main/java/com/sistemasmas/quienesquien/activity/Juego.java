@@ -2371,16 +2371,28 @@ public class Juego extends Activity {
         }
 
 
-        if (diario) btnJugarDeNuevo.setText(getString(R.string.compartir_emoji));
+        if (diario) {
+            btnJugarDeNuevo.setText(getString(R.string.compartir_emoji));
+            // El otro botón del cartel pasa a ser "Inicio"
+            btnContinuarVideo.setVisibility(View.VISIBLE);
+            btnContinuarVideo.setText(getString(R.string.inicio_emoji));
+            btnContinuarVideo.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    Intent menu = new Intent(Juego.this, ModosDeJuego.class);
+                    menu.putExtra("modo_de_juego", 1);
+                    startActivity(menu);
+                    overridePendingTransition(R.anim.slide_out_back, R.anim.slide_in_back);
+                    Juego.this.finish();
+                }
+            });
+        }
         btnJugarDeNuevo.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 if (diario) {
+                    // Compartir no cierra el resultado: para volver está el botón Inicio
                     com.sistemasmas.quienesquien.Diario.compartir(Juego.this, numeroDiario);
-                    Intent menu = new Intent(Juego.this, ModosDeJuego.class);
-                    menu.putExtra("modo_de_juego", 1);
-                    startActivity(menu);
-                    Juego.this.finish();
                     return;
                 }
                 if (online) {

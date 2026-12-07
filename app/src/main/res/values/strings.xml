@@ -355,4 +355,5 @@ Cuesta %1$d monedas.</string>
     <string name="tienda_color_detalle">Tu tablero con este color, en todas las partidas.</string>
     <string name="tienda_fotos_titulo">Tu tablero con fotos</string>
     <string name="tienda_fotos_detalle">Poné fotos de tu familia o tus amigos en las fichas y jugá con ellos.</string>
+    <string name="inicio_emoji">🏠 Inicio</string>
 </resources>
