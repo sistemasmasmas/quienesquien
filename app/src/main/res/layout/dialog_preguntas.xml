@@ -56,7 +56,7 @@
 
                 <Button
                     android:id="@+id/pregunta3"
-                    android:layout_width="112dp"
+                    android:layout_width="96dp"
                     android:layout_height="38dp"
                     android:layout_margin="2dp"
                     android:background="@drawable/button_states_rosa"
@@ -72,7 +72,7 @@
 
                 <Button
                     android:id="@+id/pregunta4"
-                    android:layout_width="112dp"
+                    android:layout_width="96dp"
                     android:layout_height="38dp"
                     android:layout_margin="2dp"
                     android:background="@drawable/button_states_rosa"
@@ -88,7 +88,7 @@
 
                 <Button
                     android:id="@+id/pregunta5"
-                    android:layout_width="112dp"
+                    android:layout_width="96dp"
                     android:layout_height="38dp"
                     android:layout_margin="2dp"
                     android:background="@drawable/button_states_rosa"
@@ -104,7 +104,7 @@
 
                 <Button
                     android:id="@+id/pregunta6"
-                    android:layout_width="112dp"
+                    android:layout_width="96dp"
                     android:layout_height="38dp"
                     android:layout_margin="2dp"
                     android:background="@drawable/button_states_rosa"
@@ -145,7 +145,7 @@
 
                 <Button
                     android:id="@+id/pregunta11"
-                    android:layout_width="112dp"
+                    android:layout_width="96dp"
                     android:layout_height="38dp"
                     android:layout_margin="2dp"
                     android:background="@drawable/button_states_naranja"
@@ -161,7 +161,7 @@
 
                 <Button
                     android:id="@+id/pregunta12"
-                    android:layout_width="112dp"
+                    android:layout_width="96dp"
                     android:layout_height="38dp"
                     android:layout_margin="2dp"
                     android:background="@drawable/button_states_naranja"
@@ -177,7 +177,7 @@
 
                 <Button
                     android:id="@+id/pregunta13"
-                    android:layout_width="112dp"
+                    android:layout_width="96dp"
                     android:layout_height="38dp"
                     android:layout_margin="2dp"
                     android:background="@drawable/button_states_naranja"
@@ -193,7 +193,7 @@
 
                 <Button
                     android:id="@+id/pregunta14"
-                    android:layout_width="112dp"
+                    android:layout_width="96dp"
                     android:layout_height="38dp"
                     android:layout_margin="2dp"
                     android:background="@drawable/button_states_naranja"
@@ -234,7 +234,7 @@
 
                 <Button
                     android:id="@+id/pregunta15"
-                    android:layout_width="112dp"
+                    android:layout_width="96dp"
                     android:layout_height="38dp"
                     android:layout_margin="2dp"
                     android:background="@drawable/button_states_amarillo"
@@ -250,7 +250,7 @@
 
                 <Button
                     android:id="@+id/pregunta16"
-                    android:layout_width="112dp"
+                    android:layout_width="96dp"
                     android:layout_height="38dp"
                     android:layout_margin="2dp"
                     android:background="@drawable/button_states_amarillo"
@@ -266,7 +266,7 @@
 
                 <Button
                     android:id="@+id/pregunta17"
-                    android:layout_width="112dp"
+                    android:layout_width="96dp"
                     android:layout_height="38dp"
                     android:layout_margin="2dp"
                     android:background="@drawable/button_states_amarillo"
@@ -282,7 +282,7 @@
 
                 <Button
                     android:id="@+id/pregunta26"
-                    android:layout_width="112dp"
+                    android:layout_width="96dp"
                     android:layout_height="38dp"
                     android:layout_margin="2dp"
                     android:background="@drawable/button_states_amarillo"
@@ -297,7 +297,7 @@
                     android:textSize="15sp" />
                 <Button
                     android:id="@+id/pregunta28"
-                    android:layout_width="112dp"
+                    android:layout_width="96dp"
                     android:layout_height="38dp"
                     android:layout_margin="2dp"
                     android:background="@drawable/button_states_amarillo"
@@ -345,7 +345,7 @@
 
                 <Button
                     android:id="@+id/pregunta1"
-                    android:layout_width="112dp"
+                    android:layout_width="96dp"
                     android:layout_height="38dp"
                     android:layout_margin="2dp"
                     android:background="@drawable/button_states_turquesa"
@@ -361,7 +361,7 @@
 
                 <Button
                     android:id="@+id/pregunta2"
-                    android:layout_width="112dp"
+                    android:layout_width="96dp"
                     android:layout_height="38dp"
                     android:layout_margin="2dp"
                     android:background="@drawable/button_states_turquesa"
@@ -377,7 +377,7 @@
 
                 <Button
                     android:id="@+id/pregunta9"
-                    android:layout_width="112dp"
+                    android:layout_width="96dp"
                     android:layout_height="38dp"
                     android:layout_margin="2dp"
                     android:background="@drawable/button_states_turquesa"
@@ -393,7 +393,7 @@
 
                 <Button
                     android:id="@+id/pregunta10"
-                    android:layout_width="112dp"
+                    android:layout_width="96dp"
                     android:layout_height="38dp"
                     android:layout_margin="2dp"
                     android:background="@drawable/button_states_turquesa"
@@ -434,7 +434,7 @@
 
                 <Button
                     android:id="@+id/pregunta22"
-                    android:layout_width="112dp"
+                    android:layout_width="96dp"
                     android:layout_height="38dp"
                     android:layout_margin="2dp"
                     android:background="@drawable/button_states_violeta"
@@ -450,7 +450,7 @@
 
                 <Button
                     android:id="@+id/pregunta23"
-                    android:layout_width="112dp"
+                    android:layout_width="96dp"
                     android:layout_height="38dp"
                     android:layout_margin="2dp"
                     android:background="@drawable/button_states_violeta"
@@ -466,7 +466,7 @@
 
                 <Button
                     android:id="@+id/pregunta18"
-                    android:layout_width="112dp"
+                    android:layout_width="96dp"
                     android:layout_height="38dp"
                     android:layout_margin="2dp"
                     android:background="@drawable/button_states_violeta"
@@ -482,7 +482,7 @@
 
                 <Button
                     android:id="@+id/pregunta19"
-                    android:layout_width="112dp"
+                    android:layout_width="96dp"
                     android:layout_height="38dp"
                     android:layout_margin="2dp"
                     android:background="@drawable/button_states_violeta"
@@ -498,7 +498,7 @@
 
                 <Button
                     android:id="@+id/pregunta24"
-                    android:layout_width="112dp"
+                    android:layout_width="96dp"
                     android:layout_height="38dp"
                     android:layout_margin="2dp"
                     android:background="@drawable/button_states_violeta"
@@ -514,7 +514,7 @@
 
                 <Button
                     android:id="@+id/pregunta25"
-                    android:layout_width="112dp"
+                    android:layout_width="96dp"
                     android:layout_height="38dp"
                     android:layout_margin="2dp"
                     android:background="@drawable/button_states_violeta"
@@ -555,7 +555,7 @@
 
                 <Button
                     android:id="@+id/pregunta7"
-                    android:layout_width="112dp"
+                    android:layout_width="96dp"
                     android:layout_height="38dp"
                     android:layout_margin="2dp"
                     android:background="@drawable/button_states_verde"
@@ -571,7 +571,7 @@
 
                 <Button
                     android:id="@+id/pregunta8"
-                    android:layout_width="112dp"
+                    android:layout_width="96dp"
                     android:layout_height="38dp"
                     android:layout_margin="2dp"
                     android:background="@drawable/button_states_verde"
@@ -587,7 +587,7 @@
 
                 <Button
                     android:id="@+id/pregunta20"
-                    android:layout_width="112dp"
+                    android:layout_width="96dp"
                     android:layout_height="38dp"
                     android:layout_margin="2dp"
                     android:background="@drawable/button_states_verde"
@@ -603,7 +603,7 @@
 
                 <Button
                     android:id="@+id/pregunta21"
-                    android:layout_width="112dp"
+                    android:layout_width="96dp"
                     android:layout_height="38dp"
                     android:layout_margin="2dp"
                     android:background="@drawable/button_states_verde"
@@ -619,7 +619,7 @@
 
                 <Button
                     android:id="@+id/pregunta27"
-                    android:layout_width="112dp"
+                    android:layout_width="96dp"
                     android:layout_height="38dp"
                     android:layout_margin="2dp"
                     android:background="@drawable/button_states_verde"
