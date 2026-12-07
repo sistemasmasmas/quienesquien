@@ -137,7 +137,7 @@ public final class TableroAleatorio {
     private TableroAleatorio() { }
 
     public static int getModo(Context c) {
-        return c.getSharedPreferences(Preferences.PREFS_NAME, 0).getInt(PREF, CLASICO);
+        return c.getSharedPreferences(Preferences.PREFS_NAME, 0).getInt(PREF, ALEATORIO);
     }
 
     public static void setModo(Context c, int m) {

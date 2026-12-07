@@ -34,7 +34,10 @@
             android:textSize="30sp"
             android:layout_gravity="center"
             android:gravity="center_horizontal"
-            android:padding="10dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="4dp"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp"
             android:text="@string/adivinaste"
             />
 
@@ -48,25 +51,35 @@
             android:textSize="22sp"
             android:visibility="gone" />
 
-        <TextView
-            android:id="@+id/tvEstadisticas"
+        <!-- Texto a la izquierda y cara a la derecha: en horizontal entra todo sin tapar el botón -->
+        <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:gravity="center_horizontal"
-            android:paddingLeft="15dp"
-            android:paddingRight="15dp"
-            android:textColor="@android:color/white"
-            android:textSize="17sp" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp">
 
-        <ImageView
-            android:id="@+id/personaje"
-            android:layout_width="100dp"
-            android:layout_height="100dp"
-            android:src="@drawable/personaje2"
-            android:layout_gravity="center"
-            android:background="@drawable/button_states_ficha_amarillo"
-            android:layout_margin="5dp"/>
+            <TextView
+                android:id="@+id/tvEstadisticas"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:maxWidth="340dp"
+                android:paddingLeft="8dp"
+                android:paddingRight="12dp"
+                android:textColor="@android:color/white"
+                android:textSize="16sp" />
+
+            <ImageView
+                android:id="@+id/personaje"
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:layout_margin="5dp"
+                android:background="@drawable/button_states_ficha_amarillo"
+                android:src="@drawable/personaje2" />
+        </LinearLayout>
 
         <Button
             android:id="@+id/btnContinuarVideo"
@@ -90,9 +103,9 @@
             android:text="@string/jugar_de_nuevo"
             android:textColor="@android:color/white"
             android:textSize="25sp"
-            android:layout_marginBottom="15dp"
+            android:layout_marginBottom="12dp"
             android:layout_gravity="center"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="6dp"
             />
 
 

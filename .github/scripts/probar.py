@@ -92,10 +92,6 @@ def main():
     if tocar(id_="btnOpciones"):
         time.sleep(2)
         captura("03_opciones")
-        # Tocar "Tablero" para pasarlo a Aleatorio (el diálogo no se ve con uiautomator: por coordenadas)
-        adb("shell", "input", "tap", "1294", "920")
-        time.sleep(1)
-        captura("03d_tablero_aleatorio")
         reabrir()
 
 
