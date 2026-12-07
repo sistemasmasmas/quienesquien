@@ -48,6 +48,29 @@ def centro(n):
     return (a + c) // 2, (b + d) // 2
 
 
+def bajar_fichas():
+    """En modo asistido: toca las fichas que hay que bajar (las únicas habilitadas)."""
+    lugares = {}
+    for n in nodos():
+        m = re.search(r":id/personaje_(\d+)_(frente|atras)$", n.get("resource-id", ""))
+        if m and n.get("enabled") == "true":
+            lugares[m.group(1)] = centro(n)
+    for x, y in lugares.values():
+        adb("shell", "input", "tap", str(x), str(y))
+        time.sleep(0.3)
+    pasos.append(f"🃏 bajé {len(lugares)} fichas")
+
+
+def habilitado(id_, cuando):
+    for n in nodos():
+        if n.get("resource-id", "") == f"{PKG}:id/{id_}":
+            ok = n.get("enabled") == "true"
+            pasos.append(("✅ " if ok else "❌ ") + f"{id_} {'habilitado' if ok else 'BLOQUEADO'} ({cuando})")
+            return ok
+    pasos.append(f"❓ no encontré {id_} ({cuando})")
+    return False
+
+
 def tocar(id_=None, texto=None, intentos=4):
     """Toca un elemento por resource-id o por texto/descripción. Devuelve True si lo encontró."""
     for _ in range(intentos):
@@ -187,6 +210,27 @@ def main():
         if tocar(id_="btnPreguntar", intentos=1):
             time.sleep(2)
             captura("15b_diario_preguntas")
+            # Hacer una pregunta, salir, volver a entrar y hacer otra: Preguntar tiene que seguir activo
+            if tocar(id_="pregunta1", intentos=2):
+                time.sleep(2)
+                tocar(id_="btnAceptar", intentos=2)
+                time.sleep(3)
+                bajar_fichas()
+                time.sleep(4)
+                habilitado("btnPreguntar", "diario tras 1ra pregunta")
+                reabrir()
+                if tocar(id_="tarjetaDiario"):
+                    time.sleep(7)
+                    if tocar(id_="btnPreguntar", intentos=2):
+                        time.sleep(2)
+                        tocar(id_="pregunta5", intentos=2) or tocar(id_="pregunta3", intentos=1)
+                        time.sleep(2)
+                        tocar(id_="btnAceptar", intentos=2)
+                        time.sleep(3)
+                        bajar_fichas()
+                        time.sleep(4)
+                        captura("15c_diario_retomado")
+                        habilitado("btnPreguntar", "diario retomado tras otra pregunta")
     reabrir()
     if tocar(id_="tarjeta2"):
         time.sleep(2)

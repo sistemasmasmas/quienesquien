@@ -201,6 +201,9 @@ public class Juego extends Activity {
         reconstruyendo = false;
         int cascada = 0;
         for (final int f : new java.util.ArrayList<>(listaDePersonajesATachar1)) {
+            // Cuentan como ya bajadas: si no, después de la próxima pregunta el juego se queda
+            // esperando fichas que ya estaban abajo (y el botón Preguntar queda gris)
+            if (f >= 1 && f <= 24 && !carasClickeadas1.contains(f)) carasClickeadas1.add(f);
             if (f < 1 || f > 24 || isBackVisible[f]) continue;
             isBackVisible[f] = true;
             new Handler().postDelayed(new Runnable() {
