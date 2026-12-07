@@ -274,7 +274,7 @@ public class Juego extends Activity {
         dificultad = MaquinaIA.getDificultad(this);
         //CARGO EL ESTADO PARA VER SI SE DAN VUELTA AUTOMATICAMENTE O MANUALMENTE
         // En el online las fichas se bajan siempre solas, así ninguno espera al otro
-        modoFichas = online ? ModoFichas.AUTOMATICO : ModoFichas.get(this);
+        modoFichas = (online || diario) ? ModoFichas.AUTOMATICO : ModoFichas.get(this);
         if (modoFichas < 0 || modoFichas > 2) modoFichas = ModoFichas.MANUAL;
         giroAutomatico = modoFichas == ModoFichas.AUTOMATICO;
         //CARGO EL ESTADO PARA VER QUIEN EMPIEZA
@@ -2068,8 +2068,6 @@ public class Juego extends Activity {
             String idNameFrente = "personaje_" + i + "_frente";
             imagenFrenteContrincante[i] = (ImageView) dialogTableroContrincante.findViewById(res.getIdentifier(idNameFrente, "id", getPackageName()));
             TableroPropio.poner(imagenFrenteContrincante[i], i);
-            com.sistemasmas.quienesquien.ColorTablero.aplicar(imagenFrenteContrincante[i]);
-            com.sistemasmas.quienesquien.ColorTablero.aplicar(dialogTableroContrincante.findViewById(res.getIdentifier("personaje_" + i + "_atras", "id", getPackageName())));
             //IMAGENES TRASERAS
             String idNameAtras = "personaje_" + i + "_atras";
             imagenAtrasContrincante[i] = (ImageView) dialogTableroContrincante.findViewById(res.getIdentifier(idNameAtras, "id", getPackageName()));

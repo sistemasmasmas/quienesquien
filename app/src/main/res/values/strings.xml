@@ -294,4 +294,7 @@ Cuesta %1$d monedas.</string>
     <string name="diario_compartir_gane">Lo adiviné en %1$d preguntas 🕵️</string>
     <string name="diario_compartir_perdi">Hoy no lo adiviné 😅</string>
     <string name="diario_compartir_invitacion">¿Vos en cuántas?</string>
+    <string name="diario_hecho_gane_largo">¡Lo adivinaste en %1$d preguntas!</string>
+    <string name="diario_hecho_perdi_largo">Hoy no lo adivinaste.</string>
+    <string name="diario_proximo">Ya jugaste el de hoy. El próximo personaje llega en %1$d h %2$d min.</string>
 </resources>

@@ -1123,7 +1123,6 @@ public class ModosDeJuego extends Activity {
             iv.setLayoutParams(lp);
             iv.setBackgroundResource(R.drawable.button_states_ficha_verde);
             iv.setPadding(margen, margen, margen, margen);
-            com.sistemasmas.quienesquien.ColorTablero.aplicar(iv);
             pjMenu[i] = todos.get(i);
             ponerCaraMenu(iv, pjMenu[i]);
             grid.addView(iv);
@@ -1261,7 +1260,7 @@ public class ModosDeJuego extends Activity {
                     soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
                 }
                 if (com.sistemasmas.quienesquien.Diario.jugado(ModosDeJuego.this, n)) {
-                    com.sistemasmas.quienesquien.Diario.compartir(ModosDeJuego.this, n);
+                    dialogDiarioHecho(n);
                     return;
                 }
                 Intent i = new Intent(ModosDeJuego.this, Juego.class);
@@ -1275,5 +1274,46 @@ public class ModosDeJuego extends Activity {
         tarjeta.setTranslationX(400f);
         tarjeta.setAlpha(0f);
         tarjeta.animate().translationX(0f).alpha(1f).setDuration(350).start();
+    }
+
+    // Ya jugaste hoy: tu resultado, cuánto falta para el próximo y compartir
+    private void dialogDiarioHecho(final int n) {
+        final Dialog d = new Dialog(ModosDeJuego.this, R.style.PauseDialog2);
+        d.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        d.getWindow().setFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
+        d.setCancelable(true);
+        d.setCanceledOnTouchOutside(true);
+        d.setContentView(R.layout.dialog_diario_hecho);
+        Display dm = getWindowManager().getDefaultDisplay();
+        d.getWindow().setLayout(dm.getWidth(), dm.getHeight());
+        aplicarFuente(d.findViewById(R.id.cajaDiario));
+        int r = com.sistemasmas.quienesquien.Diario.resultado(this, n);
+        ((TextView) d.findViewById(R.id.tvDiarioTitulo)).setText(getString(R.string.diario_titulo, n));
+        String[] lineas = com.sistemasmas.quienesquien.Diario.textoCompartir(this, n).split("\n");
+        ((TextView) d.findViewById(R.id.tvDiarioEmojis)).setText(lineas.length > 1 ? lineas[1] : "");
+        ((TextView) d.findViewById(R.id.tvDiarioResultado)).setText(
+                r < 100 ? getString(R.string.diario_hecho_gane_largo, r) : getString(R.string.diario_hecho_perdi_largo));
+        java.util.Calendar man = java.util.Calendar.getInstance();
+        man.add(java.util.Calendar.DAY_OF_YEAR, 1);
+        man.set(java.util.Calendar.HOUR_OF_DAY, 0);
+        man.set(java.util.Calendar.MINUTE, 0);
+        man.set(java.util.Calendar.SECOND, 0);
+        long min = Math.max(1, (man.getTimeInMillis() - System.currentTimeMillis()) / 60000);
+        ((TextView) d.findViewById(R.id.tvDiarioProximo)).setText(getString(R.string.diario_proximo, min / 60, min % 60));
+        d.findViewById(R.id.btnDiarioCompartir).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                d.dismiss();
+                com.sistemasmas.quienesquien.Diario.compartir(ModosDeJuego.this, n);
+            }
+        });
+        d.findViewById(R.id.btnDiarioCerrar).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                d.dismiss();
+            }
+        });
+        d.show();
     }
 }

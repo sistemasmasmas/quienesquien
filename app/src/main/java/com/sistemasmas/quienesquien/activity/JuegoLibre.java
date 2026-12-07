@@ -211,11 +211,9 @@ public class JuegoLibre extends Activity {
             String idNameFrenteB = "personaje_" + i + "_frenteB";
             imagenFrenteContrincante[i] = (ImageView) findViewById(res.getIdentifier(idNameFrenteB, "id", getPackageName()));
             TableroPropio.poner(imagenFrenteContrincante[i], i);
-            com.sistemasmas.quienesquien.ColorTablero.aplicar(imagenFrenteContrincante[i]);
             //IMAGENES TRASERAS
             String idNameAtrasB = "personaje_" + i + "_atrasB";
             imagenAtrasContrincante[i] = (ImageView) findViewById(res.getIdentifier(idNameAtrasB, "id", getPackageName()));
-            com.sistemasmas.quienesquien.ColorTablero.aplicar(imagenAtrasContrincante[i]);
 
         }
 

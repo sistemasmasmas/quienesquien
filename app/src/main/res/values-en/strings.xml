@@ -290,4 +290,7 @@ Costs %1$d coins.</string>
     <string name="diario_compartir_gane">I guessed it in %1$d questions 🕵️</string>
     <string name="diario_compartir_perdi">Didn\'t get it today 😅</string>
     <string name="diario_compartir_invitacion">How many did you need?</string>
+    <string name="diario_hecho_gane_largo">You guessed it in %1$d questions!</string>
+    <string name="diario_hecho_perdi_largo">You didn’t guess it today.</string>
+    <string name="diario_proximo">You already played today. Next character in %1$d h %2$d min.</string>
 </resources>

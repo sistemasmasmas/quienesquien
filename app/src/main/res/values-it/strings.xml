@@ -278,4 +278,7 @@ Costa %1$d monete.</string>
     <string name="diario_compartir_gane">L\'ho indovinato in %1$d domande 🕵️</string>
     <string name="diario_compartir_perdi">Oggi non l\'ho indovinato 😅</string>
     <string name="diario_compartir_invitacion">E tu in quante?</string>
+    <string name="diario_hecho_gane_largo">L’hai indovinato in %1$d domande!</string>
+    <string name="diario_hecho_perdi_largo">Oggi non l’hai indovinato.</string>
+    <string name="diario_proximo">Hai già giocato oggi. Il prossimo personaggio tra %1$d h %2$d min.</string>
 </resources>
