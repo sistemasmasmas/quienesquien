@@ -29,6 +29,7 @@ import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
 import android.widget.Button;
 import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.RadioButton;
@@ -221,9 +222,10 @@ public class ModosDeJuego extends Activity {
 
         btnOpciones.startAnimation(animAnticipateDesdeAbajo);
         btnMonedas.startAnimation(animAnticipateDesdeAbajo);
-        rgToggle.startAnimation(animAnticipateOvershoot);
         btnInfo.startAnimation(animAnticipateDesdeAbajo);
         btnAyuda.startAnimation(animAnticipateDesdeAbajo);
+
+        armarPantallaNueva();
 
         btnJugar.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -257,6 +259,7 @@ public class ModosDeJuego extends Activity {
 
         if(rbToogleA.isChecked()){
             tvModoJuego.setText(textoModoMaquina());
+                actualizarTarjetas();
             tvModoJuego.setTextColor(getResources().getColor(R.color.rosa));
             modo=1;
             /*btnJugar.setVisibility(View.VISIBLE);
@@ -281,6 +284,7 @@ public class ModosDeJuego extends Activity {
             @Override
             public void onClick(View view) {
                 tvModoJuego.setText(textoModoMaquina());
+                actualizarTarjetas();
                 tvModoJuego.setTextColor(getResources().getColor(R.color.rosa));
 
                 /*StyleableToast st = new StyleableToast
@@ -554,6 +558,7 @@ public class ModosDeJuego extends Activity {
                         }
                         if (modo == 1) {
                             tvModoJuego.setText(textoModoMaquina());
+                actualizarTarjetas();
                         }
                     }
                 });
@@ -566,6 +571,7 @@ public class ModosDeJuego extends Activity {
                         }
                         if (modo == 1) {
                             tvModoJuego.setText(textoModoMaquina());
+                actualizarTarjetas();
                         }
                     }
                 });
@@ -969,6 +975,10 @@ public class ModosDeJuego extends Activity {
 
     @Override
     protected void onResume() {
+        if (girarCara != null) {
+            manejadorCaras.removeCallbacks(girarCara);
+            manejadorCaras.postDelayed(girarCara, 1500);
+        }
         // TODO Auto-generated method stub
         //MUSICA
         super.onResume();
@@ -982,6 +992,7 @@ public class ModosDeJuego extends Activity {
 
     @Override
     protected void onPause() {
+        if (girarCara != null) manejadorCaras.removeCallbacks(girarCara);
         // TODO Auto-generated method stub
         //MUSICA
         super.onPause();
@@ -1036,5 +1047,101 @@ public class ModosDeJuego extends Activity {
             }
         });
         d.show();
+    }
+
+    // ===== PANTALLA PRINCIPAL NUEVA =====
+    private final android.os.Handler manejadorCaras = new android.os.Handler();
+    private final java.util.Random azar = new java.util.Random();
+    private ImageView[] carasMenu;
+    private int[] pjMenu;
+    private Runnable girarCara;
+
+    private void armarPantallaNueva() {
+        ((TextView) findViewById(R.id.tvTituloJuego)).setTypeface(type);
+        for (int n = 1; n <= 3; n++) {
+            int idT = getResources().getIdentifier("tituloTarjeta" + n, "id", getPackageName());
+            int idS = getResources().getIdentifier("subTarjeta" + n, "id", getPackageName());
+            ((TextView) findViewById(idT)).setTypeface(type);
+            ((TextView) findViewById(idS)).setTypeface(type);
+            final int m = n;
+            View tarjeta = findViewById(getResources().getIdentifier("tarjeta" + n, "id", getPackageName()));
+            tarjeta.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    modo = m;
+                    if (m == 1) rbToogleA.setChecked(true);
+                    else if (m == 2) rbToogleB.setChecked(true);
+                    else rbToogleC.setChecked(true);
+                    btnJugar.performClick();
+                }
+            });
+            tarjeta.setTranslationX(400f);
+            tarjeta.setAlpha(0f);
+            tarjeta.animate().translationX(0f).alpha(1f).setStartDelay(120L * n).setDuration(350)
+                    .setInterpolator(new android.view.animation.DecelerateInterpolator()).start();
+        }
+        actualizarTarjetas();
+
+        // Tablerito de 8 caras que se dan vuelta solas
+        android.widget.GridLayout grid = (android.widget.GridLayout) findViewById(R.id.gridCaras);
+        int lado = (int) (66 * getResources().getDisplayMetrics().density);
+        int margen = (int) (4 * getResources().getDisplayMetrics().density);
+        carasMenu = new ImageView[8];
+        pjMenu = new int[8];
+        java.util.List<Integer> todos = new java.util.ArrayList<>();
+        for (int i = 1; i <= com.sistemasmas.quienesquien.TableroAleatorio.TOTAL; i++) todos.add(i);
+        java.util.Collections.shuffle(todos, azar);
+        for (int i = 0; i < 8; i++) {
+            ImageView iv = new ImageView(this);
+            android.widget.GridLayout.LayoutParams lp = new android.widget.GridLayout.LayoutParams();
+            lp.width = lado;
+            lp.height = lado;
+            lp.setMargins(margen, margen, margen, margen);
+            iv.setLayoutParams(lp);
+            iv.setBackgroundResource(R.drawable.button_states_ficha_verde);
+            iv.setPadding(margen, margen, margen, margen);
+            pjMenu[i] = todos.get(i);
+            ponerCaraMenu(iv, pjMenu[i]);
+            grid.addView(iv);
+            carasMenu[i] = iv;
+        }
+        girarCara = new Runnable() {
+            @Override
+            public void run() {
+                final int i = azar.nextInt(8);
+                int nuevo;
+                boolean repetido;
+                do {
+                    nuevo = 1 + azar.nextInt(com.sistemasmas.quienesquien.TableroAleatorio.TOTAL);
+                    repetido = false;
+                    for (int k : pjMenu) if (k == nuevo) repetido = true;
+                } while (repetido);
+                final int elegido = nuevo;
+                final ImageView iv = carasMenu[i];
+                iv.animate().scaleX(0f).setDuration(160).withEndAction(new Runnable() {
+                    @Override
+                    public void run() {
+                        pjMenu[i] = elegido;
+                        ponerCaraMenu(iv, elegido);
+                        iv.animate().scaleX(1f).setDuration(160).start();
+                    }
+                }).start();
+                manejadorCaras.postDelayed(this, 1300);
+            }
+        };
+    }
+
+    private void ponerCaraMenu(ImageView iv, int pj) {
+        int res = getResources().getIdentifier(String.format(java.util.Locale.US, "pj_%03d", pj), "drawable", getPackageName());
+        if (res != 0) iv.setImageResource(res);
+    }
+
+    private void actualizarTarjetas() {
+        TextView sub = (TextView) findViewById(R.id.subTarjeta1);
+        if (sub == null) return;
+        String t = getString(R.string.dificultad) + ": " + MaquinaIA.nombre(this);
+        int largo = com.sistemasmas.quienesquien.Serie.getLargo(this);
+        if (largo > 1) t += "  ·  " + com.sistemasmas.quienesquien.Serie.nombre(this, largo);
+        sub.setText(t);
     }
 }

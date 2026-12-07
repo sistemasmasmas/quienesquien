@@ -221,4 +221,10 @@ Costs %1$d coins.</string>
     <string name="tablero_aleatorio">Random</string>
     <string name="tu_personaje">Your character:</string>
     <string name="toca_para_adivinar">Tap the character you think your rival has</string>
+    <string name="titulo_juego">Guess Who?</string>
+    <string name="tarjeta_maquina">Against the phone</string>
+    <string name="tarjeta_amigo">Against a friend</string>
+    <string name="tarjeta_amigo_sub">On this phone or online</string>
+    <string name="tarjeta_libre">Free play</string>
+    <string name="tarjeta_libre_sub">Play at your own pace</string>
 </resources>

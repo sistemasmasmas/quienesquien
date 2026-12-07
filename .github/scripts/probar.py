@@ -108,7 +108,7 @@ def main():
         captura("03c_editar_personaje")
         reabrir()
 
-    tocar(id_="btnJugar")
+    tocar(id_="tarjeta1")
     time.sleep(5)
     captura("04_elegir_personaje")
     tocar(id_="btnAceptar")

@@ -1,26 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Pantalla principal. La versión anterior está en el historial (commit 742b470). -->
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:orientation="vertical" android:layout_width="match_parent"
+    android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/fondo">
-
-
-
-    <TextView
-        android:id="@+id/tvModoJuego"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_centerHorizontal="true"
-        android:layout_centerVertical="true"
-        android:text="Juega contra la máquina!"
-        android:textSize="55sp"
-        android:textColor="@color/colorAccent"
-        android:gravity="center"
-        android:background="#ffffff"
-        />
-
-
 
     <RadioGroup
         android:id="@+id/rgToggle"
@@ -30,6 +13,7 @@
         android:checkedButton="@+id/rbToogleA"
         android:orientation="horizontal"
         android:gravity="center"
+        android:visibility="gone"
         android:layout_alignParentTop="true"
         android:layout_centerHorizontal="true"
         android:layout_marginTop="15dp">
@@ -89,121 +73,295 @@
 
     </RadioGroup>
 
-    <!--<com.google.android.gms.common.SignInButton
-        android:id="@+id/signInButton"
+    <!-- Ocultos: los usa la lógica de siempre (texto del modo y botón JUGAR) -->
+    <TextView
+        android:id="@+id/tvModoJuego"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_centerHorizontal="true"
-        android:layout_centerVertical="true" />
-
-    <ProgressBar
-        android:id="@+id/progressBar"
-        style="?android:attr/progressBarStyleLarge"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:indeterminate="true"
-        android:layout_below="@+id/tvModoJuego"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="17dp"
-        android:visibility="gone"
-        />-->
-
-    <ImageButton
-        android:id="@+id/btnMonedas"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_weight="1.5"
-        android:text="@string/opciones"
-        android:background="@drawable/button_states_naranja"
-        android:textSize="25sp"
-        android:src="@drawable/trofeo"
-        android:contentDescription="@string/estadisticas"
-        android:layout_marginRight="42dp"
-        android:layout_alignTop="@+id/btnJugar"
-        android:layout_toLeftOf="@+id/btnJugar"
-        android:layout_toStartOf="@+id/btnJugar"
-        android:layout_marginEnd="42dp"
-        android:padding="15dp"
-        />
+        android:visibility="gone" />
 
     <Button
         android:id="@+id/btnJugar"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:background="@drawable/button_states_verde"
-        android:text="JUGAR"
-        android:textColor="#ffffff"
-        android:textSize="30sp"
-        android:textAllCaps="false"
-        android:gravity="center"
-        android:paddingRight="25dp"
-        android:paddingLeft="25dp"
-        android:paddingTop="15dp"
-        android:paddingBottom="15dp"
-        android:layout_alignParentBottom="true"
-        android:layout_centerHorizontal="true"
-        android:layout_marginBottom="22dp" />
+        android:visibility="gone" />
 
-    <ImageButton
-        android:id="@+id/btnInfo"
+    <!-- Íconos, todos iguales, arriba a la derecha -->
+    <LinearLayout
+        android:id="@+id/filaIconos"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_weight="1.5"
-        android:text="@string/opciones"
-        android:background="@drawable/button_states_turquesa"
-        android:textSize="25sp"
-        android:src="@drawable/info"
-        android:padding="15dp"
-        android:layout_alignTop="@+id/btnAyuda"
-        android:layout_toRightOf="@+id/btnAyuda"
-        android:layout_toEndOf="@+id/btnAyuda"
-        android:layout_marginLeft="27dp"
-        android:layout_marginStart="27dp" />
+        android:layout_alignParentRight="true"
+        android:layout_alignParentTop="true"
+        android:layout_marginRight="16dp"
+        android:layout_marginTop="10dp"
+        android:orientation="horizontal">
 
-    <ImageButton
-        android:id="@+id/btnMiTablero"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:background="@drawable/button_states_verde"
-        android:contentDescription="@string/mi_tablero"
-        android:src="@drawable/mi_tablero_icono"
-        android:padding="15dp"
-        android:layout_alignTop="@+id/btnInfo"
-        android:layout_toRightOf="@+id/btnInfo"
-        android:layout_toEndOf="@+id/btnInfo"
-        android:layout_marginLeft="27dp"
-        android:layout_marginStart="27dp" />
+        <ImageButton
+            android:id="@+id/btnOpciones"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:layout_marginLeft="8dp"
+            android:background="@drawable/button_states_blanco"
+            android:contentDescription="@string/opciones"
+            android:padding="9dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_opciones" />
 
-    <ImageButton
-        android:id="@+id/btnOpciones"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_weight="1.5"
-        android:text="@string/opciones"
-        android:background="@drawable/button_states_amarillo"
-        android:textSize="25sp"
-        android:src="@drawable/settings"
-        android:padding="15dp"
-        android:layout_alignTop="@+id/btnMonedas"
-        android:layout_toLeftOf="@+id/btnMonedas"
-        android:layout_toStartOf="@+id/btnMonedas"
-        android:layout_marginRight="26dp"
-        android:layout_marginEnd="26dp" />
+        <ImageButton
+            android:id="@+id/btnMonedas"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:layout_marginLeft="8dp"
+            android:background="@drawable/button_states_blanco"
+            android:contentDescription="@string/estadisticas"
+            android:padding="9dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_logros" />
 
-    <ImageButton
-        android:id="@+id/btnAyuda"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_weight="1.5"
-        android:text="@string/opciones"
-        android:background="@drawable/button_states_rosa"
-        android:textSize="25sp"
-        android:src="@drawable/salvavidas_icono"
-        android:padding="15dp"
-        android:layout_marginLeft="29dp"
-        android:layout_marginStart="29dp"
-        android:layout_alignTop="@+id/btnJugar"
-        android:layout_toRightOf="@+id/btnJugar"
-        android:layout_toEndOf="@+id/btnJugar" />
+        <ImageButton
+            android:id="@+id/btnMiTablero"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:layout_marginLeft="8dp"
+            android:background="@drawable/button_states_blanco"
+            android:contentDescription="@string/mi_tablero"
+            android:padding="9dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_mi_tablero" />
 
+        <ImageButton
+            android:id="@+id/btnAyuda"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:layout_marginLeft="8dp"
+            android:background="@drawable/button_states_blanco"
+            android:contentDescription="@string/como_jugar"
+            android:padding="9dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_ayuda" />
+
+        <ImageButton
+            android:id="@+id/btnInfo"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:layout_marginLeft="8dp"
+            android:background="@drawable/button_states_blanco"
+            android:contentDescription="Info"
+            android:padding="9dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_info" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/filaIconos"
+        android:orientation="horizontal"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp"
+        android:paddingBottom="10dp">
+
+        <!-- Izquierda: el nombre del juego y un tablerito que se da vuelta solo -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvTituloJuego"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:text="@string/titulo_juego"
+                android:textColor="#E91E63"
+                android:textSize="46sp" />
+
+            <GridLayout
+                android:id="@+id/gridCaras"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:columnCount="4"
+                android:rowCount="2" />
+        </LinearLayout>
+
+        <!-- Derecha: los tres modos -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginLeft="18dp"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/tarjeta1"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/button_states_rosa"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="14dp"
+            android:paddingRight="18dp">
+
+            <ImageView
+                android:id="@+id/caraTarjeta1"
+                android:layout_width="58dp"
+                android:layout_height="58dp"
+                android:layout_marginRight="12dp"
+                android:background="@drawable/tarjeta_cara"
+                android:padding="2dp"
+                android:src="@drawable/pj_017" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tituloTarjeta1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/tarjeta_maquina"
+                    android:textColor="#FFFFFF"
+                    android:textSize="25sp" />
+
+                <TextView
+                    android:id="@+id/subTarjeta1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text=""
+                    android:textColor="#F2FFFFFF"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="▶"
+                android:textColor="#FFFFFF"
+                android:textSize="22sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/tarjeta2"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/button_states_amarillo"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="14dp"
+            android:paddingRight="18dp">
+
+            <ImageView
+                android:id="@+id/caraTarjeta2"
+                android:layout_width="58dp"
+                android:layout_height="58dp"
+                android:layout_marginRight="12dp"
+                android:background="@drawable/tarjeta_cara"
+                android:padding="2dp"
+                android:src="@drawable/pj_010" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tituloTarjeta2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/tarjeta_amigo"
+                    android:textColor="#FFFFFF"
+                    android:textSize="25sp" />
+
+                <TextView
+                    android:id="@+id/subTarjeta2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/tarjeta_amigo_sub"
+                    android:textColor="#F2FFFFFF"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="▶"
+                android:textColor="#FFFFFF"
+                android:textSize="22sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/tarjeta3"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/button_states_turquesa"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="14dp"
+            android:paddingRight="18dp">
+
+            <ImageView
+                android:id="@+id/caraTarjeta3"
+                android:layout_width="58dp"
+                android:layout_height="58dp"
+                android:layout_marginRight="12dp"
+                android:background="@drawable/tarjeta_cara"
+                android:padding="2dp"
+                android:src="@drawable/pj_049" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tituloTarjeta3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/tarjeta_libre"
+                    android:textColor="#FFFFFF"
+                    android:textSize="25sp" />
+
+                <TextView
+                    android:id="@+id/subTarjeta3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/tarjeta_libre_sub"
+                    android:textColor="#F2FFFFFF"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="▶"
+                android:textColor="#FFFFFF"
+                android:textSize="22sp" />
+        </LinearLayout>
+
+        </LinearLayout>
+    </LinearLayout>
 </RelativeLayout>
