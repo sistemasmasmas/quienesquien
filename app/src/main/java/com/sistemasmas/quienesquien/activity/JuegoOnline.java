@@ -135,6 +135,17 @@ public class JuegoOnline extends Activity {
         if (getIntent().getBooleanExtra(EXTRA_MUNDO, false)) {
             buscarEnElMundo();
         }
+        // Llegó desde un link de desafío: se une directo a la sala
+        String delLink = getIntent().getStringExtra(EXTRA_CODIGO);
+        if (delLink != null && delLink.length() == 4) {
+            etCodigo.setText(delLink);
+            btnUnirme.post(new Runnable() {
+                @Override
+                public void run() {
+                    btnUnirme.performClick();
+                }
+            });
+        }
 
         btnCompartir.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -142,7 +153,7 @@ public class JuegoOnline extends Activity {
                 if (codigoCreado == null) return;
                 Intent i = new Intent(Intent.ACTION_SEND);
                 i.setType("text/plain");
-                i.putExtra(Intent.EXTRA_TEXT, getString(R.string.online_mensaje_compartir, codigoCreado));
+                i.putExtra(Intent.EXTRA_TEXT, getString(R.string.online_mensaje_compartir, codigoCreado, com.sistemasmas.quienesquien.Enlaces.sala(codigoCreado)));
                 startActivity(Intent.createChooser(i, getString(R.string.online_compartir)));
             }
         });
@@ -168,6 +179,7 @@ public class JuegoOnline extends Activity {
     }
 
     public static final String EXTRA_MUNDO = "mundo";
+    public static final String EXTRA_CODIGO = "codigo";
     private final android.os.Handler reloj = new android.os.Handler();
 
     // Emparejar con cualquier persona que esté buscando partida

@@ -187,7 +187,7 @@ Costa %1$d monete.</string>
     <string name="online_no_existe">Non esiste una stanza con quel codice.</string>
     <string name="online_llena">Quella stanza sta già giocando.</string>
     <string name="online_pasale_codigo">Condividi questo codice con il tuo amico. La partita inizia quando entra.</string>
-    <string name="online_mensaje_compartir">Giochiamo a Faccia a Faccia! Vai su Online e inserisci il codice %1$s</string>
+    <string name="online_mensaje_compartir">Ti sfido a Faccia a Faccia! 🎯 Tocca il link per entrare nella mia partita: %2$s (oppure vai su Online e inserisci il codice %1$s)</string>
     <string name="online_esperando_personaje">In attesa che il rivale scelga il personaggio…</string>
     <string name="online_empezas_vos">Inizi tu! Fai la tua domanda.</string>
     <string name="online_empieza_rival">Inizia il rivale. Aspetta la sua domanda.</string>
@@ -350,4 +350,19 @@ Costa %1$d monete.</string>
     <string name="chip28">Frangia</string>
     <string name="subtitulo_juego">Indovina il personaggio misterioso</string>
     <string name="abandonar_pregunta">Vuoi abbandonare la partita?</string>
+    <string name="notif_canal">Personaggio del giorno</string>
+    <string name="notif_titulo">⭐ Personaggio del giorno #%1$d</string>
+    <string name="notif_texto">C\'è un nuovo personaggio! Riesci a indovinarlo con poche domande?</string>
+    <string name="notif_racha">La tua serie di %1$d giorni ti aspetta 🔥 C\'è un nuovo personaggio!</string>
+    <string name="notif_opcion">Avviso giornaliero</string>
+    <string name="compartir_tablero">📤 Condividi</string>
+    <string name="compartir_tablero_subiendo">Caricamento del tabellone…</string>
+    <string name="compartir_tablero_mensaje">Ho creato un tabellone di Faccia a Faccia con foto! 📸 Tocca il link per caricarlo e giocare: %1$s</string>
+    <string name="importar_titulo">Ti hanno condiviso un tabellone 📸</string>
+    <string name="importar_detalle">Va in Il mio tabellone e sostituisce le foto che hai lì.</string>
+    <string name="importar_si">Carica</string>
+    <string name="importar_cargando">Caricamento del tabellone…</string>
+    <string name="importar_listo">Fatto! Ora puoi giocare con questo tabellone contro il telefono</string>
+    <string name="importar_no_existe">Quel tabellone non esiste più</string>
+    <string name="no_texto_simple">Non ora</string>
 </resources>

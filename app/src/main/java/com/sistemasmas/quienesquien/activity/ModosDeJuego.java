@@ -707,6 +707,31 @@ public class ModosDeJuego extends Activity {
                         }
                     }
                 });
+        // Aviso diario del Personaje del día
+        final TextView tvNotif = (TextView) dialogOpciones.findViewById(R.id.tvNotif);
+        final Button btnNotif = (Button) dialogOpciones.findViewById(R.id.btnNotif);
+        tvNotif.setTypeface(type);
+        btnNotif.setTypeface(type);
+        final Runnable pintarNotif = new Runnable() {
+            @Override
+            public void run() {
+                boolean si = com.sistemasmas.quienesquien.Recordatorio.activado(ModosDeJuego.this);
+                btnNotif.setBackgroundResource(si ? R.drawable.button_states_verde : R.drawable.button_states_rosa);
+                btnNotif.setText(getString(si ? R.string.on : R.string.off));
+            }
+        };
+        pintarNotif.run();
+        btnNotif.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                com.sistemasmas.quienesquien.Recordatorio.setActivado(ModosDeJuego.this,
+                        !com.sistemasmas.quienesquien.Recordatorio.activado(ModosDeJuego.this));
+                pintarNotif.run();
+                if (sonidos != EstadoSonido.SOUND_OFF) {
+                    soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                }
+            }
+        });
         // Sacar las opciones ocultas para que no queden huecos en la grilla
         android.view.ViewGroup grillaOp = (android.view.ViewGroup) dialogOpciones.findViewById(R.id.gridOpciones);
         for (int k = grillaOp.getChildCount() - 1; k >= 0; k--) {
@@ -997,6 +1022,11 @@ public class ModosDeJuego extends Activity {
         // TODO Auto-generated method stub
         //MUSICA
         super.onResume();
+        com.sistemasmas.quienesquien.Recordatorio.programar(this);
+        // Después del primer Personaje del día se pide permiso para avisar; si no, quizás la reseña
+        if (!com.sistemasmas.quienesquien.Recordatorio.pedirPermiso(this, false)) {
+            com.sistemasmas.quienesquien.Resena.pedirSiCorresponde(this);
+        }
         if(reproduciendo==0){
             Intent i = new Intent(this, AudioService.class);
             i.putExtra("action", AudioService.START);

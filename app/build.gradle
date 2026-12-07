@@ -52,6 +52,8 @@ dependencies {
     implementation 'androidx.appcompat:appcompat:1.7.0'
     implementation 'androidx.core:core:1.13.1'
     implementation 'androidx.exifinterface:exifinterface:1.3.7'
+    // Pedir reseña de Play sin salir del juego
+    implementation 'com.google.android.play:review:2.0.2'
     // Modo online
     implementation platform('com.google.firebase:firebase-bom:33.7.0')
     implementation 'com.google.firebase:firebase-database'

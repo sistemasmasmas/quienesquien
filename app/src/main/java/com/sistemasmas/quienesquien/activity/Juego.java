@@ -345,6 +345,7 @@ public class Juego extends Activity {
         // Tablero clásico o 24 personajes sorteados (en el online la semilla la elige quien crea la sala)
         TableroAleatorio.preparar(online ? getIntent().getLongExtra(EXTRA_TABLERO, -1)
                 : diario ? com.sistemasmas.quienesquien.Diario.semillaTablero(numeroDiario)
+                : TableroPropio.activo() ? -1 // con "Mi tablero" activado se juega con tus fotos
                 : TableroAleatorio.nuevaSemilla(this));
         personajeService = new PersonajeServiceImpl();
         personajeContrincanteService = new PersonajeContrincanteServiceImpl();
@@ -2256,6 +2257,7 @@ public class Juego extends Activity {
 
         //ESTADISTICAS: SE GUARDA UNA SOLA VEZ POR PARTIDA
         boolean gano = resultado != 2;
+        if (gano && !partidaRegistrada) com.sistemasmas.quienesquien.Resena.victoria(this);
         TextView tvEstadisticas = (TextView) dialogResultado.findViewById(R.id.tvEstadisticas);
         TextView tvRecord = (TextView) dialogResultado.findViewById(R.id.tvRecord);
         Estadisticas est;

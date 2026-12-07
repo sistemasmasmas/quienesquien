@@ -304,6 +304,52 @@
                         />
             </LinearLayout>
 
+            <LinearLayout android:id="@+id/relativeNotif"
+                android:layout_width="290dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp"
+                android:background="@drawable/caja_dato"
+                android:gravity="center_vertical"
+                android:minWidth="280dp"
+                android:orientation="horizontal"
+                android:paddingLeft="10dp"
+                android:paddingRight="8dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="8dp"
+                    android:text="🔔"
+                    android:textSize="22sp" />
+
+                <TextView
+                    android:id="@+id/tvNotif"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/notif_opcion"
+                    android:textColor="#333333"
+                    android:textSize="17sp" />
+
+                <Button
+                        android:minHeight="0dp"
+                        android:paddingTop="4dp"
+                        android:paddingBottom="6dp"
+                        android:paddingLeft="16dp"
+                        android:paddingRight="16dp"
+                        android:id="@+id/btnNotif"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/button_states_verde"
+                        android:text="@string/on"
+                        android:textColor="@android:color/white"
+                        android:textSize="18sp"
+                        android:layout_gravity="end"
+                        />
+            </LinearLayout>
+
         </GridLayout>
     </LinearLayout>
 

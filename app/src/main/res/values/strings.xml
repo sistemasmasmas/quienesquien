@@ -203,7 +203,7 @@ Cuesta %1$d monedas.</string>
     <string name="online_no_existe">No existe una sala con ese código.</string>
     <string name="online_llena">Esa sala ya está jugando.</string>
     <string name="online_pasale_codigo">Pasale este código a tu amigo. La partida empieza cuando entre.</string>
-    <string name="online_mensaje_compartir">¡Juguemos a Cara a Cara! Entrá a Online y poné el código %1$s</string>
+    <string name="online_mensaje_compartir">¡Te desafío a Cara a Cara! 🎯 Tocá el link para entrar a mi partida: %2$s (o entrá a Online y poné el código %1$s)</string>
     <string name="online_esperando_personaje">Esperando que tu rival elija su personaje…</string>
     <string name="online_empezas_vos">¡Empezás vos! Hacé tu pregunta.</string>
     <string name="online_empieza_rival">Empieza tu rival. Esperá su pregunta.</string>
@@ -366,4 +366,19 @@ Cuesta %1$d monedas.</string>
     <string name="chip28">Flequillo</string>
     <string name="subtitulo_juego">Adiviná quién es el personaje</string>
     <string name="abandonar_pregunta">¿Querés abandonar la partida?</string>
+    <string name="notif_canal">Personaje del día</string>
+    <string name="notif_titulo">⭐ Personaje del día #%1$d</string>
+    <string name="notif_texto">¡Hay personaje nuevo! ¿Lo adivinás en pocas preguntas?</string>
+    <string name="notif_racha">Tu racha de %1$d días te espera 🔥 ¡Hay personaje nuevo!</string>
+    <string name="notif_opcion">Aviso diario</string>
+    <string name="compartir_tablero">📤 Compartir</string>
+    <string name="compartir_tablero_subiendo">Subiendo tu tablero…</string>
+    <string name="compartir_tablero_mensaje">¡Armé un tablero de Cara a Cara con fotos! 📸 Tocá el link para cargarlo y jugar: %1$s</string>
+    <string name="importar_titulo">Te compartieron un tablero 📸</string>
+    <string name="importar_detalle">Se carga en Mi tablero y reemplaza las fotos que tengas ahí.</string>
+    <string name="importar_si">Cargar</string>
+    <string name="importar_cargando">Cargando el tablero…</string>
+    <string name="importar_listo">¡Listo! Ya podés jugar con este tablero contra la máquina</string>
+    <string name="importar_no_existe">Ese tablero ya no existe</string>
+    <string name="no_texto_simple">Ahora no</string>
 </resources>

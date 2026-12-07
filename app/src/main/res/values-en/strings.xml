@@ -199,7 +199,7 @@ Costs %1$d coins.</string>
     <string name="online_no_existe">There is no room with that code.</string>
     <string name="online_llena">That room is already playing.</string>
     <string name="online_pasale_codigo">Share this code with your friend. The game starts when they join.</string>
-    <string name="online_mensaje_compartir">Let\'s play Face to Face! Go to Online and enter code %1$s</string>
+    <string name="online_mensaje_compartir">I challenge you to Face to Face! 🎯 Tap the link to join my game: %2$s (or go to Online and enter code %1$s)</string>
     <string name="online_esperando_personaje">Waiting for your rival to pick a character…</string>
     <string name="online_empezas_vos">You start! Ask your question.</string>
     <string name="online_empieza_rival">Your rival starts. Wait for their question.</string>
@@ -362,4 +362,19 @@ Costs %1$d coins.</string>
     <string name="chip28">Bangs</string>
     <string name="subtitulo_juego">Guess the mystery character</string>
     <string name="abandonar_pregunta">Do you want to leave the game?</string>
+    <string name="notif_canal">Daily character</string>
+    <string name="notif_titulo">⭐ Daily character #%1$d</string>
+    <string name="notif_texto">New character is up! Can you guess it in a few questions?</string>
+    <string name="notif_racha">Your %1$d-day streak is waiting 🔥 New character is up!</string>
+    <string name="notif_opcion">Daily reminder</string>
+    <string name="compartir_tablero">📤 Share</string>
+    <string name="compartir_tablero_subiendo">Uploading your board…</string>
+    <string name="compartir_tablero_mensaje">I made a Face to Face board with photos! 📸 Tap the link to load it and play: %1$s</string>
+    <string name="importar_titulo">Someone shared a board with you 📸</string>
+    <string name="importar_detalle">It goes into My board and replaces the photos you have there.</string>
+    <string name="importar_si">Load</string>
+    <string name="importar_cargando">Loading the board…</string>
+    <string name="importar_listo">Done! You can now play with this board against the phone</string>
+    <string name="importar_no_existe">That board doesn\'t exist anymore</string>
+    <string name="no_texto_simple">Not now</string>
 </resources>

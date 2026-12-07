@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cara a Cara</title>
+<meta property="og:title" content="Cara a Cara 🎯">
+<meta property="og:description" content="Adiviná el personaje del otro con preguntas de sí o no. Contra la máquina, online o con fotos de tu familia.">
+<meta property="og:image" content="https://sistemasmasmas.github.io/quienesquien/icono.png">
+<link rel="icon" href="icono.png">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+       font-family:"Comic Sans MS","Chalkboard SE","Segoe Print",system-ui,sans-serif;
+       background:#FFF6E5;color:#333;text-align:center;padding:24px}
+  .caja{max-width:420px;width:100%}
+  img{width:132px;height:132px;border-radius:30px;box-shadow:0 6px 0 #F3C6CF}
+  h1{color:#E91E63;font-size:44px;margin:18px 0 6px}
+  p{font-size:19px;line-height:1.4;margin:8px 0 22px}
+  a.boton{display:block;margin:12px 0;padding:16px;border-radius:40px;font-size:22px;color:#fff;
+          text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.15)}
+  .abrir{background:#2ECC71}
+  .bajar{background:#FF5470}
+  .chico{font-size:15px;color:#777}
+</style>
+</head>
+<body>
+<div class="caja">
+  <img src="icono.png" alt="">
+  <h1>Cara a Cara</h1>
+  <p id="texto"></p>
+  <a class="boton abrir" id="abrir" href="#"></a>
+  <a class="boton bajar" id="bajar" href="https://play.google.com/store/apps/details?id=com.sistemasmas.caraacara"></a>
+  <p class="chico" id="nota"></p>
+</div>
+<script>
+(function () {
+  var PAQ = "com.sistemasmas.caraacara";
+  var PLAY = "https://play.google.com/store/apps/details?id=" + PAQ;
+  var q = new URLSearchParams(location.search);
+  var s = (q.get("s") || "").replace(/[^0-9]/g, "").slice(0, 4);
+  var t = (q.get("t") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
+  var lang = (navigator.language || "es").slice(0, 2);
+  var L = {
+    es: {sala: "¡Te desafiaron a una partida! 🎯", tab: "Te compartieron un tablero con fotos 📸",
+         app: "Adiviná el personaje del otro con preguntas de sí o no.", abrir: "Abrir en el juego",
+         bajar: "Bajar de Google Play", nota: "Si ya lo tenés instalado, tocá \"Abrir en el juego\".",
+         cod: "Código de la partida: "},
+    en: {sala: "You've been challenged! 🎯", tab: "Someone shared a photo board with you 📸",
+         app: "Guess the other player's character with yes/no questions.", abrir: "Open in the game",
+         bajar: "Get it on Google Play", nota: "If you already have it, tap \"Open in the game\".",
+         cod: "Game code: "},
+    it: {sala: "Ti hanno sfidato! 🎯", tab: "Ti hanno condiviso un tabellone con foto 📸",
+         app: "Indovina il personaggio dell'altro con domande sì o no.", abrir: "Apri nel gioco",
+         bajar: "Scarica da Google Play", nota: "Se ce l'hai già, tocca \"Apri nel gioco\".",
+         cod: "Codice della partita: "}
+  }[lang] || null;
+  L = L || {sala: "¡Te desafiaron a una partida! 🎯", tab: "Te compartieron un tablero con fotos 📸",
+            app: "Adiviná el personaje del otro con preguntas de sí o no.", abrir: "Abrir en el juego",
+            bajar: "Bajar de Google Play", nota: "", cod: "Código: "};
+  var consulta = s ? "?s=" + s : t ? "?t=" + t : "";
+  document.getElementById("texto").textContent = s ? L.sala : t ? L.tab : L.app;
+  document.getElementById("abrir").textContent = L.abrir;
+  document.getElementById("bajar").textContent = L.bajar;
+  document.getElementById("nota").textContent = L.nota + (s ? "  " + L.cod + s : "");
+  var android = /android/i.test(navigator.userAgent);
+  var link = android
+    ? "intent://abrir" + consulta + "#Intent;scheme=caraacara;package=" + PAQ +
+      ";S.browser_fallback_url=" + encodeURIComponent(PLAY) + ";end"
+    : "caraacara://abrir" + consulta;
+  var abrir = document.getElementById("abrir");
+  abrir.href = link;
+  if (!android) abrir.style.display = "none";
+  // En Android intenta abrir el juego solo (si no está instalado, Chrome lleva a Play)
+  if (android && consulta) setTimeout(function () { location.href = link; }, 300);
+})();
+</script>
+</body>
+</html>

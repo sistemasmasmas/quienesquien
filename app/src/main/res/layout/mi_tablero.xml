@@ -47,6 +47,21 @@
             android:textSize="18sp" />
 
         <Button
+            android:id="@+id/btnCompartirTablero"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginRight="8dp"
+            android:background="@drawable/button_states_turquesa"
+            android:minHeight="0dp"
+            android:paddingBottom="8dp"
+            android:paddingLeft="18dp"
+            android:paddingRight="18dp"
+            android:paddingTop="6dp"
+            android:text="@string/compartir_tablero"
+            android:textColor="@android:color/white"
+            android:textSize="18sp" />
+
+        <Button
             android:id="@+id/btnUsarTablero"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

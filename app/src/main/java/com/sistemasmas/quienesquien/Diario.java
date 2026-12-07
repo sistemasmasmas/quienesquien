@@ -91,7 +91,8 @@ public final class Diario {
         sb.append(gano ? "🎯" : "❌").append("\n");
         sb.append(gano ? c.getString(R.string.diario_compartir_gane, preguntas)
                 : c.getString(R.string.diario_compartir_perdi)).append("\n");
-        sb.append(c.getString(R.string.diario_compartir_invitacion));
+        sb.append(c.getString(R.string.diario_compartir_invitacion)).append("\n");
+        sb.append(Enlaces.app());
         return sb.toString();
     }
 

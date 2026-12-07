@@ -33,6 +33,7 @@ import java.util.List;
 public class MiTablero extends Activity {
 
     private static final int PEDIR_FOTO = 501;
+    public static final String EXTRA_IMPORTAR = "importar";
 
     private Typeface type;
     private final ImageView[] fichas = new ImageView[25];
@@ -114,8 +115,85 @@ public class MiTablero extends Activity {
             }
         });
 
+        final Button btnCompartir = (Button) findViewById(R.id.btnCompartirTablero);
+        btnCompartir.setTypeface(type);
+        btnCompartir.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                compartirTablero(btnCompartir);
+            }
+        });
+
         armarGrilla();
         pintarBotonUsar();
+
+        String importar = getIntent().getStringExtra(EXTRA_IMPORTAR);
+        if (importar != null) ofrecerImportar(importar);
+    }
+
+    // ---------- Compartir / cargar un tablero por link ----------
+
+    private void compartirTablero(final Button b) {
+        if (TableroPropio.cantidadFotos() == 0) {
+            Toast.makeText(this, getString(R.string.tablero_sin_fotos), Toast.LENGTH_LONG).show();
+            return;
+        }
+        b.setEnabled(false);
+        b.setAlpha(0.5f);
+        Toast.makeText(this, getString(R.string.compartir_tablero_subiendo), Toast.LENGTH_SHORT).show();
+        com.sistemasmas.quienesquien.TableroCompartido.subir(this, getString(R.string.online_sin_conexion),
+                new com.sistemasmas.quienesquien.TableroCompartido.Listo() {
+                    @Override
+                    public void ok(String codigo) {
+                        b.setEnabled(true);
+                        b.setAlpha(1f);
+                        Intent i = new Intent(Intent.ACTION_SEND);
+                        i.setType("text/plain");
+                        i.putExtra(Intent.EXTRA_TEXT, getString(R.string.compartir_tablero_mensaje,
+                                com.sistemasmas.quienesquien.Enlaces.tablero(codigo)));
+                        startActivity(Intent.createChooser(i, getString(R.string.compartir_tablero)));
+                    }
+
+                    @Override
+                    public void error(String mensaje) {
+                        b.setEnabled(true);
+                        b.setAlpha(1f);
+                        if (!mensaje.isEmpty()) Toast.makeText(MiTablero.this, mensaje, Toast.LENGTH_LONG).show();
+                    }
+                });
+    }
+
+    private void ofrecerImportar(final String codigo) {
+        new android.app.AlertDialog.Builder(this)
+                .setTitle(getString(R.string.importar_titulo))
+                .setMessage(getString(R.string.importar_detalle))
+                .setPositiveButton(getString(R.string.importar_si), new android.content.DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(android.content.DialogInterface d, int w) {
+                        importar(codigo);
+                    }
+                })
+                .setNegativeButton(getString(R.string.no_texto_simple), null)
+                .show();
+    }
+
+    private void importar(String codigo) {
+        Toast.makeText(this, getString(R.string.importar_cargando), Toast.LENGTH_SHORT).show();
+        com.sistemasmas.quienesquien.TableroCompartido.cargar(this, codigo, getString(R.string.importar_no_existe),
+                getString(R.string.online_sin_conexion), new com.sistemasmas.quienesquien.TableroCompartido.Listo() {
+                    @Override
+                    public void ok(String c) {
+                        if (isFinishing()) return;
+                        pintarBotonUsar();
+                        refrescarFichas();
+                        Toast.makeText(MiTablero.this, getString(R.string.importar_listo), Toast.LENGTH_LONG).show();
+                    }
+
+                    @Override
+                    public void error(String mensaje) {
+                        if (!isFinishing()) Toast.makeText(MiTablero.this, mensaje, Toast.LENGTH_LONG).show();
+                    }
+                });
     }
 
     private int dp(float v) {
