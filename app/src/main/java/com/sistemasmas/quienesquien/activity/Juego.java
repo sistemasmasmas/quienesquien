@@ -249,7 +249,7 @@ public class Juego extends Activity {
     private int monedasGanadas = 0;
     private boolean usoSalvavidas = false;
     private boolean misionRegistrada = false;
-    private int sonidoError;
+    private int sonidoError, sonidoMoneda, monedasMisiones = 0;
     private int erroresRespuesta = 0;
     private List<Logros.Logro> logrosNuevos = new ArrayList<Logros.Logro>();
 
@@ -308,6 +308,7 @@ public class Juego extends Activity {
         sonidoGanar = soundPool.load(getBaseContext(), R.raw.ganar, 1);
         sonidoPerder = soundPool.load(getBaseContext(), R.raw.perder, 1);
         sonidoError = soundPool.load(getBaseContext(), R.raw.error_respuesta, 1);
+        sonidoMoneda = soundPool.load(getBaseContext(), R.raw.moneda, 1);
         serie = (online || diario) ? new Serie(1, 0, 0) : Serie.desde(this, getIntent());
         mostrarMarcadorSerie();
         if (online || diario) {
@@ -2247,6 +2248,7 @@ public class Juego extends Activity {
                             : diario ? com.sistemasmas.quienesquien.Misiones.DIARIO
                             : com.sistemasmas.quienesquien.Misiones.MAQUINA,
                     gano, dificultad, usoSalvavidas, preguntasHechas, clasico());
+            monedasMisiones = com.sistemasmas.quienesquien.Misiones.ultimoPremio;
         }
         if (serie != null && serie.esSerie()) {
             if (!serieRegistrada) {
@@ -2421,6 +2423,17 @@ public class Juego extends Activity {
         });
 
         dialogResultado.show();
+        final int totalMonedas = monedasGanadas + monedasMisiones;
+        if (totalMonedas > 0) {
+            monedasMisiones = 0;
+            final Dialog dr = dialogResultado;
+            new Handler().postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    if (!isFinishing()) lluviaDeMonedas(dr, totalMonedas);
+                }
+            }, 700);
+        }
 
 
     }
@@ -2602,6 +2615,46 @@ public class Juego extends Activity {
 
     // Pasa al personaje anterior (-1) o siguiente (+1) en la pantalla de elegir personaje
     private TextView tvNombreElegido;
+
+    // "+N 🪙" que sube y se desvanece, con sonido de moneda
+    private void lluviaDeMonedas(Dialog d, int cantidad) {
+        if (d == null || !d.isShowing()) return;
+        android.widget.FrameLayout raiz = (android.widget.FrameLayout) d.findViewById(android.R.id.content);
+        if (raiz == null) return;
+        float den = getResources().getDisplayMetrics().density;
+        TextView t = new TextView(this);
+        t.setText("+" + cantidad + " 🪙");
+        t.setTypeface(type);
+        t.setTextSize(40);
+        t.setTextColor(0xFFFFC107);
+        t.setShadowLayer(6 * den, 0, 2 * den, 0xAA000000);
+        raiz.addView(t, new android.widget.FrameLayout.LayoutParams(
+                android.widget.FrameLayout.LayoutParams.WRAP_CONTENT, android.widget.FrameLayout.LayoutParams.WRAP_CONTENT,
+                android.view.Gravity.CENTER));
+        t.setScaleX(0.3f);
+        t.setScaleY(0.3f);
+        t.animate().scaleX(1.2f).scaleY(1.2f).setDuration(250)
+                .setInterpolator(new android.view.animation.OvershootInterpolator()).withEndAction(new Runnable() {
+                    @Override
+                    public void run() {
+                        t.animate().translationY(-140 * den).alpha(0f).scaleX(0.9f).scaleY(0.9f)
+                                .setStartDelay(500).setDuration(900).start();
+                    }
+                }).start();
+        if (sonidos != EstadoSonido.SOUND_OFF) {
+            soundPool.play(sonidoMoneda, 1, 1, 2, 0, 1);
+            final int veces = Math.min(3, 1 + cantidad / 15);
+            for (int k = 1; k < veces; k++) {
+                final float tono = 1f + 0.08f * k;
+                new Handler().postDelayed(new Runnable() {
+                    @Override
+                    public void run() {
+                        soundPool.play(sonidoMoneda, 0.8f, 0.8f, 2, 0, tono);
+                    }
+                }, 140L * k);
+            }
+        }
+    }
 
     private void aplicarFuenteDialogo(View v) {
         if (v instanceof TextView) {

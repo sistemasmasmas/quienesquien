@@ -75,8 +75,8 @@
     <string name="est_mejor_racha">Serie migliore</string>
     <string name="est_menos_preguntas">Meno domande</string>
     <string name="est_mejor_tiempo">Tempo migliore</string>
-    <string name="est_racha_resultado">Serie: %1$d  ·  Migliore: %2$d</string>
-    <string name="est_preguntas_resultado">Indovinato in %1$d domande</string>
+    <string name="est_racha_resultado">🏆 Vittorie di fila: %1$d  ·  Migliore: %2$d</string>
+    <string name="est_preguntas_resultado">🕵️ Indovinato in %1$d domande</string>
     <string name="nuevo_record">NUOVO RECORD!</string>
     <string name="reiniciar_confirmar">Tocca di nuovo per cancellare tutto</string>
     <string name="reiniciado">Statistiche cancellate</string>
@@ -125,7 +125,7 @@ Costa %1$d monete.</string>
     <string name="salvavidas_usado">Salvagente! Abbassati %1$d personaggi. Ti restano %2$d monete</string>
     <string name="salvavidas_no_ahora">Il salvagente si usa nel tuo turno, prima di chiedere o indovinare</string>
     <string name="salvavidas_no_hace_falta">Non serve! Resta solo il tuo avversario</string>
-    <string name="monedas_ganadas">+%1$d monete (ne hai %2$d)</string>
+    <string name="monedas_ganadas">🪙 +%1$d monete (ne hai %2$d)</string>
     <string name="historial_salvavidas">Salvagente: abbassati %1$d</string>
     <string name="est_monedas">Monete</string>
     <string name="logros">🏅 Trofei</string>

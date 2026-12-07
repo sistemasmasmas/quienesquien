@@ -87,8 +87,8 @@
     <string name="est_mejor_racha">Best streak</string>
     <string name="est_menos_preguntas">Fewest questions</string>
     <string name="est_mejor_tiempo">Best time</string>
-    <string name="est_racha_resultado">Streak: %1$d  ·  Best: %2$d</string>
-    <string name="est_preguntas_resultado">You guessed it in %1$d questions</string>
+    <string name="est_racha_resultado">🏆 Wins in a row: %1$d  ·  Best: %2$d</string>
+    <string name="est_preguntas_resultado">🕵️ You guessed it in %1$d questions</string>
     <string name="nuevo_record">NEW RECORD!</string>
     <string name="reiniciar_confirmar">Tap again to erase everything</string>
     <string name="reiniciado">Statistics erased</string>
@@ -137,7 +137,7 @@ Costs %1$d coins.</string>
     <string name="salvavidas_usado">Lifeline! %1$d characters flipped down. %2$d coins left</string>
     <string name="salvavidas_no_ahora">Use the lifeline on your turn, before asking or guessing</string>
     <string name="salvavidas_no_hace_falta">No need! Only your opponent is left</string>
-    <string name="monedas_ganadas">+%1$d coins (you have %2$d)</string>
+    <string name="monedas_ganadas">🪙 +%1$d coins (you have %2$d)</string>
     <string name="historial_salvavidas">Lifeline: flipped %1$d</string>
     <string name="est_monedas">Coins</string>
     <string name="logros">🏅 Achievements</string>

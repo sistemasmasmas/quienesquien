@@ -92,8 +92,8 @@
     <string name="est_mejor_racha">Mejor racha</string>
     <string name="est_menos_preguntas">Menos preguntas</string>
     <string name="est_mejor_tiempo">Mejor tiempo</string>
-    <string name="est_racha_resultado">Racha: %1$d  ·  Mejor: %2$d</string>
-    <string name="est_preguntas_resultado">Lo adivinaste en %1$d preguntas</string>
+    <string name="est_racha_resultado">🏆 Victorias seguidas: %1$d  ·  Mejor: %2$d</string>
+    <string name="est_preguntas_resultado">🕵️ Lo adivinaste en %1$d preguntas</string>
     <string name="nuevo_record">¡NUEVO RÉCORD!</string>
     <string name="reiniciar_confirmar">Tocá de nuevo para borrar todo</string>
     <string name="reiniciado">Estadísticas borradas</string>
@@ -142,7 +142,7 @@ Cuesta %1$d monedas.</string>
     <string name="salvavidas_usado">¡Salvavidas! Bajaron %1$d personajes. Te quedan %2$d monedas</string>
     <string name="salvavidas_no_ahora">El salvavidas se usa en tu turno, antes de preguntar o adivinar</string>
     <string name="salvavidas_no_hace_falta">¡Ya no hace falta! Solo te queda tu rival</string>
-    <string name="monedas_ganadas">+%1$d monedas (tenés %2$d)</string>
+    <string name="monedas_ganadas">🪙 +%1$d monedas (tenés %2$d)</string>
     <string name="historial_salvavidas">Salvavidas: bajó %1$d</string>
     <string name="est_monedas">Monedas</string>
     <string name="logros">🏅 Logros</string>

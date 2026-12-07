@@ -73,9 +73,13 @@ public final class Misiones {
      * Anota una partida terminada. Devuelve un texto con lo que se ganó (racha y misiones),
      * o vacío si no hubo nada nuevo.
      */
+    /** Monedas que dio la última partida registrada (racha + misiones). */
+    public static int ultimoPremio = 0;
+
     public static String registrarPartida(Context c, int tipo, boolean gano, int dificultad,
                                           boolean usoSalvavidas, int preguntas, boolean clasico) {
         StringBuilder aviso = new StringBuilder();
+        ultimoPremio = 0;
         SharedPreferences.Editor e = p(c).edit();
         int hoy = Diario.numeroDeHoy();
 
@@ -85,6 +89,7 @@ public final class Misiones {
             int premio = premioRacha(r);
             e.putInt("racha", r).putInt("ultimoDia", hoy).putInt("mejorRacha", Math.max(r, mejorRacha(c)));
             Monedas.sumar(c, premio);
+            ultimoPremio += premio;
             aviso.append(c.getString(R.string.racha_aviso, r, premio));
         }
 
@@ -108,6 +113,7 @@ public final class Misiones {
             e.putInt(k, antes + 1);
             if (antes + 1 >= META[id]) {
                 Monedas.sumar(c, PREMIO[id]);
+                ultimoPremio += PREMIO[id];
                 if (aviso.length() > 0) aviso.append("\n");
                 aviso.append(c.getString(R.string.mision_cumplida, EMOJI[id], PREMIO[id]));
             }
