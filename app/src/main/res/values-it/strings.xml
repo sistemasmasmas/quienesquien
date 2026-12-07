@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">ChiEChi</string>
+    <string name="app_name">Faccia a Faccia</string>
 
     <string name="pregunta1">Sta sorridendo?</string>
     <string name="pregunta2">Sta serio?</string>
@@ -187,7 +187,7 @@ Costa %1$d monete.</string>
     <string name="online_no_existe">Non esiste una stanza con quel codice.</string>
     <string name="online_llena">Quella stanza sta già giocando.</string>
     <string name="online_pasale_codigo">Condividi questo codice con il tuo amico. La partita inizia quando entra.</string>
-    <string name="online_mensaje_compartir">Giochiamo a Indovina Chi! Vai su Online e inserisci il codice %1$s</string>
+    <string name="online_mensaje_compartir">Giochiamo a Faccia a Faccia! Vai su Online e inserisci il codice %1$s</string>
     <string name="online_esperando_personaje">In attesa che il rivale scelga il personaggio…</string>
     <string name="online_empezas_vos">Inizi tu! Fai la tua domanda.</string>
     <string name="online_empieza_rival">Inizia il rivale. Aspetta la sua domanda.</string>
@@ -209,7 +209,7 @@ Costa %1$d monete.</string>
     <string name="tablero_aleatorio">Casuale</string>
     <string name="tu_personaje">Il tuo personaggio:</string>
     <string name="toca_para_adivinar">Tocca il personaggio che pensi abbia il tuo rivale</string>
-    <string name="titulo_juego">Indovina Chi?</string>
+    <string name="titulo_juego">Faccia a Faccia</string>
     <string name="tarjeta_maquina">Contro il telefono</string>
     <string name="tarjeta_amigo">Online</string>
     <string name="tarjeta_amigo_sub">Con un amico o con qualcuno nel mondo</string>
@@ -274,7 +274,7 @@ Costa %1$d monete.</string>
     <string name="diario_hecho_perdi">❌ Oggi no · Torna domani</string>
     <string name="diario_inicio">⭐ Personaggio del giorno #%1$d: uguale per tutti. Indovinalo con meno domande possibili. Un solo tentativo!</string>
     <string name="diario_volve_manana">Domani un nuovo personaggio.</string>
-    <string name="diario_compartir_titulo">Indovina Chi? · Personaggio del giorno #%1$d</string>
+    <string name="diario_compartir_titulo">Faccia a Faccia · Personaggio del giorno #%1$d</string>
     <string name="diario_compartir_gane">L\'ho indovinato in %1$d domande 🕵️</string>
     <string name="diario_compartir_perdi">Oggi non l\'ho indovinato 😅</string>
     <string name="diario_compartir_invitacion">E tu in quante?</string>
@@ -348,4 +348,5 @@ Costa %1$d monete.</string>
     <string name="cierre_enviar">Invia dettagli</string>
     <string name="pregunta28">Ha la frangia?</string>
     <string name="chip28">Frangia</string>
+    <string name="subtitulo_juego">Indovina il personaggio misterioso</string>
 </resources>

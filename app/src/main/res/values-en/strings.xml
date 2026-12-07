@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">WhoIsWho</string>
+    <string name="app_name">Face to Face</string>
 
     <string name="pregunta1">Is smiling?</string>
     <string name="pregunta2">Is serious?</string>
@@ -199,7 +199,7 @@ Costs %1$d coins.</string>
     <string name="online_no_existe">There is no room with that code.</string>
     <string name="online_llena">That room is already playing.</string>
     <string name="online_pasale_codigo">Share this code with your friend. The game starts when they join.</string>
-    <string name="online_mensaje_compartir">Let\'s play Guess Who! Go to Online and enter code %1$s</string>
+    <string name="online_mensaje_compartir">Let\'s play Face to Face! Go to Online and enter code %1$s</string>
     <string name="online_esperando_personaje">Waiting for your rival to pick a character…</string>
     <string name="online_empezas_vos">You start! Ask your question.</string>
     <string name="online_empieza_rival">Your rival starts. Wait for their question.</string>
@@ -221,7 +221,7 @@ Costs %1$d coins.</string>
     <string name="tablero_aleatorio">Random</string>
     <string name="tu_personaje">Your character:</string>
     <string name="toca_para_adivinar">Tap the character you think your rival has</string>
-    <string name="titulo_juego">Guess Who?</string>
+    <string name="titulo_juego">Face to Face</string>
     <string name="tarjeta_maquina">Against the phone</string>
     <string name="tarjeta_amigo">Online</string>
     <string name="tarjeta_amigo_sub">With a friend or someone in the world</string>
@@ -286,7 +286,7 @@ Costs %1$d coins.</string>
     <string name="diario_hecho_perdi">❌ Not today · Come back tomorrow</string>
     <string name="diario_inicio">⭐ Daily character #%1$d: the same for everyone. Guess it with as few questions as possible. Only one try!</string>
     <string name="diario_volve_manana">A new character tomorrow.</string>
-    <string name="diario_compartir_titulo">Guess Who? · Daily character #%1$d</string>
+    <string name="diario_compartir_titulo">Face to Face · Daily character #%1$d</string>
     <string name="diario_compartir_gane">I guessed it in %1$d questions 🕵️</string>
     <string name="diario_compartir_perdi">Didn\'t get it today 😅</string>
     <string name="diario_compartir_invitacion">How many did you need?</string>
@@ -360,4 +360,5 @@ Costs %1$d coins.</string>
     <string name="cierre_enviar">Send details</string>
     <string name="pregunta28">Does it have bangs?</string>
     <string name="chip28">Bangs</string>
+    <string name="subtitulo_juego">Guess the mystery character</string>
 </resources>

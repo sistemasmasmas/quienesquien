@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">QuienEsQuien</string>
+    <string name="app_name">Cara a Cara</string>
 
     <string name="pregunta1">¿Está sonriendo?</string>
     <string name="pregunta2">¿Está serio?</string>
@@ -203,7 +203,7 @@ Cuesta %1$d monedas.</string>
     <string name="online_no_existe">No existe una sala con ese código.</string>
     <string name="online_llena">Esa sala ya está jugando.</string>
     <string name="online_pasale_codigo">Pasale este código a tu amigo. La partida empieza cuando entre.</string>
-    <string name="online_mensaje_compartir">¡Juguemos a Quién es Quién! Entrá a Online y poné el código %1$s</string>
+    <string name="online_mensaje_compartir">¡Juguemos a Cara a Cara! Entrá a Online y poné el código %1$s</string>
     <string name="online_esperando_personaje">Esperando que tu rival elija su personaje…</string>
     <string name="online_empezas_vos">¡Empezás vos! Hacé tu pregunta.</string>
     <string name="online_empieza_rival">Empieza tu rival. Esperá su pregunta.</string>
@@ -225,7 +225,7 @@ Cuesta %1$d monedas.</string>
     <string name="tablero_aleatorio">Aleatorio</string>
     <string name="tu_personaje">Tu personaje:</string>
     <string name="toca_para_adivinar">Tocá el personaje que creés que es el de tu rival</string>
-    <string name="titulo_juego">¿Quién es Quién?</string>
+    <string name="titulo_juego">Cara a Cara</string>
     <string name="tarjeta_maquina">Contra la máquina</string>
     <string name="tarjeta_amigo">Online</string>
     <string name="tarjeta_amigo_sub">Con un amigo o con alguien del mundo</string>
@@ -290,7 +290,7 @@ Cuesta %1$d monedas.</string>
     <string name="diario_hecho_perdi">❌ Hoy no salió · Volvé mañana</string>
     <string name="diario_inicio">⭐ Personaje del día #%1$d: el mismo para todos. Adivinalo en la menor cantidad de preguntas. ¡Un solo intento!</string>
     <string name="diario_volve_manana">Mañana hay un personaje nuevo.</string>
-    <string name="diario_compartir_titulo">¿Quién es Quién? · Personaje del día #%1$d</string>
+    <string name="diario_compartir_titulo">Cara a Cara · Personaje del día #%1$d</string>
     <string name="diario_compartir_gane">Lo adiviné en %1$d preguntas 🕵️</string>
     <string name="diario_compartir_perdi">Hoy no lo adiviné 😅</string>
     <string name="diario_compartir_invitacion">¿Vos en cuántas?</string>
@@ -364,4 +364,5 @@ Cuesta %1$d monedas.</string>
     <string name="cierre_enviar">Enviar detalle</string>
     <string name="pregunta28">¿Tiene flequillo?</string>
     <string name="chip28">Flequillo</string>
+    <string name="subtitulo_juego">Adiviná quién es el personaje</string>
 </resources>

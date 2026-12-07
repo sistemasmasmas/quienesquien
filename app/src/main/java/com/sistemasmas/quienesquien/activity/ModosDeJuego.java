@@ -1076,6 +1076,7 @@ public class ModosDeJuego extends Activity {
 
     private void armarPantallaNueva() {
         ((TextView) findViewById(R.id.tvTituloJuego)).setTypeface(type);
+        ((TextView) findViewById(R.id.tvSubtituloJuego)).setTypeface(type);
         for (int n = 1; n <= 3; n++) {
             int idT = getResources().getIdentifier("tituloTarjeta" + n, "id", getPackageName());
             int idS = getResources().getIdentifier("subTarjeta" + n, "id", getPackageName());

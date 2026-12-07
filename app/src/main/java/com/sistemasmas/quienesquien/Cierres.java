@@ -66,7 +66,7 @@ public final class Cierres {
                     public void onClick(DialogInterface d, int w) {
                         Intent i = new Intent(Intent.ACTION_SEND);
                         i.setType("text/plain");
-                        i.putExtra(Intent.EXTRA_TEXT, "Quién es Quién se cerró:\n" + detalle);
+                        i.putExtra(Intent.EXTRA_TEXT, "Cara a Cara se cerró:\n" + detalle);
                         a.startActivity(Intent.createChooser(i, a.getString(R.string.cierre_enviar)));
                     }
                 })

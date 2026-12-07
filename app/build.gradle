@@ -4,12 +4,12 @@ plugins {
 
 android {
     namespace 'com.sistemasmas.quienesquien'
-    compileSdk 35
+    compileSdk 36
 
     defaultConfig {
-        applicationId 'com.sistemasmas.quienesquien'
+        applicationId 'com.sistemasmas.caraacara'
         minSdk 21
-        targetSdk 34
+        targetSdk 36
         // GitHub Actions pasa un número que sube solo en cada compilación,
         // así el celular acepta la versión nueva encima de la anterior.
         versionCode Integer.parseInt(System.getenv('VERSION_CODE') ?: '2')
