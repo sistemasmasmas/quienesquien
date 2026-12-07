@@ -401,6 +401,12 @@ public class Juego extends Activity {
                         btnOpciones.setVisibility(View.INVISIBLE);
                         btnPreguntar.setVisibility(View.INVISIBLE);
                         btnAdivinar.setText(getString(R.string.cancelar));
+                        new StyleableToast.Builder(Juego.this)
+                                .text(getString(R.string.toca_para_adivinar))
+                                .typeface(type)
+                                .textColor(Color.WHITE)
+                                .backgroundColor(ContextCompat.getColor(Juego.this, R.color.turquesa))
+                                .build().show();
 
                         adivinar = true;
                         for (int i = 0; i < listaDePersonajesValidos1.size(); i++) {

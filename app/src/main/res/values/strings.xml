@@ -224,4 +224,5 @@ Cuesta %1$d monedas.</string>
     <string name="tablero_clasico">Clásico</string>
     <string name="tablero_aleatorio">Aleatorio</string>
     <string name="tu_personaje">Tu personaje:</string>
+    <string name="toca_para_adivinar">Tocá el personaje que creés que es el de tu rival</string>
 </resources>
