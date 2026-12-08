@@ -9,6 +9,7 @@ public final class Enlaces {
     public static final String PAQUETE = "com.sistemasmas.caraacara";
     public static final String PLAY = "https://play.google.com/store/apps/details?id=" + PAQUETE;
     private static final String WEB = "https://sistemasmasmas.github.io/quienesquien/";
+    public static final String PRIVACIDAD = WEB + "privacidad.html";
 
     private Enlaces() { }
 

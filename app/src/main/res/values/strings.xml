@@ -384,4 +384,5 @@ Cuesta %1$d monedas.</string>
     <string name="regalo_titulo">¡Regalo de bienvenida: %1$d 🪙!</string>
     <string name="regalo_detalle">Te alcanza para desbloquear el tablero con fotos: entrá a Mi tablero y armalo con tu familia o tus amigos.</string>
     <string name="regalo_ok">¡Genial!</string>
+    <string name="privacidad">🔒 Política de privacidad</string>
 </resources>

@@ -944,10 +944,18 @@ public class ModosDeJuego extends Activity {
                     getPackageManager().getPackageInfo(getPackageName(), 0).versionName));
         } catch (Exception ignorada) { }
 
+        dialogInformacion.findViewById(R.id.tvPrivacidad).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(com.sistemasmas.quienesquien.Enlaces.PRIVACIDAD)));
+                } catch (Exception ignorada) { }
+            }});
+
         btnCalificar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=com.sistemasmas.quienesquien")));
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + com.sistemasmas.quienesquien.Enlaces.PAQUETE)));
             }});
 
         btnCompartir.setOnClickListener(new View.OnClickListener() {
@@ -956,7 +964,7 @@ public class ModosDeJuego extends Activity {
                 Intent i = new Intent(Intent.ACTION_SEND);
                 i.setType("text/plain");
                 i.putExtra(Intent.EXTRA_SUBJECT, getResources().getString(R.string.app_name));
-                String texto = getResources().getString(R.string.compartir_juego) + " market://details?id=com.sistemasmas.quienesquien";
+                String texto = getResources().getString(R.string.compartir_juego) + " " + com.sistemasmas.quienesquien.Enlaces.app();
                 i.putExtra(Intent.EXTRA_TEXT, texto);
                 startActivity(Intent.createChooser(i, "choose one"));
 
@@ -968,7 +976,7 @@ public class ModosDeJuego extends Activity {
                 Intent intent = new Intent(Intent.ACTION_SENDTO);
                 intent.setData(Uri.parse("mailto:")); // only email apps should handle this
                 intent.putExtra(Intent.EXTRA_EMAIL, new String[] {"sistemasmasmas@gmail.com"});
-                intent.putExtra(Intent.EXTRA_SUBJECT, "Sugerencias Adivina Quien Soy");
+                intent.putExtra(Intent.EXTRA_SUBJECT, "Sugerencias " + getString(R.string.app_name));
                 if (intent.resolveActivity(getPackageManager()) != null) {
                     startActivity(intent);
                 }
