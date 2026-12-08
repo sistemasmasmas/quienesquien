@@ -49,9 +49,13 @@ public final class Tienda {
      */
     public static void regaloDeBienvenida(final Activity a, Typeface fuente) {
         final android.content.SharedPreferences p = a.getSharedPreferences(PREFS, 0);
-        if (p.getBoolean("bono_bienvenida", false)) return;
-        p.edit().putBoolean("bono_bienvenida", true).apply();
-        Monedas.sumar(a, BONO_BIENVENIDA);
+        if (p.getBoolean("bono_visto", false)) return;
+        // Las monedas se dan una sola vez; el cartel se repite hasta que lo cierres
+        // (si la pantalla se recrea al girar, el primer cartel se pierde)
+        if (!p.getBoolean("bono_bienvenida", false)) {
+            p.edit().putBoolean("bono_bienvenida", true).apply();
+            Monedas.sumar(a, BONO_BIENVENIDA);
+        }
 
         final Dialog d = new Dialog(a, R.style.PauseDialog2);
         d.requestWindowFeature(Window.FEATURE_NO_TITLE);
@@ -77,6 +81,19 @@ public final class Tienda {
         ok.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                d.dismiss();
+            }
+        });
+        d.setOnCancelListener(new android.content.DialogInterface.OnCancelListener() {
+            @Override
+            public void onCancel(android.content.DialogInterface di) {
+                p.edit().putBoolean("bono_visto", true).apply();
+            }
+        });
+        ok.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                p.edit().putBoolean("bono_visto", true).apply();
                 d.dismiss();
             }
         });
