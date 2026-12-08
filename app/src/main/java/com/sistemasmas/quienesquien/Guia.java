@@ -132,6 +132,7 @@ public final class Guia {
         int ancho = Math.min(dp(a, 420), a.getResources().getDisplayMetrics().widthPixels - dp(a, 40));
         raiz.addView(globo, new FrameLayout.LayoutParams(ancho, -2));
         globo.setVisibility(View.INVISIBLE);
+        final boolean[] achicado = {false};
 
         final View objetivoTocable = objetivos != null && objetivos.length == 1 ? objetivos[0] : null;
 
@@ -208,10 +209,20 @@ public final class Guia {
                     if (r.centerY() > H / 2f) gy = r.top - gh - m - dp(a, 6);   // arriba del resaltado
                     else gy = r.bottom + m + dp(a, 6);                            // abajo
                     if (gy < m || gy + gh > H - m) {
-                        // No entra ni arriba ni abajo (zona grande): al costado o centrado
+                        // No entra ni arriba ni abajo (zona grande): al costado, achicando el globo
+                        float izq = r.left - 2 * m, der = W - r.right - 2 * m;
+                        float lado = Math.max(izq, der);
+                        if (lado >= dp(a, 200) && gw > lado && !achicado[0]) {
+                            achicado[0] = true;
+                            ViewGroup.LayoutParams lp = globo.getLayoutParams();
+                            lp.width = (int) lado;
+                            globo.setLayoutParams(lp);
+                            raiz.post(this);   // volver a ubicar con el ancho nuevo
+                            return;
+                        }
                         gy = Math.max(m, Math.min(H - gh - m, r.centerY() - gh / 2f));
                         if (r.width() < W * 0.6f) {
-                            gx = r.right + m < W - gw - m ? r.right + m : r.left - gw - m;
+                            gx = der >= izq ? r.right + m : r.left - gw - m;
                         }
                     }
                 } else {
