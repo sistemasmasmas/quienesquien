@@ -7,7 +7,7 @@
     <string name="pregunta4">¿Es mujer?</string>
     <string name="pregunta5">¿Tiene piel clara?</string>
     <string name="pregunta6">¿Tiene piel oscura?</string>
-    <string name="pregunta7">¿Lleva gafas?</string>
+    <string name="pregunta7">¿Usa anteojos?</string>
     <string name="pregunta8">¿Lleva sombrero?</string>
     <string name="pregunta9">¿Tiene los ojos abiertos?</string>
     <string name="pregunta10">¿Tiene los ojos cerrados?</string>
@@ -385,5 +385,5 @@ Cuesta %1$d monedas.</string>
     <string name="regalo_detalle">Te alcanza para desbloquear el tablero con fotos: entrá a Mi tablero y armalo con tu familia o tus amigos.</string>
     <string name="regalo_ok">¡Genial!</string>
     <string name="privacidad">🔒 Política de privacidad</string>
-    <string name="tablero_nombre_hint">Nombre (opcional)</string>
+    <string name="tablero_nombre_hint">Nombre</string>
 </resources>
