@@ -104,7 +104,29 @@ def reabrir():
     time.sleep(6)
 
 
+def poner_espanol():
+    """Emulador en español (Argentina), así las capturas sirven para la ficha de Play."""
+    adb("root")
+    time.sleep(3)
+    adb("wait-for-device")
+    adb("shell", "setprop persist.sys.locale es-AR; setprop ctl.restart zygote")
+    time.sleep(5)
+    adb("wait-for-device")
+    for _ in range(60):
+        r = subprocess.run(["adb", "shell", "getprop", "sys.boot_completed"], capture_output=True, text=True)
+        if r.stdout.strip() == "1":
+            break
+        time.sleep(2)
+    time.sleep(8)
+    r = subprocess.run(["adb", "shell", "getprop", "persist.sys.locale"], capture_output=True, text=True)
+    pasos.append("🌎 idioma: " + r.stdout.strip())
+
+
 def main():
+    try:
+        poner_espanol()
+    except Exception as e:
+        pasos.append(f"⚠️ no pude poner español: {e}")
     adb("install", "-r", APK, check=True)
     adb("logcat", "-c")
     adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1")
