@@ -700,7 +700,8 @@ public class Juego extends Activity {
             return;
         }
         dialogJugador.show();
-        if (!online) consejo("m_elegir", R.string.tip_elegir, 700, dialogJugador.findViewById(R.id.btnAceptar));
+        if (!online) consejo("m_elegir", R.string.tip_elegir, 700, personaje, dialogJugador.findViewById(R.id.btnAnterior),
+                dialogJugador.findViewById(R.id.btnSiguiente), dialogJugador.findViewById(R.id.btnAceptar));
 
     }
 

@@ -304,6 +304,9 @@ def main():
         adb("shell", "input", "tap", "1140", "540")  # cerrar el cartel
         time.sleep(1.5)
         captura("19b_guia_cerrada")
+        adb("shell", "input", "tap", "1140", "717")  # ACEPTAR
+        time.sleep(5)
+        captura("19c_guia_siguiente")
     guias(vistas=True)
     reabrir()
 
