@@ -97,6 +97,24 @@ def visibles(prefijo):
     return [n for n in nodos() if n.get("resource-id", "").startswith(f"{PKG}:id/{prefijo}")]
 
 
+GUIAS = ["m_elegir", "preguntar", "d_preguntar", "d_intro", "bajar", "responder", "adivinar"]
+
+
+def guias(vistas):
+    """Marca los cartelitos de ayuda como vistos (o los resetea) para que no tapen la prueba."""
+    adb("shell", "am", "force-stop", PKG)
+    xml = "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n"
+    if vistas:
+        xml += "".join(f'    <boolean name="{g}" value="true" />\n' for g in GUIAS)
+    xml += "</map>\n"
+    subprocess.run(["adb", "exec-in", "run-as", PKG, "sh", "-c",
+                    "mkdir -p shared_prefs && cat > shared_prefs/consejos.xml"],
+                   input=xml.encode(), timeout=30)
+    pasos.append("💡 guías " + ("marcadas como vistas" if vistas else "reiniciadas"))
+    adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1")
+    time.sleep(6)
+
+
 def reabrir():
     adb("shell", "am", "force-stop", PKG)
     time.sleep(1)
@@ -136,6 +154,8 @@ def main():
     adb("shell", "input", "tap", "1139", "747")  # botón "¡Genial!"
     time.sleep(1.5)
     captura("01_menu")
+    # Los cartelitos de la primera partida se prueban aparte, al final
+    guias(vistas=True)
 
     if tocar(id_="btnMonedas"):  # trofeo = estadísticas
         time.sleep(2)
@@ -274,6 +294,18 @@ def main():
     if tocar(id_="tarjeta2"):
         time.sleep(2)
         captura("14_online_opciones")
+
+    # Cartelitos de la primera partida (contra la máquina)
+    guias(vistas=False)
+    reabrir()
+    if tocar(id_="tarjeta1"):
+        time.sleep(4)
+        captura("19_guia_elegir")
+        adb("shell", "input", "tap", "1140", "540")  # cerrar el cartel
+        time.sleep(1.5)
+        captura("19b_guia_cerrada")
+    guias(vistas=True)
+    reabrir()
 
     # Links compartidos y aviso diario
     adb("shell", "am", "force-stop", PKG)

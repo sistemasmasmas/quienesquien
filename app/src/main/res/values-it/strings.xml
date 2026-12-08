@@ -217,12 +217,12 @@ Costa %1$d monete.</string>
     <string name="tarjeta_libre_sub">Ognuno sul suo telefono, stesso tabellone</string>
     <string name="era_este_nombre">Il tuo rivale era %1$s:</string>
     <string name="era_nombre">Era %1$s!</string>
-    <string name="tip_preguntar">Tocca CHIEDI e scegli una domanda per scoprire il personaggio del rivale.</string>
-    <string name="tip_bajar_auto">Le tessere che non corrispondono si abbassano da sole.</string>
-    <string name="tip_bajar_asistido">Ora abbassa le tessere che non corrispondono: toccale una per una.</string>
-    <string name="tip_bajar_clasico">Abbassa le tessere che vuoi e tocca PRONTO quando hai finito.</string>
-    <string name="tip_responder">Ora ti chiede il rivale: rispondi guardando il tuo personaggio.</string>
-    <string name="tip_adivinar">Sai chi è? Tocca INDOVINA e scegli la tessera. Se sbagli, perdi.</string>
+    <string name="tip_preguntar">Tocca a te! Tocca CHIEDI e scegli una domanda per scoprire il personaggio del telefono.</string>
+    <string name="tip_bajar_auto">Le tessere che non corrispondono si abbassano da sole. Ne restano sempre meno!</string>
+    <string name="tip_bajar_asistido">Ora abbassa le tessere che NON corrispondono: toccale una per una.</string>
+    <string name="tip_bajar_clasico">Abbassa le tessere che non corrispondono e tocca PRONTO quando hai finito.</string>
+    <string name="tip_responder">Ora chiede il telefono 🤖\nRispondi SÌ o NO guardando il tuo personaggio segreto (è questo).</string>
+    <string name="tip_adivinar">Sai chi è? Tocca INDOVINA e poi la tessera. Attento: se sbagli, perdi!</string>
     <string name="online_con_quien">Con chi vuoi giocare?</string>
     <string name="online_con_amigo">Con un amico</string>
     <string name="online_con_mundo">Con qualcuno nel mondo</string>
@@ -370,4 +370,8 @@ Costa %1$d monete.</string>
     <string name="regalo_ok">Fantastico!</string>
     <string name="privacidad">🔒 Informativa sulla privacy</string>
     <string name="tablero_nombre_hint">Nome</string>
+    <string name="guia_entendido">Capito! 👍</string>
+    <string name="tip_elegir">🤫 Scegli il tuo personaggio segreto con le frecce e tocca ACCETTA.\nIl telefono cercherà di indovinarlo.</string>
+    <string name="tip_diario_intro">⭐ Benvenuto al Personaggio del giorno!\nC\'è un personaggio segreto, uguale per tutti. Scoprilo con domande sì o no… con meno domande possibile!</string>
+    <string name="tip_preguntar_diario">Tocca CHIEDI e scegli una domanda. Per esempio: È un uomo?</string>
 </resources>

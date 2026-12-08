@@ -233,12 +233,12 @@ Cuesta %1$d monedas.</string>
     <string name="tarjeta_libre_sub">Cada uno en su celular, con el mismo tablero</string>
     <string name="era_este_nombre">Tu rival era %1$s:</string>
     <string name="era_nombre">¡Era %1$s!</string>
-    <string name="tip_preguntar">Tocá PREGUNTAR y elegí una pregunta para descubrir el personaje de tu rival.</string>
-    <string name="tip_bajar_auto">Las fichas que no cumplen con la respuesta se bajan solas.</string>
-    <string name="tip_bajar_asistido">Ahora bajá las fichas que no cumplen con la respuesta: tocalas una por una.</string>
-    <string name="tip_bajar_clasico">Bajá las fichas que quieras y tocá LISTO cuando termines.</string>
-    <string name="tip_responder">Ahora te pregunta tu rival: respondé mirando tu personaje.</string>
-    <string name="tip_adivinar">¿Ya sabés quién es? Tocá ADIVINAR y elegí la ficha. Si le errás, perdés.</string>
+    <string name="tip_preguntar">¡Te toca! Tocá PREGUNTAR y elegí una pregunta para descubrir el personaje de la máquina.</string>
+    <string name="tip_bajar_auto">Las fichas que no cumplen con la respuesta se bajan solas. ¡Cada vez quedan menos!</string>
+    <string name="tip_bajar_asistido">Ahora bajá las fichas que NO cumplen con la respuesta: tocalas una por una.</string>
+    <string name="tip_bajar_clasico">Bajá las fichas que no cumplen con la respuesta y tocá LISTO cuando termines.</string>
+    <string name="tip_responder">Ahora pregunta la máquina 🤖\nRespondé SÍ o NO mirando tu personaje secreto (es este).</string>
+    <string name="tip_adivinar">¿Ya sabés quién es? Tocá ADIVINAR y después la ficha. ¡Ojo: si le errás, perdés!</string>
     <string name="online_con_quien">¿Con quién querés jugar?</string>
     <string name="online_con_amigo">Con un amigo</string>
     <string name="online_con_mundo">Con alguien del mundo</string>
@@ -386,4 +386,8 @@ Cuesta %1$d monedas.</string>
     <string name="regalo_ok">¡Genial!</string>
     <string name="privacidad">🔒 Política de privacidad</string>
     <string name="tablero_nombre_hint">Nombre</string>
+    <string name="guia_entendido">¡Entendido! 👍</string>
+    <string name="tip_elegir">🤫 Elegí tu personaje secreto con las flechas y tocá ACEPTAR.\nLa máquina va a tratar de adivinar cuál es.</string>
+    <string name="tip_diario_intro">⭐ ¡Bienvenido al Personaje del día!\nHay un personaje secreto, el mismo para todos. Descubrilo haciendo preguntas de sí o no… ¡en la menor cantidad posible!</string>
+    <string name="tip_preguntar_diario">Tocá PREGUNTAR y elegí una pregunta. Por ejemplo: ¿Es hombre?</string>
 </resources>

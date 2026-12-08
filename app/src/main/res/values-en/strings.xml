@@ -229,12 +229,12 @@ Costs %1$d coins.</string>
     <string name="tarjeta_libre_sub">Each on your own phone, same board</string>
     <string name="era_este_nombre">Your rival was %1$s:</string>
     <string name="era_nombre">It was %1$s!</string>
-    <string name="tip_preguntar">Tap ASK and pick a question to find your rival\'s character.</string>
-    <string name="tip_bajar_auto">Cards that don\'t match the answer flip down by themselves.</string>
-    <string name="tip_bajar_asistido">Now flip down the cards that don\'t match the answer: tap them one by one.</string>
-    <string name="tip_bajar_clasico">Flip down the cards you want and tap READY when you\'re done.</string>
-    <string name="tip_responder">Now your rival asks you: answer by looking at your character.</string>
-    <string name="tip_adivinar">Know who it is? Tap GUESS and pick the card. If you\'re wrong, you lose.</string>
+    <string name="tip_preguntar">Your turn! Tap ASK and pick a question to find the phone\'s character.</string>
+    <string name="tip_bajar_auto">Cards that don\'t match the answer flip down by themselves. Fewer and fewer left!</string>
+    <string name="tip_bajar_asistido">Now flip down the cards that DON\'T match the answer: tap them one by one.</string>
+    <string name="tip_bajar_clasico">Flip down the cards that don\'t match the answer and tap READY when you\'re done.</string>
+    <string name="tip_responder">Now the phone asks 🤖\nAnswer YES or NO by looking at your secret character (this one).</string>
+    <string name="tip_adivinar">Know who it is? Tap GUESS and then the card. Careful: if you\'re wrong, you lose!</string>
     <string name="online_con_quien">Who do you want to play with?</string>
     <string name="online_con_amigo">With a friend</string>
     <string name="online_con_mundo">With someone in the world</string>
@@ -382,4 +382,8 @@ Costs %1$d coins.</string>
     <string name="regalo_ok">Great!</string>
     <string name="privacidad">🔒 Privacy policy</string>
     <string name="tablero_nombre_hint">Name</string>
+    <string name="guia_entendido">Got it! 👍</string>
+    <string name="tip_elegir">🤫 Pick your secret character with the arrows and tap ACCEPT.\nThe phone will try to guess who it is.</string>
+    <string name="tip_diario_intro">⭐ Welcome to the Daily character!\nThere\'s a secret character, the same for everyone. Find it with yes/no questions… in as few as you can!</string>
+    <string name="tip_preguntar_diario">Tap ASK and pick a question. For example: Is it a man?</string>
 </resources>

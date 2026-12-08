@@ -648,7 +648,8 @@ public class Juego extends Activity {
                 mostrarBotones();
                 if (empiezoYo) mostrarBotonPreguntar(); // solo si arrancás vos: "Hacé una pregunta"
 
-                if(primeraVez==true && empiezoYo && !diario) {
+                if(primeraVez==true && empiezoYo && !diario
+                        && com.sistemasmas.quienesquien.Guia.visto(Juego.this, "preguntar")) {
                     StyleableToast st = new StyleableToast
                             .Builder(Juego.this)
                             .text(getResources().getString(R.string.haz_pregunta))
@@ -685,6 +686,10 @@ public class Juego extends Activity {
             // En el desafío del día solo preguntás vos: no hace falta elegir personaje
             ((Button) dialogJugador.findViewById(R.id.btnAceptar)).performClick();
             if (retomarDiario()) return;
+            if (!com.sistemasmas.quienesquien.Guia.visto(this, "d_intro")) {
+                consejo("d_intro", R.string.tip_diario_intro, 500);
+                return;
+            }
             new StyleableToast.Builder(Juego.this)
                     .text(getString(R.string.diario_inicio, numeroDiario))
                     .typeface(type)
@@ -695,6 +700,7 @@ public class Juego extends Activity {
             return;
         }
         dialogJugador.show();
+        if (!online) consejo("m_elegir", R.string.tip_elegir, 700, dialogJugador.findViewById(R.id.btnAceptar));
 
     }
 
@@ -1281,7 +1287,7 @@ public class Juego extends Activity {
 
                 //MODO CLASICO: NO SE BAJAN SOLAS NI SE CORRIGE; DESPUES JUEGA LA MAQUINA
                 if (clasico()) {
-                    consejo("bajar", R.string.tip_bajar_clasico, 900);
+                    consejo("bajar", R.string.tip_bajar_clasico, 900, tablero());
                     habilitarFichasClasico();
                     programarTurnoMaquinaClasico();
                     return;
@@ -1289,7 +1295,7 @@ public class Juego extends Activity {
 
                 boolean giroHizoAlgo = false;
                 fichasEnCascada = 0;
-                consejo("bajar", giroAutomatico ? R.string.tip_bajar_auto : R.string.tip_bajar_asistido, 900);
+                consejo("bajar", giroAutomatico ? R.string.tip_bajar_auto : R.string.tip_bajar_asistido, 900, tablero());
                 //DOY VUELTA LAS TARJETAS QUE NO CUMPLEN LA CARACTERISTICA
                 for (int k = 0; k < listaDePersonajesATachar1.size(); k++) {
                     //OBTENGO LOS NUMEROS DE PERSONAJES QUE HAY QUE DAR VUELTA
@@ -1798,7 +1804,6 @@ public class Juego extends Activity {
     //DIALOG PREGUNTA CONTRINCANTE
     public void dialogPreguntaContrincante() {
         setMiTurno(false);
-        consejo("responder", R.string.tip_responder, 300);
         dialogPregunta = new Dialog(Juego.this, R.style.PauseDialog);
         dialogPregunta.requestWindowFeature(Window.FEATURE_NO_TITLE);
         //QUE SE MANTENGA A PANTALLA COMPLETA
@@ -2109,6 +2114,7 @@ public class Juego extends Activity {
         });
 
         dialogPregunta.show();
+        consejo("responder", R.string.tip_responder, 500, personaje);
 
     }
 
@@ -2700,25 +2706,23 @@ public class Juego extends Activity {
         }
     }
 
-    // Primera partida guiada: cada consejo aparece una sola vez
-    private void consejo(final String clave, final int texto, long demora) {
-        final SharedPreferences sp = getSharedPreferences("consejos", 0);
-        if (sp.getBoolean(clave, false)) return;
-        sp.edit().putBoolean(clave, true).apply();
+    // Primera partida guiada: cartelitos que resaltan qué tocar (cada uno aparece una sola vez)
+    private void consejo(final String clave, final int texto, long demora, final View... objetivos) {
+        if (com.sistemasmas.quienesquien.Guia.visto(this, clave)) return;
         new Handler().postDelayed(new Runnable() {
             @Override
             public void run() {
                 if (isFinishing()) return;
-                new StyleableToast.Builder(Juego.this)
-                        .text("💡 " + getString(texto))
-                        .typeface(type)
-                        .textColor(Color.WHITE)
-                        .backgroundColor(ContextCompat.getColor(Juego.this, R.color.turquesa))
-                        .duration(LENGTH_LONG)
-                        .build().show();
+                com.sistemasmas.quienesquien.Guia.mostrar(Juego.this, clave, getString(texto), type, objetivos);
             }
         }, demora);
     }
+
+    /** Las 24 fichas: para resaltar el tablero entero. */
+    private View[] tablero() {
+        return new View[]{imagenFrente[1], imagenFrente[24]};
+    }
+
     private int fichasEnCascada = 0;
 
     private void cambiarPersonajeElegido(final ImageView imagen, final int direccion) {
@@ -3113,7 +3117,7 @@ public class Juego extends Activity {
     // Vuelve el turno al jugador: botones visibles y "Adivinar" en su estado normal.
     public void turnoJugador(){
         if (resultado == 2 || isFinishing()) return;
-        if (24 - listaDePersonajesATachar1.size() <= 6) consejo("adivinar", R.string.tip_adivinar, 400);
+        if (24 - listaDePersonajesATachar1.size() <= 6) consejo("adivinar", R.string.tip_adivinar, 400, btnAdivinar);
         if (adivinar && listaDePersonajesValidos1 != null) {
             // Salir del modo "elegí a quién adivinar" si había quedado activo
             for (int i = 0; i < listaDePersonajesValidos1.size(); i++) {
@@ -3134,7 +3138,8 @@ public class Juego extends Activity {
     }
 
     public void mostrarBotonPreguntar(){
-        consejo("preguntar", R.string.tip_preguntar, 600);
+        if (diario) consejo("d_preguntar", R.string.tip_preguntar_diario, 600, btnPreguntar);
+        else consejo("preguntar", R.string.tip_preguntar, 600, btnPreguntar);
         mostrarBotones();
         setMiTurno(true);
     }
