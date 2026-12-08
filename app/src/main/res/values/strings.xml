@@ -354,7 +354,7 @@ Cuesta %1$d monedas.</string>
     <string name="tienda_color_titulo">Fichas color %1$s</string>
     <string name="tienda_color_detalle">Tu tablero con este color, en todas las partidas.</string>
     <string name="tienda_fotos_titulo">Tu tablero con fotos</string>
-    <string name="tienda_fotos_detalle">Poné fotos de tu familia o tus amigos en las fichas y jugá con ellos.</string>
+    <string name="tienda_fotos_detalle">Pagás una sola vez y desbloqueás las 24 fichas: poné fotos de tu familia o tus amigos en todas y jugá con ellos.</string>
     <string name="inicio_emoji">🏠 Inicio</string>
     <string name="recortar_ayuda">Mové la foto con un dedo y agrandala o achicala con dos. Lo que queda en el cuadrado es la ficha.</string>
     <string name="recortar_listo">✔️ Listo</string>
@@ -381,4 +381,7 @@ Cuesta %1$d monedas.</string>
     <string name="importar_listo">¡Listo! Ya podés jugar con este tablero contra la máquina</string>
     <string name="importar_no_existe">Ese tablero ya no existe</string>
     <string name="no_texto_simple">Ahora no</string>
+    <string name="regalo_titulo">¡Regalo de bienvenida: %1$d 🪙!</string>
+    <string name="regalo_detalle">Te alcanza para desbloquear el tablero con fotos: entrá a Mi tablero y armalo con tu familia o tus amigos.</string>
+    <string name="regalo_ok">¡Genial!</string>
 </resources>

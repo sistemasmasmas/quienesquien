@@ -26,10 +26,12 @@ jobs:
       - name: Compilar
         env:
           VERSION_CODE: ${{ github.run_number }}
-        run: gradle assembleDebug --stacktrace
+        run: gradle assembleDebug bundleRelease --stacktrace
 
       - name: Renombrar APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk QuienEsQuien.apk
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk QuienEsQuien.apk
+          cp app/build/outputs/bundle/release/app-release.aab CaraACara-play-sin-firmar.aab
 
       - uses: actions/upload-artifact@v4
         with:
@@ -43,7 +45,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete ultima-version --yes --cleanup-tag || true
-          gh release create ultima-version QuienEsQuien.apk \
+          gh release create ultima-version QuienEsQuien.apk CaraACara-play-sin-firmar.aab \
             --target "${{ github.sha }}" \
             --title "QuienEsQuien – última versión (#${{ github.run_number }})" \
             --notes "APK compilado automáticamente desde la rama android-java. Descargalo desde el celular e instalalo." \

@@ -41,6 +41,52 @@ public final class Tienda {
         void comprado();
     }
 
+    public static final int BONO_BIENVENIDA = 150;
+
+    /**
+     * Regalo de bienvenida (una vez por instalación): alcanza justo para desbloquear el tablero
+     * con fotos, que es lo que más ganas da de probar.
+     */
+    public static void regaloDeBienvenida(final Activity a, Typeface fuente) {
+        final android.content.SharedPreferences p = a.getSharedPreferences(PREFS, 0);
+        if (p.getBoolean("bono_bienvenida", false)) return;
+        p.edit().putBoolean("bono_bienvenida", true).apply();
+        Monedas.sumar(a, BONO_BIENVENIDA);
+
+        final Dialog d = new Dialog(a, R.style.PauseDialog2);
+        d.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        d.getWindow().setFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
+        d.setCancelable(true);
+        d.setCanceledOnTouchOutside(true);
+        d.setContentView(R.layout.dialog_comprar);
+        d.getWindow().setLayout(a.getWindowManager().getDefaultDisplay().getWidth(),
+                a.getWindowManager().getDefaultDisplay().getHeight());
+        TextView emoji = (TextView) d.findViewById(R.id.tvCompraEmoji);
+        TextView t = (TextView) d.findViewById(R.id.tvCompraTitulo);
+        TextView det = (TextView) d.findViewById(R.id.tvCompraDetalle);
+        TextView sal = (TextView) d.findViewById(R.id.tvCompraSaldo);
+        Button ok = (Button) d.findViewById(R.id.btnComprar);
+        d.findViewById(R.id.btnCancelarCompra).setVisibility(View.GONE);
+        emoji.setText("🎁");
+        t.setText(a.getString(R.string.regalo_titulo, BONO_BIENVENIDA));
+        det.setText(a.getString(R.string.regalo_detalle));
+        sal.setText(a.getString(R.string.tienda_saldo, Monedas.saldo(a)));
+        ok.setText(a.getString(R.string.regalo_ok));
+        for (TextView v : new TextView[]{t, det, sal, ok}) if (fuente != null) v.setTypeface(fuente);
+        ok.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                d.dismiss();
+            }
+        });
+        emoji.setScaleX(0f);
+        emoji.setScaleY(0f);
+        d.show();
+        emoji.animate().scaleX(1f).scaleY(1f).setStartDelay(150).setDuration(450)
+                .setInterpolator(new android.view.animation.OvershootInterpolator(2.5f)).start();
+    }
+
     /** Cartel de compra. Si alcanza, descuenta las monedas y avisa. */
     public static void ofrecer(final Activity a, Typeface fuente, String emoji, String titulo, String detalle,
                                final int precio, final String clave, final AlComprar cb) {

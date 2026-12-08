@@ -109,6 +109,10 @@ def main():
     adb("logcat", "-c")
     adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1")
     time.sleep(8)
+    # Primera vez: regalo de bienvenida (se cierra tocando afuera del cartel)
+    captura("00_regalo")
+    adb("shell", "input", "tap", "60", "1040")
+    time.sleep(1.5)
     captura("01_menu")
 
     if tocar(id_="btnMonedas"):  # trofeo = estadísticas

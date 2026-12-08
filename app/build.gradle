@@ -13,7 +13,7 @@ android {
         // GitHub Actions pasa un número que sube solo en cada compilación,
         // así el celular acepta la versión nueva encima de la anterior.
         versionCode Integer.parseInt(System.getenv('VERSION_CODE') ?: '2')
-        versionName "2.0." + (System.getenv('VERSION_CODE') ?: 'dev')
+        versionName "1.0." + (System.getenv('VERSION_CODE') ?: 'dev')
     }
 
     signingConfigs {
@@ -31,9 +31,10 @@ android {
         debug {
             signingConfig signingConfigs.debug
         }
+        // Versión para Play Store: sale sin firmar del servidor y se firma aparte con la clave
+        // de subida (que no vive en el repositorio).
         release {
             minifyEnabled false
-            signingConfig signingConfigs.debug
         }
     }
 

@@ -1136,6 +1136,7 @@ public class ModosDeJuego extends Activity {
         actualizarTarjetas();
         armarDiario();
         com.sistemasmas.quienesquien.Cierres.ofrecerReporte(this);
+        com.sistemasmas.quienesquien.Tienda.regaloDeBienvenida(this, type);
         findViewById(R.id.btnMisiones).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

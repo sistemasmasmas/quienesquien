@@ -1289,8 +1289,6 @@ public class Juego extends Activity {
 
                 boolean giroHizoAlgo = false;
                 fichasEnCascada = 0;
-                android.util.Log.d("CaraDiag", "respuesta auto=" + giroAutomatico + " modo=" + modoFichas
-                        + " aTachar=" + listaDePersonajesATachar1 + " clickeadas=" + carasClickeadas1);
                 consejo("bajar", giroAutomatico ? R.string.tip_bajar_auto : R.string.tip_bajar_asistido, 900);
                 //DOY VUELTA LAS TARJETAS QUE NO CUMPLEN LA CARACTERISTICA
                 for (int k = 0; k < listaDePersonajesATachar1.size(); k++) {
@@ -1382,8 +1380,6 @@ public class Juego extends Activity {
         // Terminaste de bajar cuando todas las que había que bajar ya están abajo
         // (sin importar repetidas ni el orden)
         boolean listo = new java.util.HashSet<>(carasClickeadas1).containsAll(listaDePersonajesATachar1);
-        android.util.Log.d("CaraDiag", "comparar diario=" + diario + " listo=" + listo
-                + " clickeadas=" + Arrays.toString(array1) + " aTachar=" + Arrays.toString(array2));
         //ESPERO 2 SEGUNDOS Y MUESTRO DIALOG CON PREGUNTA
         if(listo)
         {

@@ -338,7 +338,7 @@ Costa %1$d monete.</string>
     <string name="tienda_color_titulo">Tessere %1$s</string>
     <string name="tienda_color_detalle">Il tuo tabellone di questo colore, in tutte le partite.</string>
     <string name="tienda_fotos_titulo">Il tuo tabellone con foto</string>
-    <string name="tienda_fotos_detalle">Metti le foto di famiglia o amici sulle tessere e gioca con loro.</string>
+    <string name="tienda_fotos_detalle">Paghi una volta sola e sblocchi tutte le 24 tessere: metti le foto di famiglia e amici su ognuna e gioca con loro.</string>
     <string name="inicio_emoji">🏠 Inizio</string>
     <string name="recortar_ayuda">Sposta la foto con un dito e ingrandisci con due. Ciò che resta nel quadrato è la tessera.</string>
     <string name="recortar_listo">✔️ Fatto</string>
@@ -365,4 +365,7 @@ Costa %1$d monete.</string>
     <string name="importar_listo">Fatto! Ora puoi giocare con questo tabellone contro il telefono</string>
     <string name="importar_no_existe">Quel tabellone non esiste più</string>
     <string name="no_texto_simple">Non ora</string>
+    <string name="regalo_titulo">Regalo di benvenuto: %1$d 🪙!</string>
+    <string name="regalo_detalle">Ti basta per sbloccare il tabellone con foto: vai su Il mio tabellone e riempilo con famiglia e amici.</string>
+    <string name="regalo_ok">Fantastico!</string>
 </resources>

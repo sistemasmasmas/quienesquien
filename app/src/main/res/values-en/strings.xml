@@ -350,7 +350,7 @@ Costs %1$d coins.</string>
     <string name="tienda_color_titulo">%1$s cards</string>
     <string name="tienda_color_detalle">Your board in this color, in every game.</string>
     <string name="tienda_fotos_titulo">Your board with photos</string>
-    <string name="tienda_fotos_detalle">Put photos of your family or friends on the cards and play with them.</string>
+    <string name="tienda_fotos_detalle">Pay once and unlock all 24 tiles: put photos of your family or friends on every one and play with them.</string>
     <string name="inicio_emoji">🏠 Home</string>
     <string name="recortar_ayuda">Move the photo with one finger and zoom with two. What stays in the square is the card.</string>
     <string name="recortar_listo">✔️ Done</string>
@@ -377,4 +377,7 @@ Costs %1$d coins.</string>
     <string name="importar_listo">Done! You can now play with this board against the phone</string>
     <string name="importar_no_existe">That board doesn\'t exist anymore</string>
     <string name="no_texto_simple">Not now</string>
+    <string name="regalo_titulo">Welcome gift: %1$d 🪙!</string>
+    <string name="regalo_detalle">Enough to unlock the photo board: go to My board and fill it with your family or friends.</string>
+    <string name="regalo_ok">Great!</string>
 </resources>
