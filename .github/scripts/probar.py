@@ -172,6 +172,12 @@ def main():
         adb("shell", "input", "tap", str(int(w * 0.09)), str(int(h * 0.30)))
         time.sleep(2)
         captura("03c_editar_personaje")
+        # Comprar el tablero con fotos (con el regalo alcanza) y abrir el editor
+        adb("shell", "input", "tap", "1275", "752")
+        time.sleep(2)
+        adb("shell", "input", "tap", str(int(w * 0.09)), str(int(h * 0.30)))
+        time.sleep(2)
+        captura("03d_editor_con_nombre")
         reabrir()
 
     tocar(id_="tarjeta1")
