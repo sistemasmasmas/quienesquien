@@ -63,6 +63,7 @@ public final class TableroCompartido {
         TableroPropio.iniciar(c);
         Map<String, Object> fotos = new HashMap<>();
         Map<String, Object> carac = new HashMap<>();
+        Map<String, Object> nombres = new HashMap<>();
         File carpeta = new File(c.getFilesDir(), "tablero");
         for (int id = 1; id <= 24; id++) {
             File f = new File(carpeta, "foto_" + id + ".jpg");
@@ -73,6 +74,8 @@ public final class TableroCompartido {
             ByteArrayOutputStream out = new ByteArrayOutputStream();
             b.compress(Bitmap.CompressFormat.JPEG, 80, out);
             fotos.put(String.valueOf(id), Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP));
+            String nom = TableroPropio.nombre(id);
+            if (nom != null) nombres.put(String.valueOf(id), nom);
             boolean[] r = TableroPropio.caracteristicasGuardadas(id);
             if (r != null) {
                 StringBuilder sb = new StringBuilder();
@@ -93,6 +96,7 @@ public final class TableroCompartido {
         datos.put("creado", ServerValue.TIMESTAMP);
         datos.put("fotos", fotos);
         datos.put("c", carac);
+        if (!nombres.isEmpty()) datos.put("n", nombres);
 
         final boolean[] respondio = {false};
         vigilar(respondio, cb, sinConexion);
@@ -143,6 +147,8 @@ public final class TableroCompartido {
                             for (int i = 0; i < t.length() && i < 28; i++) r[i] = t.charAt(i) == '1';
                             TableroPropio.guardarCaracteristicas(app, id, r);
                         }
+                        Object nom = s.child("n").child(f.getKey()).getValue();
+                        if (nom instanceof String) TableroPropio.guardarNombre(app, id, (String) nom);
                         n++;
                     } catch (Exception ignored) {
                     }

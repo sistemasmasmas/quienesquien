@@ -381,4 +381,5 @@ Costs %1$d coins.</string>
     <string name="regalo_detalle">Enough to unlock the photo board: go to My board and fill it with your family or friends.</string>
     <string name="regalo_ok">Great!</string>
     <string name="privacidad">🔒 Privacy policy</string>
+    <string name="tablero_nombre_hint">Name (optional)</string>
 </resources>

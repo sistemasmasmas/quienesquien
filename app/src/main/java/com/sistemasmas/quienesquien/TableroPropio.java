@@ -237,7 +237,24 @@ public final class TableroPropio {
         iniciar(c);
         archivoFoto(id).delete();
         cache.remove(id);
-        prefs().edit().remove("c_" + id).apply();
+        prefs().edit().remove("c_" + id).remove("n_" + id).apply();
+    }
+
+    // ---- Nombre (opcional) ----
+
+    /** Nombre que le pusiste a la foto, o null. */
+    public static String nombre(int id) {
+        if (app == null) return null;
+        String n = prefs().getString("n_" + id, null);
+        return n == null || n.trim().isEmpty() ? null : n.trim();
+    }
+
+    public static void guardarNombre(Context c, int id, String n) {
+        iniciar(c);
+        String limpio = n == null ? "" : n.trim();
+        if (limpio.length() > 16) limpio = limpio.substring(0, 16);
+        if (limpio.isEmpty()) prefs().edit().remove("n_" + id).apply();
+        else prefs().edit().putString("n_" + id, limpio).apply();
     }
 
     public static void borrarTodo(Context c) {
@@ -285,6 +302,8 @@ public final class TableroPropio {
         if (lista == null || !activo()) return;
         for (Personaje p : lista) {
             if (!tieneFoto(p.getId())) continue;
+            // Con foto, el nombre del dibujo original no corresponde: va el tuyo (o ninguno)
+            p.setNombre(nombre(p.getId()));
             boolean[] r = caracteristicasGuardadas(p.getId());
             if (r != null) {
                 p.setCaracteristicas(aCaracteristicas(p.getId(), r));

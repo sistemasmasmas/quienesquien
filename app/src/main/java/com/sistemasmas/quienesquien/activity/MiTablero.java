@@ -371,7 +371,10 @@ public class MiTablero extends Activity {
         Button quitar = (Button) dialogEditar.findViewById(R.id.btnQuitarFoto);
         Button guardar = (Button) dialogEditar.findViewById(R.id.btnGuardarPersonaje);
         TextView titulo = (TextView) dialogEditar.findViewById(R.id.tvTituloCaracteristicas);
-        for (TextView t : new TextView[]{elegir, quitar, guardar, titulo}) t.setTypeface(type);
+        final android.widget.EditText etNombre = (android.widget.EditText) dialogEditar.findViewById(R.id.etNombreFoto);
+        String nombreGuardado = TableroPropio.nombre(id);
+        if (nombreGuardado != null) etNombre.setText(nombreGuardado);
+        for (TextView t : new TextView[]{elegir, quitar, guardar, titulo, etNombre}) t.setTypeface(type);
 
         elegir.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -400,6 +403,7 @@ public class MiTablero extends Activity {
             public void onClick(View v) {
                 if (TableroPropio.tieneFoto(id)) {
                     TableroPropio.guardarCaracteristicas(MiTablero.this, id, respuestas);
+                    TableroPropio.guardarNombre(MiTablero.this, id, etNombre.getText().toString());
                     // Si es la primera foto, el tablero se activa solo
                     if (!TableroPropio.activoGuardado(MiTablero.this)) {
                         TableroPropio.setActivo(MiTablero.this, true);
