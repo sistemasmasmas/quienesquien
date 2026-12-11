@@ -1317,8 +1317,10 @@ public class Juego extends Activity {
                 }
 
                 //MODO CLASICO: NO SE BAJAN SOLAS NI SE CORRIGE; DESPUES JUEGA LA MAQUINA
+                final boolean elegirModo = !online && !com.sistemasmas.quienesquien.Guia.visto(Juego.this, "modo_fichas");
+                if (elegirModo) ofrecerModoFichas();
                 if (clasico()) {
-                    consejo("bajar", R.string.tip_bajar_clasico, 900, tablero());
+                    if (!elegirModo) consejo("bajar", R.string.tip_bajar_clasico, 900, tablero());
                     habilitarFichasClasico();
                     programarTurnoMaquinaClasico();
                     return;
@@ -1326,7 +1328,7 @@ public class Juego extends Activity {
 
                 boolean giroHizoAlgo = false;
                 fichasEnCascada = 0;
-                consejo("bajar", giroAutomatico ? R.string.tip_bajar_auto : R.string.tip_bajar_asistido, 900, tablero());
+                if (!elegirModo) consejo("bajar", giroAutomatico ? R.string.tip_bajar_auto : R.string.tip_bajar_asistido, 900, tablero());
                 //DOY VUELTA LAS TARJETAS QUE NO CUMPLEN LA CARACTERISTICA
                 for (int k = 0; k < listaDePersonajesATachar1.size(); k++) {
                     //OBTENGO LOS NUMEROS DE PERSONAJES QUE HAY QUE DAR VUELTA
@@ -1652,7 +1654,7 @@ public class Juego extends Activity {
                 }
             }
         });
-        // "Bajar fichas": Automático/Manual se aplican al instante; si entra o sale el Clásico, desde la próxima partida
+        // "Bajar fichas": el modo nuevo se aplica al instante, aunque estés en medio de bajar fichas
         if (online) {
             // En el online el modo de fichas es el mismo para los dos y no se cambia en la partida
             ModoFichas.mostrarFijo(this, btnGiroAutomatico, tvGiroAutomatico, type, modoFichas);
@@ -1662,20 +1664,7 @@ public class Juego extends Activity {
                 if (sonidos != EstadoSonido.SOUND_OFF) {
                     soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
                 }
-                int nuevo = ModoFichas.get(Juego.this);
-                if (nuevo == ModoFichas.CLASICO || modoFichas == ModoFichas.CLASICO) {
-                    if (nuevo != modoFichas) {
-                        new StyleableToast.Builder(Juego.this)
-                                .text(getString(R.string.fichas_proxima_partida))
-                                .typeface(type)
-                                .textColor(Color.WHITE)
-                                .backgroundColor(ContextCompat.getColor(Juego.this, R.color.naranja))
-                                .build().show();
-                    }
-                } else {
-                    modoFichas = nuevo;
-                    giroAutomatico = nuevo == ModoFichas.AUTOMATICO;
-                }
+                cambiarModoFichas(ModoFichas.get(Juego.this));
             }
         });
         // Sacar las opciones ocultas para que no queden huecos en la grilla
@@ -3097,6 +3086,119 @@ public class Juego extends Activity {
         Logros.Logro l = Logros.desbloquear(this, "salvavidas");
         if (l != null) avisarLogro(l);
         avisoNaranja(getString(R.string.salvavidas_usado, cuantos, Monedas.saldo(this)));
+    }
+
+    // ===== CAMBIO DE MODO DE FICHAS EN MEDIO DE LA PARTIDA =====
+
+    /** Primera vez que hay que bajar fichas: cartel para elegir el modo. */
+    private void ofrecerModoFichas() {
+        final int[] modos = {ModoFichas.AUTOMATICO, ModoFichas.MANUAL, ModoFichas.CLASICO};
+        com.sistemasmas.quienesquien.Guia.elegir(this, "modo_fichas", getString(R.string.guia_modo_titulo),
+                getString(R.string.guia_modo_nota), type,
+                new String[]{getString(R.string.guia_modo_auto), getString(R.string.guia_modo_asistido),
+                        getString(R.string.guia_modo_clasico)},
+                new int[]{R.drawable.button_states_verde, R.drawable.button_states_turquesa, R.drawable.button_states_rosa},
+                new com.sistemasmas.quienesquien.Guia.AlElegir() {
+                    @Override
+                    public void elegido(int i) {
+                        int m = modos[i];
+                        ModoFichas.set(Juego.this, m);
+                        cambiarModoFichas(m);
+                        consejo("bajar", m == ModoFichas.CLASICO ? R.string.tip_bajar_clasico
+                                : m == ModoFichas.AUTOMATICO ? R.string.tip_bajar_auto
+                                : R.string.tip_bajar_asistido, 400, tablero());
+                    }
+                }, tablero());
+    }
+
+    /** ¿Estoy en medio de bajar fichas en modo asistido (quedan fichas por tocar)? */
+    private boolean quedanFichasPorBajar() {
+        for (int x : listaDePersonajesATachar1) if (x >= 1 && x <= 24 && !isBackVisible[x]) return true;
+        return false;
+    }
+
+    private void voltear(final int n, final boolean abajo, long demora) {
+        if (n < 1 || n > 24) return;
+        isBackVisible[n] = abajo;
+        new Handler().postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                if (isFinishing()) return;
+                setRightOut[n].setTarget(abajo ? imagenFrente[n] : imagenAtras[n]);
+                setLeftIn[n].setTarget(abajo ? imagenAtras[n] : imagenFrente[n]);
+                setRightOut[n].start();
+                setLeftIn[n].start();
+                if (sonidos != EstadoSonido.SOUND_OFF) {
+                    soundPool.play(sonidoCaras, 0.8f, 0.8f, 1, 0, 0.9f + (float) Math.random() * 0.25f);
+                }
+            }
+        }, demora);
+    }
+
+    /** Aplica el modo nuevo enseguida, también si estás a mitad de bajar fichas. */
+    private void cambiarModoFichas(int nuevo) {
+        if (online || nuevo == modoFichas || nuevo < 0 || nuevo > 2) return;
+        int viejo = modoFichas;
+        boolean bajandoAsistido = viejo == ModoFichas.MANUAL && quedanFichasPorBajar();
+        boolean bajandoClasico = viejo == ModoFichas.CLASICO && esperandoListo;
+        modoFichas = nuevo;
+        giroAutomatico = nuevo == ModoFichas.AUTOMATICO;
+
+        if (nuevo == ModoFichas.CLASICO) {
+            // Todo el tablero se puede tocar; si estabas bajando, termina con "¡LISTO!"
+            habilitarFichasClasico();
+            if (bajandoAsistido) programarTurnoMaquinaClasico();
+            return;
+        }
+
+        if (viejo == ModoFichas.CLASICO) {
+            // El tablero queda como corresponde según las respuestas (levanto las bajadas de más)
+            int d = 0;
+            for (int i = 1; i < 25; i++) {
+                imagenAtras[i].setEnabled(false);
+                imagenFrente[i].setEnabled(false);
+                if (isBackVisible[i] && !listaDePersonajesATachar1.contains(i)) voltear(i, false, 90L * d++);
+            }
+            carasClickeadas1.clear();
+            for (int x : listaDePersonajesATachar1) if (isBackVisible[x]) carasClickeadas1.add(x);
+            if (bajandoClasico) {
+                esperandoListo = false;
+                btnPreguntar.setText(getString(R.string.preguntar));
+                btnPreguntar.setBackgroundResource(R.drawable.button_states_rosa);
+            } else {
+                // Fuera de la bajada: las que faltaban se bajan ya, para no trabar la próxima
+                for (int x : listaDePersonajesATachar1) {
+                    if (!isBackVisible[x]) {
+                        voltear(x, true, 90L * d++);
+                        carasClickeadas1.add(x);
+                    }
+                }
+                return;
+            }
+        }
+
+        if (!bajandoAsistido && !(viejo == ModoFichas.CLASICO)) return;
+
+        // Seguir la bajada en el modo nuevo
+        if (nuevo == ModoFichas.AUTOMATICO) {
+            int d = 0;
+            for (int x : new java.util.ArrayList<>(listaDePersonajesATachar1)) {
+                if (x < 1 || x > 24 || isBackVisible[x]) continue;
+                imagenAtras[x].setEnabled(false);
+                voltear(x, true, 150L + 90L * d++);
+                carasClickeadas1.add(x);
+            }
+            compararPersonajesAtacharYdadosVuelta();
+        } else {
+            boolean falta = false;
+            for (int x : listaDePersonajesATachar1) {
+                if (x >= 1 && x <= 24 && !isBackVisible[x]) {
+                    imagenAtras[x].setEnabled(true);
+                    falta = true;
+                }
+            }
+            if (!falta) compararPersonajesAtacharYdadosVuelta();
+        }
     }
 
     // ===== MODO CLASICO =====

@@ -390,4 +390,9 @@ Costs %1$d coins.</string>
     <string name="tip_ver_tablero">Press and hold 👁 to see the board without closing the questions.</string>
     <string name="rival_quedan">🤖 %1$d left</string>
     <string name="rival_quedan_poco">🔥 Only %1$d left!</string>
+    <string name="guia_modo_titulo">How do you want to flip down the cards that don\'t match?</string>
+    <string name="guia_modo_auto">🤖 Flip them for me</string>
+    <string name="guia_modo_asistido">👆 I tap them (with help)</string>
+    <string name="guia_modo_clasico">🃏 Like the board game (no help)</string>
+    <string name="guia_modo_nota">You can change it anytime in Options ⚙️</string>
 </resources>

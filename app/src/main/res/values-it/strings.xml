@@ -378,4 +378,9 @@ Costa %1$d monete.</string>
     <string name="tip_ver_tablero">Tieni premuto 👁 per vedere il tabellone senza chiudere le domande.</string>
     <string name="rival_quedan">🤖 Gliene restano %1$d</string>
     <string name="rival_quedan_poco">🔥 Ne restano solo %1$d!</string>
+    <string name="guia_modo_titulo">Come vuoi abbassare le tessere che non corrispondono?</string>
+    <string name="guia_modo_auto">🤖 Da sole</string>
+    <string name="guia_modo_asistido">👆 Le tocco io (con aiuto)</string>
+    <string name="guia_modo_clasico">🃏 Come il gioco da tavolo (senza aiuto)</string>
+    <string name="guia_modo_nota">Puoi cambiarlo quando vuoi nelle Opzioni ⚙️</string>
 </resources>

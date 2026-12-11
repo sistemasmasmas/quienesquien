@@ -97,7 +97,7 @@ def visibles(prefijo):
     return [n for n in nodos() if n.get("resource-id", "").startswith(f"{PKG}:id/{prefijo}")]
 
 
-GUIAS = ["m_elegir", "preguntar", "d_preguntar", "d_intro", "bajar", "responder", "adivinar", "ver_tablero"]
+GUIAS = ["m_elegir", "preguntar", "d_preguntar", "d_intro", "bajar", "responder", "adivinar", "ver_tablero", "modo_fichas"]
 
 
 def guias(vistas):

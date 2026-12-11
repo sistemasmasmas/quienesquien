@@ -49,11 +49,23 @@ public final class Guia {
      */
     public static void mostrar(final Activity a, final String clave, final String texto,
                                final Typeface fuente, final View... objetivos) {
-        mostrar(a, clave, texto, fuente, 0, objetivos);
+        mostrar(a, clave, texto, null, fuente, null, null, null, 0, objetivos);
     }
 
-    private static void mostrar(final Activity a, final String clave, final String texto,
-                                final Typeface fuente, final int intento, final View... objetivos) {
+    public interface AlElegir {
+        void elegido(int opcion);
+    }
+
+    /** Cartel con varias opciones en vez de "Entendido" (se elige una y se cierra). */
+    public static void elegir(final Activity a, final String clave, final String titulo, final String nota,
+                              final Typeface fuente, final String[] opciones, final int[] fondos,
+                              final AlElegir cb, final View... objetivos) {
+        mostrar(a, clave, titulo, nota, fuente, opciones, fondos, cb, 0, objetivos);
+    }
+
+    private static void mostrar(final Activity a, final String clave, final String texto, final String nota,
+                                final Typeface fuente, final String[] opciones, final int[] fondos,
+                                final AlElegir cb, final int intento, final View... objetivos) {
         if (a == null || a.isFinishing()) return;
         final SharedPreferences sp = a.getSharedPreferences(PREFS, 0);
         if (sp.getBoolean(clave, false)) return;
@@ -62,7 +74,7 @@ public final class Guia {
                 new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
                     @Override
                     public void run() {
-                        mostrar(a, clave, texto, fuente, intento + 1, objetivos);
+                        mostrar(a, clave, texto, nota, fuente, opciones, fondos, cb, intento + 1, objetivos);
                     }
                 }, 700);
             }
@@ -87,7 +99,7 @@ public final class Guia {
                     | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
                     | View.SYSTEM_UI_FLAG_LAYOUT_STABLE);
         }
-        d.setCancelable(true);
+        d.setCancelable(opciones == null);
 
         final Velo velo = new Velo(a);
         final FrameLayout raiz = new FrameLayout(a);
@@ -115,19 +127,35 @@ public final class Guia {
         if (fuente != null) tv.setTypeface(fuente);
         globo.addView(tv, new LinearLayout.LayoutParams(-2, -2));
 
-        Button ok = new Button(a);
-        ok.setText(a.getString(R.string.guia_entendido));
-        ok.setTextColor(Color.WHITE);
-        ok.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17);
-        ok.setAllCaps(false);
-        ok.setMinHeight(0);
-        ok.setMinimumHeight(0);
-        ok.setPadding(dp(a, 26), dp(a, 6), dp(a, 26), dp(a, 8));
-        if (fuente != null) ok.setTypeface(fuente);
-        ok.setBackgroundResource(R.drawable.button_states_verde);
-        LinearLayout.LayoutParams lpOk = new LinearLayout.LayoutParams(-2, -2);
-        lpOk.topMargin = dp(a, 10);
-        globo.addView(ok, lpOk);
+        final java.util.List<Button> botones = new java.util.ArrayList<>();
+        int cuantos = opciones != null ? opciones.length : 1;
+        for (int k = 0; k < cuantos; k++) {
+            Button b = new Button(a);
+            b.setText(opciones != null ? opciones[k] : a.getString(R.string.guia_entendido));
+            b.setTextColor(Color.WHITE);
+            b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17);
+            b.setAllCaps(false);
+            b.setMinHeight(0);
+            b.setMinimumHeight(0);
+            b.setPadding(dp(a, 22), dp(a, 6), dp(a, 22), dp(a, 8));
+            if (fuente != null) b.setTypeface(fuente);
+            b.setBackgroundResource(fondos != null && k < fondos.length ? fondos[k] : R.drawable.button_states_verde);
+            LinearLayout.LayoutParams lpB = new LinearLayout.LayoutParams(opciones != null ? -1 : -2, -2);
+            lpB.topMargin = dp(a, k == 0 ? 10 : 6);
+            globo.addView(b, lpB);
+            botones.add(b);
+        }
+        if (nota != null) {
+            TextView tn = new TextView(a);
+            tn.setText(nota);
+            tn.setTextColor(0xFF888888);
+            tn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+            tn.setGravity(Gravity.CENTER);
+            if (fuente != null) tn.setTypeface(fuente);
+            LinearLayout.LayoutParams lpN = new LinearLayout.LayoutParams(-2, -2);
+            lpN.topMargin = dp(a, 8);
+            globo.addView(tn, lpN);
+        }
 
         int ancho = Math.min(dp(a, 420), a.getResources().getDisplayMetrics().widthPixels - dp(a, 40));
         raiz.addView(globo, new FrameLayout.LayoutParams(ancho, -2));
@@ -146,17 +174,22 @@ public final class Guia {
                 }
             }
         };
-        ok.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                cerrar.run();
-            }
-        });
+        for (int k = 0; k < botones.size(); k++) {
+            final int opcion = k;
+            botones.get(k).setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    cerrar.run();
+                    if (cb != null) cb.elegido(opcion);
+                }
+            });
+        }
         // Tocar en cualquier lado cierra; tocar el botón resaltado además lo "aprieta"
         velo.setOnTouchListener(new View.OnTouchListener() {
             @Override
             public boolean onTouch(View v, MotionEvent e) {
                 if (e.getAction() != MotionEvent.ACTION_UP) return true;
+                if (opciones != null) return true;   // hay que elegir una opción
                 boolean adentro = velo.hueco != null && velo.hueco.contains(e.getX(), e.getY());
                 cerrar.run();
                 if (adentro && objetivoTocable != null && objetivoTocable.isEnabled()
