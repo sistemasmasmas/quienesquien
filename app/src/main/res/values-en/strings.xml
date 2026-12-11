@@ -386,4 +386,6 @@ Costs %1$d coins.</string>
     <string name="tip_elegir">🤫 Pick your secret character with the arrows and tap ACCEPT.\nThe phone will try to guess who it is.</string>
     <string name="tip_diario_intro">⭐ Welcome to the Daily character!\nThere\'s a secret character, the same for everyone. Find it with yes/no questions… in as few as you can!</string>
     <string name="tip_preguntar_diario">Tap ASK and pick a question. For example: Is it a man?</string>
+    <string name="ver_tablero">👁 See board</string>
+    <string name="tip_ver_tablero">Press and hold 👁 to see the board without closing the questions.</string>
 </resources>

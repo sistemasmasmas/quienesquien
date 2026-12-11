@@ -390,4 +390,6 @@ Cuesta %1$d monedas.</string>
     <string name="tip_elegir">🤫 Elegí tu personaje secreto con las flechas y tocá ACEPTAR.\nLa máquina va a tratar de adivinar cuál es.</string>
     <string name="tip_diario_intro">⭐ ¡Bienvenido al Personaje del día!\nHay un personaje secreto, el mismo para todos. Descubrilo haciendo preguntas de sí o no… ¡en la menor cantidad posible!</string>
     <string name="tip_preguntar_diario">Tocá PREGUNTAR y elegí una pregunta. Por ejemplo: ¿Es hombre?</string>
+    <string name="ver_tablero">👁 Ver tablero</string>
+    <string name="tip_ver_tablero">Mantené apretado 👁 para ver el tablero sin cerrar las preguntas.</string>
 </resources>

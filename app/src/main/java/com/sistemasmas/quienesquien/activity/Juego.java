@@ -875,6 +875,34 @@ public class Juego extends Activity {
         TextView titulo = (TextView) dialogPreguntar.findViewById(R.id.titulo);
         Button cerrarX = (Button) dialogPreguntar.findViewById(R.id.cerrarX);
 
+        // Que se vea el tablero mientras elegís: sin oscurecer el fondo y con el cuadro
+        // un poco transparente. Manteniendo apretado "👁" se ve el tablero entero.
+        dialogPreguntar.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
+        final View cajaPreguntas = dialogPreguntar.findViewById(R.id.cajaPreguntas);
+        if (cajaPreguntas.getBackground() != null) cajaPreguntas.getBackground().mutate().setAlpha(200);
+        aclararCajas(cajaPreguntas);
+        final Button btnVerTablero = (Button) dialogPreguntar.findViewById(R.id.btnVerTablero);
+        btnVerTablero.setTypeface(type);
+        btnVerTablero.setOnTouchListener(new View.OnTouchListener() {
+            @Override
+            public boolean onTouch(View v, android.view.MotionEvent e) {
+                switch (e.getActionMasked()) {
+                    case android.view.MotionEvent.ACTION_DOWN:
+                        cajaPreguntas.animate().alpha(0.06f).setDuration(150).start();
+                        cerrarXVisible(dialogPreguntar, false);
+                        v.setPressed(true);
+                        return true;
+                    case android.view.MotionEvent.ACTION_UP:
+                    case android.view.MotionEvent.ACTION_CANCEL:
+                        cajaPreguntas.animate().alpha(1f).setDuration(150).start();
+                        cerrarXVisible(dialogPreguntar, true);
+                        v.setPressed(false);
+                        return true;
+                }
+                return true;
+            }
+        });
+
         if (personajesFiltrados1.getListaPreguntasNoRealizadas() != null) {
             for (int i = 0; i < personajesFiltrados1.getListaPreguntasNoRealizadas().size(); i++) {
                 if (!listadePreguntasNoRealizadas1.contains(personajesFiltrados1.getListaPreguntasNoRealizadas().get(i).getId())) {
@@ -935,6 +963,7 @@ public class Juego extends Activity {
 
 
         dialogPreguntar.show();
+        consejo("ver_tablero", R.string.tip_ver_tablero, 500, btnVerTablero);
     }
 
     //AL HACER CLIC EN LA PREGUNTA MUESTRE UN DIALOG CON LA RESPUESTA
@@ -2717,6 +2746,24 @@ public class Juego extends Activity {
                 com.sistemasmas.quienesquien.Guia.mostrar(Juego.this, clave, getString(texto), type, objetivos);
             }
         }, demora);
+    }
+
+    /** Hace semitransparentes los recuadros de categorías (los botones quedan sólidos). */
+    private void aclararCajas(View v) {
+        if (!(v instanceof android.view.ViewGroup)) return;
+        android.view.ViewGroup g = (android.view.ViewGroup) v;
+        for (int i = 0; i < g.getChildCount(); i++) {
+            View h = g.getChildAt(i);
+            if (h instanceof android.widget.LinearLayout && h.getBackground() != null) {
+                h.getBackground().mutate().setAlpha(170);
+            }
+            if (!(h instanceof Button)) aclararCajas(h);
+        }
+    }
+
+    private void cerrarXVisible(Dialog d, boolean si) {
+        View x = d.findViewById(R.id.cerrarX);
+        if (x != null) x.animate().alpha(si ? 1f : 0.06f).setDuration(150).start();
     }
 
     /** Las 24 fichas: para resaltar el tablero entero. */

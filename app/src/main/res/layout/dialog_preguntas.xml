@@ -651,4 +651,22 @@
         android:text="X"
         android:textColor="@color/blanco"
         android:textSize="18sp" />
+
+    <!-- Mantener apretado para ver el tablero detrás del cuadro -->
+    <Button
+        android:id="@+id/btnVerTablero"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:layout_alignLeft="@id/cajaPreguntas"
+        android:layout_alignTop="@id/cajaPreguntas"
+        android:layout_marginLeft="-8dp"
+        android:layout_marginTop="-8dp"
+        android:background="@drawable/button_states_turquesa"
+        android:minWidth="0dp"
+        android:paddingLeft="12dp"
+        android:paddingRight="14dp"
+        android:text="@string/ver_tablero"
+        android:textAllCaps="false"
+        android:textColor="@color/blanco"
+        android:textSize="15sp" />
 </RelativeLayout>
