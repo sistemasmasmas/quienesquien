@@ -16,6 +16,7 @@
 
         <activity
             android:name=".activity.ModosDeJuego"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|keyboard|navigation|uiMode"
             android:exported="true"
             android:screenOrientation="landscape">
             <intent-filter>
@@ -26,18 +27,22 @@
 
         <activity
             android:name=".activity.Juego"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|keyboard|navigation|uiMode"
             android:screenOrientation="landscape" />
 
         <activity
             android:name=".activity.JuegoLibre"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|keyboard|navigation|uiMode"
             android:screenOrientation="landscape" />
 
         <activity
             android:name=".activity.MiTablero"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|keyboard|navigation|uiMode"
             android:screenOrientation="landscape" />
 
         <activity
             android:name=".activity.JuegoOnline"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|keyboard|navigation|uiMode"
             android:screenOrientation="landscape" />
 
         <!-- Links compartidos (desafío y tableros): caraacara://abrir?s=1234 -->

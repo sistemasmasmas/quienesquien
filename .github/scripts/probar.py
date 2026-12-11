@@ -209,6 +209,11 @@ def main():
         pasos.append("👆 Aceptar (coordenadas)")
     time.sleep(3)
     captura("05_tablero")
+    # Bloquear y desbloquear el teléfono: la partida tiene que seguir igual
+    adb("shell", "input", "keyevent", "26"); time.sleep(3)
+    adb("shell", "input", "keyevent", "26"); time.sleep(2)
+    adb("shell", "wm", "dismiss-keyguard"); time.sleep(3)
+    captura("05a_tras_bloqueo")
     # Cartel de abandonar (botón atrás): tiene que salir centrado
     adb("shell", "input", "keyevent", "4"); time.sleep(2)
     captura("05c_abandonar")
