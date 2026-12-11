@@ -376,4 +376,6 @@ Costa %1$d monete.</string>
     <string name="tip_preguntar_diario">Tocca CHIEDI e scegli una domanda. Per esempio: È un uomo?</string>
     <string name="ver_tablero">👁 Vedi tabellone</string>
     <string name="tip_ver_tablero">Tieni premuto 👁 per vedere il tabellone senza chiudere le domande.</string>
+    <string name="rival_quedan">🤖 Gliene restano %1$d</string>
+    <string name="rival_quedan_poco">🔥 Ne restano solo %1$d!</string>
 </resources>

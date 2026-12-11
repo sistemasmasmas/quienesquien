@@ -343,6 +343,7 @@ public class Juego extends Activity {
         sala = getIntent().getStringExtra(EXTRA_SALA);
         yo = getIntent().getIntExtra(EXTRA_YO, 1);
         if (sala == null) online = false;
+        if (!online && !diario) crearContadorRival();
         TableroPropio.setForzarOriginal(online);
         TableroPropio.iniciar(this);
         // Tablero clásico o 24 personajes sorteados (en el online la semilla la elige quien crea la sala)
@@ -2248,6 +2249,7 @@ public class Juego extends Activity {
         handler.postDelayed(new Runnable() {
             public void run() {
                 dialogTableroContrincante.dismiss();
+                actualizarCarasRival(true);
                 if(resultado==2){
                     resultado();
                 } else {
@@ -2746,6 +2748,49 @@ public class Juego extends Activity {
                 com.sistemasmas.quienesquien.Guia.mostrar(Juego.this, clave, getString(texto), type, objetivos);
             }
         }, demora);
+    }
+
+    // ---- Cuántas caras le quedan a la máquina (para meter presión) ----
+    private TextView tvCarasRival;
+
+    private void crearContadorRival() {
+        tvCarasRival = new TextView(this);
+        tvCarasRival.setTextColor(Color.WHITE);
+        tvCarasRival.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 15);
+        tvCarasRival.setGravity(android.view.Gravity.CENTER);
+        int ph = (int) (14 * getResources().getDisplayMetrics().density);
+        int pv = (int) (3 * getResources().getDisplayMetrics().density);
+        tvCarasRival.setPadding(ph, pv, ph, pv + pv / 2);
+        android.widget.FrameLayout.LayoutParams lp = new android.widget.FrameLayout.LayoutParams(
+                android.view.ViewGroup.LayoutParams.WRAP_CONTENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
+                android.view.Gravity.TOP | android.view.Gravity.CENTER_HORIZONTAL);
+        addContentView(tvCarasRival, lp);
+        tvCarasRival.post(new Runnable() {
+            @Override
+            public void run() {
+                if (type != null) tvCarasRival.setTypeface(type);
+                actualizarCarasRival(false);
+            }
+        });
+    }
+
+    private void actualizarCarasRival(boolean animar) {
+        if (tvCarasRival == null) return;
+        int quedan = 24;
+        for (int i = 1; i < 25; i++) if (isBackVisibleContrincante[i]) quedan--;
+        boolean poco = quedan <= 5;
+        tvCarasRival.setText(getString(poco ? R.string.rival_quedan_poco : R.string.rival_quedan, quedan));
+        android.graphics.drawable.GradientDrawable fondo = new android.graphics.drawable.GradientDrawable();
+        fondo.setColor(poco ? 0xE6E53935 : 0xCC37474F);
+        fondo.setCornerRadius(100);
+        tvCarasRival.setBackground(fondo);
+        if (animar) {
+            tvCarasRival.animate().cancel();
+            tvCarasRival.setScaleX(1.35f);
+            tvCarasRival.setScaleY(1.35f);
+            tvCarasRival.animate().scaleX(1f).scaleY(1f).setDuration(450)
+                    .setInterpolator(new android.view.animation.OvershootInterpolator(3f)).start();
+        }
     }
 
     /** Hace semitransparentes los recuadros de categorías (los botones quedan sólidos). */

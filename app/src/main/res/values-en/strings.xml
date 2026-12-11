@@ -388,4 +388,6 @@ Costs %1$d coins.</string>
     <string name="tip_preguntar_diario">Tap ASK and pick a question. For example: Is it a man?</string>
     <string name="ver_tablero">👁 See board</string>
     <string name="tip_ver_tablero">Press and hold 👁 to see the board without closing the questions.</string>
+    <string name="rival_quedan">🤖 %1$d left</string>
+    <string name="rival_quedan_poco">🔥 Only %1$d left!</string>
 </resources>
