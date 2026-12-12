@@ -731,14 +731,14 @@
             android:maxLines="2"
             android:minHeight="0dp"
             android:minWidth="0dp"
-            android:paddingBottom="9dp"
+            android:paddingBottom="10dp"
             android:paddingLeft="0dp"
             android:paddingRight="0dp"
-            android:paddingTop="0dp"
+            android:paddingTop="2dp"
             android:text="@string/adivinar"
             android:textAllCaps="false"
             android:textColor="@android:color/white"
-            android:textSize="13sp"
+            android:textSize="12sp"
             android:visibility="visible" />
 
         <Button

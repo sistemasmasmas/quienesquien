@@ -3028,7 +3028,7 @@ public class Juego extends Activity {
         String emo = cancelar ? "✖" : "🎯";
         String t = emo + "\n" + getString(cancelar ? R.string.cancelar_corto : R.string.adivinar_corto);
         android.text.SpannableString sp = new android.text.SpannableString(t);
-        sp.setSpan(new android.text.style.RelativeSizeSpan(1.5f), 0, emo.length(), 0);
+        sp.setSpan(new android.text.style.RelativeSizeSpan(1.25f), 0, emo.length(), 0);
         return sp;
     }
 
