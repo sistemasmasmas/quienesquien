@@ -3051,7 +3051,8 @@ public class Juego extends Activity {
                 for (int id : new int[]{R.id.btnBack, R.id.btnOpciones, R.id.btnMonedas, R.id.btnSalvavidas, R.id.btnAdivinar}) {
                     View b = findViewById(id);
                     android.view.ViewGroup.LayoutParams lp = b.getLayoutParams();
-                    lp.width = lado;
+                    // Adivinar un poco más ancho para que entre la palabra
+                    lp.width = id == R.id.btnAdivinar ? (int) (lado * 1.45f) : lado;
                     lp.height = lado;
                     b.setLayoutParams(lp);
                 }

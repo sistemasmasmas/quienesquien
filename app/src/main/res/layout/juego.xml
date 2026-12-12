@@ -724,21 +724,21 @@
         <Button
             android:id="@+id/btnAdivinar"
             style="@style/BotonRedondo"
-            android:background="@drawable/circulo_turquesa"
+            android:background="@drawable/button_states_turquesa"
             android:gravity="center"
             android:includeFontPadding="false"
             android:lineSpacingMultiplier="0.9"
             android:maxLines="2"
             android:minHeight="0dp"
             android:minWidth="0dp"
-            android:paddingBottom="7dp"
+            android:paddingBottom="9dp"
             android:paddingLeft="0dp"
             android:paddingRight="0dp"
             android:paddingTop="0dp"
             android:text="@string/adivinar"
             android:textAllCaps="false"
             android:textColor="@android:color/white"
-            android:textSize="11sp"
+            android:textSize="13sp"
             android:visibility="visible" />
 
         <Button
