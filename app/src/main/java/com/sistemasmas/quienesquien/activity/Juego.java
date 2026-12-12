@@ -265,7 +265,10 @@ public class Juego extends Activity {
 
         //BOTONES
         btnPreguntar = (Button) findViewById(R.id.btnPreguntar);
+        btnPreguntar.setText(textoPreguntar(false));
+        ajustarBarra();
         btnAdivinar = (Button) findViewById(R.id.btnAdivinar);
+        btnAdivinar.setText(textoAdivinar(false));
         btnOpciones = (ImageButton) findViewById(R.id.btnOpciones);
         btnBack = (ImageButton) findViewById(R.id.btnBack);
         btnMonedas = (ImageButton) findViewById(R.id.btnMonedas);
@@ -345,6 +348,7 @@ public class Juego extends Activity {
         yo = getIntent().getIntExtra(EXTRA_YO, 1);
         if (sala == null) online = false;
         if (!diario) crearContadorRival();
+        else crearContadorPreguntas();
         if (online) crearReacciones();
         TableroPropio.setForzarOriginal(online);
         TableroPropio.iniciar(this);
@@ -469,7 +473,7 @@ public class Juego extends Activity {
                         btnMonedas.setVisibility(View.INVISIBLE);
                         btnOpciones.setVisibility(View.INVISIBLE);
                         btnPreguntar.setVisibility(View.INVISIBLE);
-                        btnAdivinar.setText(getString(R.string.cancelar));
+                        btnAdivinar.setText(textoAdivinar(true));
                         new StyleableToast.Builder(Juego.this)
                                 .text(getString(R.string.toca_para_adivinar))
                                 .typeface(type)
@@ -497,7 +501,7 @@ public class Juego extends Activity {
                             btnMonedas.setVisibility(View.VISIBLE);
                             btnOpciones.setVisibility(View.VISIBLE);
                             btnPreguntar.setVisibility(View.VISIBLE);
-                            btnAdivinar.setText(getString(R.string.adivinar));
+                            btnAdivinar.setText(textoAdivinar(false));
                             adivinar=false;
                             actualizarBloqueo();
                             for (int i = 0; i < listaDePersonajesValidos1.size(); i++) {
@@ -972,6 +976,7 @@ public class Juego extends Activity {
     //AL HACER CLIC EN LA PREGUNTA MUESTRE UN DIALOG CON LA RESPUESTA
     public void realizarPregunta(View v) {
         preguntasHechas++;
+        actualizarContadorPreguntas();
         preguntaSeleccionada = v.getId();
         switch (v.getId()) {
             case R.id.pregunta1:
@@ -2636,7 +2641,7 @@ public class Juego extends Activity {
         btnNo.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                btnAdivinar.setText(getString(R.string.adivinar));
+                btnAdivinar.setText(textoAdivinar(false));
                 btnAdivinar.setVisibility(View.VISIBLE);
                 btnBack.setVisibility(View.VISIBLE);
                 btnMonedas.setVisibility(View.VISIBLE);
@@ -2974,8 +2979,8 @@ public class Juego extends Activity {
 
         android.widget.FrameLayout.LayoutParams lp = new android.widget.FrameLayout.LayoutParams(
                 android.view.ViewGroup.LayoutParams.WRAP_CONTENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
-                android.view.Gravity.TOP | android.view.Gravity.CENTER_HORIZONTAL);
-        addContentView(cajaCarasRival, lp);
+                android.view.Gravity.CENTER);
+        ((android.view.ViewGroup) findViewById(R.id.lugarContador)).addView(cajaCarasRival, lp);
         cajaCarasRival.post(new Runnable() {
             @Override
             public void run() {
@@ -2983,6 +2988,90 @@ public class Juego extends Activity {
                 actualizarCarasRival(false);
             }
         });
+    }
+
+    // ---- Personaje del día: en vez del rival, cuántas preguntas llevás ----
+    private TextView tvContadorPreguntas;
+
+    private void crearContadorPreguntas() {
+        float dn = getResources().getDisplayMetrics().density;
+        tvContadorPreguntas = new TextView(this);
+        tvContadorPreguntas.setTextColor(Color.WHITE);
+        tvContadorPreguntas.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 16);
+        tvContadorPreguntas.setPadding((int) (16 * dn), (int) (6 * dn), (int) (16 * dn), (int) (8 * dn));
+        android.graphics.drawable.GradientDrawable fondo = new android.graphics.drawable.GradientDrawable();
+        fondo.setColor(0xCCA569BD);
+        fondo.setCornerRadius(16 * dn);
+        tvContadorPreguntas.setBackground(fondo);
+        ((android.view.ViewGroup) findViewById(R.id.lugarContador)).addView(tvContadorPreguntas,
+                new android.widget.FrameLayout.LayoutParams(android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
+                        android.view.ViewGroup.LayoutParams.WRAP_CONTENT, android.view.Gravity.CENTER));
+        tvContadorPreguntas.post(new Runnable() {
+            @Override
+            public void run() {
+                if (type != null) tvContadorPreguntas.setTypeface(type);
+                actualizarContadorPreguntas();
+            }
+        });
+    }
+
+    private void actualizarContadorPreguntas() {
+        if (tvContadorPreguntas == null) return;
+        tvContadorPreguntas.setText(getString(R.string.contador_preguntas, preguntasHechas));
+        tvContadorPreguntas.setScaleX(1.2f);
+        tvContadorPreguntas.setScaleY(1.2f);
+        tvContadorPreguntas.animate().scaleX(1f).scaleY(1f).setDuration(350).start();
+    }
+
+    // ---- Textos de los botones de acción ----
+    private CharSequence textoAdivinar(boolean cancelar) {
+        String emo = cancelar ? "✖" : "🎯";
+        String t = emo + "\n" + getString(cancelar ? R.string.cancelar_corto : R.string.adivinar_corto);
+        android.text.SpannableString sp = new android.text.SpannableString(t);
+        sp.setSpan(new android.text.style.RelativeSizeSpan(2.1f), 0, emo.length(), 0);
+        return sp;
+    }
+
+    private CharSequence textoPreguntar(boolean listo) {
+        return getString(listo ? R.string.boton_listo : R.string.boton_preguntar);
+    }
+
+    /** Botones redondos del tamaño de la barra; Adivinar "late" cuando te quedan pocas caras. */
+    private void ajustarBarra() {
+        final View barra = findViewById(R.id.linearBotones);
+        barra.post(new Runnable() {
+            @Override
+            public void run() {
+                int lado = barra.getHeight() - barra.getPaddingTop() - (int) (2 * getResources().getDisplayMetrics().density);
+                if (lado <= 0) return;
+                for (int id : new int[]{R.id.btnBack, R.id.btnOpciones, R.id.btnMonedas, R.id.btnSalvavidas, R.id.btnAdivinar}) {
+                    View b = findViewById(id);
+                    android.view.ViewGroup.LayoutParams lp = b.getLayoutParams();
+                    lp.width = lado;
+                    lp.height = lado;
+                    b.setLayoutParams(lp);
+                }
+            }
+        });
+    }
+
+    private boolean adivinarLatiendo = false;
+
+    private void revisarBrilloAdivinar() {
+        int quedan = 24 - new java.util.HashSet<>(listaDePersonajesATachar1).size();
+        boolean latir = quedan <= 3 && miTurno && !adivinar;
+        if (latir == adivinarLatiendo) return;
+        adivinarLatiendo = latir;
+        btnAdivinar.clearAnimation();
+        if (latir) {
+            android.view.animation.ScaleAnimation a = new android.view.animation.ScaleAnimation(1f, 1.12f, 1f, 1.12f,
+                    android.view.animation.Animation.RELATIVE_TO_SELF, 0.5f,
+                    android.view.animation.Animation.RELATIVE_TO_SELF, 0.5f);
+            a.setDuration(550);
+            a.setRepeatMode(android.view.animation.Animation.REVERSE);
+            a.setRepeatCount(android.view.animation.Animation.INFINITE);
+            btnAdivinar.startAnimation(a);
+        }
     }
 
     /** Verde con todas, amarillo a la mitad, rojo cuando le quedan pocas. */
@@ -3419,7 +3508,7 @@ public class Juego extends Activity {
             for (int x : listaDePersonajesATachar1) if (isBackVisible[x]) carasClickeadas1.add(x);
             if (bajandoClasico) {
                 esperandoListo = false;
-                btnPreguntar.setText(getString(R.string.preguntar));
+                btnPreguntar.setText(textoPreguntar(false));
                 btnPreguntar.setBackgroundResource(R.drawable.button_states_rosa);
             } else {
                 // Fuera de la bajada: las que faltaban se bajan ya, para no trabar la próxima
@@ -3497,7 +3586,7 @@ public class Juego extends Activity {
 
     private void programarTurnoMaquinaClasico() {
         esperandoListo = true;
-        btnPreguntar.setText(getString(R.string.listo));
+        btnPreguntar.setText(textoPreguntar(true));
         btnPreguntar.setBackgroundResource(R.drawable.button_states_verde);
         btnPreguntar.setVisibility(View.VISIBLE);
         btnAdivinar.setVisibility(View.VISIBLE);
@@ -3517,7 +3606,7 @@ public class Juego extends Activity {
 
     private void terminarFichasClasico() {
         esperandoListo = false;
-        btnPreguntar.setText(getString(R.string.preguntar));
+        btnPreguntar.setText(textoPreguntar(false));
         btnPreguntar.setBackgroundResource(R.drawable.button_states_rosa);
         // Durante el turno de la máquina no se puede preguntar ni adivinar
         setMiTurno(false);
@@ -3578,7 +3667,7 @@ public class Juego extends Activity {
             }
         }
         adivinar = false;
-        btnAdivinar.setText(getString(R.string.adivinar));
+        btnAdivinar.setText(textoAdivinar(false));
         if (clasico()) {
             habilitarFichasClasico();
         }
@@ -3610,6 +3699,7 @@ public class Juego extends Activity {
         bloquear(btnPreguntar, preguntarOk);
         bloquear(btnAdivinar, adivinarOk);
         bloquear(findViewById(R.id.btnSalvavidas), salvavidasOk);
+        revisarBrilloAdivinar();
     }
 
     private void bloquear(View b, boolean habilitado) {

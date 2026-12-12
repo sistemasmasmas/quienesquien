@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Botón redondo con "sombra" abajo; al apretarlo baja -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <layer-list>
+            <item android:top="5dp">
+                <shape android:shape="oval"><solid android:color="@color/naranja"/></shape>
+            </item>
+        </layer-list>
+    </item>
+    <item>
+        <layer-list>
+            <item android:top="5dp">
+                <shape android:shape="oval"><solid android:color="@color/transparente"/></shape>
+            </item>
+            <item android:bottom="5dp">
+                <shape android:shape="oval"><solid android:color="@color/naranja"/></shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

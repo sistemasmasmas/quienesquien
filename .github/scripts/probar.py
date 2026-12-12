@@ -58,7 +58,7 @@ def aceptar_respuesta():
 
 def bajar_fichas():
     """En modo asistido: toca las 24 fichas (solo responden las que hay que bajar)."""
-    for y in (114, 336, 559, 781):
+    for y in (117, 351, 585, 819):
         for x in (200, 576, 952, 1328, 1704, 2081):
             adb("shell", "input", "tap", str(x), str(y))
             time.sleep(0.25)

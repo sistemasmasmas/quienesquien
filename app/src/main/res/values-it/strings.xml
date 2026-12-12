@@ -401,4 +401,9 @@ Costa %1$d monete.</string>
     <string name="revancha_aceptar">✅ Accetto la rivincita!</string>
     <string name="revancha_rival_pide">🔁 Il tuo avversario vuole la rivincita!</string>
     <string name="revancha_esperando">🔁 Rivincita chiesta. In attesa che l\'avversario accetti…</string>
+    <string name="adivinar_corto">Indovina</string>
+    <string name="cancelar_corto">Annulla</string>
+    <string name="boton_preguntar">❓ Chiedi</string>
+    <string name="boton_listo">✅ Pronto!</string>
+    <string name="contador_preguntas">❓ Domande: %1$d</string>
 </resources>

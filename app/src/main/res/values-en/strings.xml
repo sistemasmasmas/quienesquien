@@ -413,4 +413,9 @@ Costs %1$d coins.</string>
     <string name="revancha_aceptar">✅ Accept rematch!</string>
     <string name="revancha_rival_pide">🔁 Your rival wants a rematch!</string>
     <string name="revancha_esperando">🔁 Rematch requested. Waiting for your rival to accept…</string>
+    <string name="adivinar_corto">Guess</string>
+    <string name="cancelar_corto">Cancel</string>
+    <string name="boton_preguntar">❓ Ask</string>
+    <string name="boton_listo">✅ Ready!</string>
+    <string name="contador_preguntas">❓ Questions: %1$d</string>
 </resources>

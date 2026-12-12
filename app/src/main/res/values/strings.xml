@@ -417,4 +417,9 @@ Cuesta %1$d monedas.</string>
     <string name="revancha_aceptar">✅ ¡Acepto la revancha!</string>
     <string name="revancha_rival_pide">🔁 ¡Tu rival quiere la revancha!</string>
     <string name="revancha_esperando">🔁 Revancha pedida. Esperando que tu rival la acepte…</string>
+    <string name="adivinar_corto">Adivinar</string>
+    <string name="cancelar_corto">Cancelar</string>
+    <string name="boton_preguntar">❓ Preguntar</string>
+    <string name="boton_listo">✅ ¡Listo!</string>
+    <string name="contador_preguntas">❓ Preguntas: %1$d</string>
 </resources>
