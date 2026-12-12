@@ -343,7 +343,7 @@ public class Juego extends Activity {
         sala = getIntent().getStringExtra(EXTRA_SALA);
         yo = getIntent().getIntExtra(EXTRA_YO, 1);
         if (sala == null) online = false;
-        if (!online && !diario) crearContadorRival();
+        if (!diario) crearContadorRival();
         TableroPropio.setForzarOriginal(online);
         TableroPropio.iniciar(this);
         // Tablero clásico o 24 personajes sorteados (en el online la semilla la elige quien crea la sala)
@@ -2739,22 +2739,46 @@ public class Juego extends Activity {
         }, demora);
     }
 
-    // ---- Cuántas caras le quedan a la máquina (para meter presión) ----
+    // ---- Cuántas caras le quedan al rival (para meter presión): texto + barrita que se consume ----
     private TextView tvCarasRival;
+    private android.widget.LinearLayout cajaCarasRival;
+    private View barraRival;
+    private int barraAncho, quedanMostradas = 24;
 
     private void crearContadorRival() {
+        float dn = getResources().getDisplayMetrics().density;
+        cajaCarasRival = new android.widget.LinearLayout(this);
+        cajaCarasRival.setOrientation(android.widget.LinearLayout.VERTICAL);
+        cajaCarasRival.setGravity(android.view.Gravity.CENTER_HORIZONTAL);
+        cajaCarasRival.setPadding((int) (12 * dn), (int) (2 * dn), (int) (12 * dn), (int) (6 * dn));
+        android.graphics.drawable.GradientDrawable fondo = new android.graphics.drawable.GradientDrawable();
+        fondo.setColor(0xCC37474F);
+        fondo.setCornerRadius(16 * dn);
+        cajaCarasRival.setBackground(fondo);
+
         tvCarasRival = new TextView(this);
         tvCarasRival.setTextColor(Color.WHITE);
-        tvCarasRival.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 15);
+        tvCarasRival.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 14);
         tvCarasRival.setGravity(android.view.Gravity.CENTER);
-        int ph = (int) (14 * getResources().getDisplayMetrics().density);
-        int pv = (int) (3 * getResources().getDisplayMetrics().density);
-        tvCarasRival.setPadding(ph, pv, ph, pv + pv / 2);
+        cajaCarasRival.addView(tvCarasRival);
+
+        barraAncho = (int) (150 * dn);
+        android.widget.FrameLayout pista = new android.widget.FrameLayout(this);
+        android.graphics.drawable.GradientDrawable fondoPista = new android.graphics.drawable.GradientDrawable();
+        fondoPista.setColor(0x55FFFFFF);
+        fondoPista.setCornerRadius(5 * dn);
+        pista.setBackground(fondoPista);
+        barraRival = new View(this);
+        pista.addView(barraRival, new android.widget.FrameLayout.LayoutParams(barraAncho, (int) (8 * dn)));
+        android.widget.LinearLayout.LayoutParams lpPista = new android.widget.LinearLayout.LayoutParams(barraAncho, (int) (8 * dn));
+        lpPista.topMargin = (int) (2 * dn);
+        cajaCarasRival.addView(pista, lpPista);
+
         android.widget.FrameLayout.LayoutParams lp = new android.widget.FrameLayout.LayoutParams(
                 android.view.ViewGroup.LayoutParams.WRAP_CONTENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
                 android.view.Gravity.TOP | android.view.Gravity.CENTER_HORIZONTAL);
-        addContentView(tvCarasRival, lp);
-        tvCarasRival.post(new Runnable() {
+        addContentView(cajaCarasRival, lp);
+        cajaCarasRival.post(new Runnable() {
             @Override
             public void run() {
                 if (type != null) tvCarasRival.setTypeface(type);
@@ -2763,23 +2787,52 @@ public class Juego extends Activity {
         });
     }
 
+    /** Verde con todas, amarillo a la mitad, rojo cuando le quedan pocas. */
+    private static int colorBarra(int quedan) {
+        float f = Math.max(0f, Math.min(1f, (quedan - 3) / 21f));   // 1 = 24 caras, 0 = 3 o menos
+        return Color.HSVToColor(new float[]{f * 120f, 0.85f, 0.95f});
+    }
+
+    private void pintarBarra(float quedan) {
+        android.view.ViewGroup.LayoutParams lp = barraRival.getLayoutParams();
+        lp.width = Math.max((int) (barraAncho * quedan / 24f), (int) (8 * getResources().getDisplayMetrics().density));
+        barraRival.setLayoutParams(lp);
+        android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
+        g.setColor(colorBarra(Math.round(quedan)));
+        g.setCornerRadius(5 * getResources().getDisplayMetrics().density);
+        barraRival.setBackground(g);
+    }
+
     private void actualizarCarasRival(boolean animar) {
         if (tvCarasRival == null) return;
         int quedan = 24;
         for (int i = 1; i < 25; i++) if (isBackVisibleContrincante[i]) quedan--;
         boolean poco = quedan <= 5;
-        tvCarasRival.setText(getString(poco ? R.string.rival_quedan_poco : R.string.rival_quedan, quedan));
-        android.graphics.drawable.GradientDrawable fondo = new android.graphics.drawable.GradientDrawable();
-        fondo.setColor(poco ? 0xE6E53935 : 0xCC37474F);
-        fondo.setCornerRadius(100);
-        tvCarasRival.setBackground(fondo);
-        if (animar) {
-            tvCarasRival.animate().cancel();
-            tvCarasRival.setScaleX(1.35f);
-            tvCarasRival.setScaleY(1.35f);
-            tvCarasRival.animate().scaleX(1f).scaleY(1f).setDuration(450)
-                    .setInterpolator(new android.view.animation.OvershootInterpolator(3f)).start();
+        String txt = getString(poco ? R.string.rival_quedan_poco : R.string.rival_quedan, quedan);
+        if (online) txt = txt.replace("🤖", "👤");
+        tvCarasRival.setText(txt);
+        tvCarasRival.setTextColor(poco ? 0xFFFF8A80 : Color.WHITE);
+        final int desde = quedanMostradas;
+        quedanMostradas = quedan;
+        if (!animar || desde == quedan) {
+            pintarBarra(quedan);
+            return;
         }
+        android.animation.ValueAnimator va = android.animation.ValueAnimator.ofFloat(desde, quedan);
+        va.setDuration(900);
+        va.setInterpolator(new android.view.animation.DecelerateInterpolator());
+        va.addUpdateListener(new android.animation.ValueAnimator.AnimatorUpdateListener() {
+            @Override
+            public void onAnimationUpdate(android.animation.ValueAnimator a) {
+                pintarBarra((float) a.getAnimatedValue());
+            }
+        });
+        va.start();
+        cajaCarasRival.animate().cancel();
+        cajaCarasRival.setScaleX(1.25f);
+        cajaCarasRival.setScaleY(1.25f);
+        cajaCarasRival.animate().scaleX(1f).scaleY(1f).setDuration(450)
+                .setInterpolator(new android.view.animation.OvershootInterpolator(3f)).start();
     }
 
     /** Hace semitransparentes los recuadros de categorías (los botones quedan sólidos). */
