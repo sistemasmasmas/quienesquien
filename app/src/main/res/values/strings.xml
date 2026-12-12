@@ -62,7 +62,7 @@
     <string name="libre">LIBRE</string>
     <string name="adivinar">ADIVINAR</string>
     <string name="video_continuar">Ver video y continuar</string>
-    <string name="deseas_adivinar">Deseas adivinar?</string>
+    <string name="deseas_adivinar">¿Querés adivinar?</string>
     <string name="adivina_contrincante">Éste es tu personaje?</string>
 
     <string name="elige_personaje">Elegí tu personaje</string>
@@ -77,7 +77,7 @@
     <string name="quitar_giro_autom">Desde el botón de ajustes podés desactivar el giro automático. Así, podrás dar vuelta los jugadores manualmente, haciendo clic sobre los mismos.</string>
     <string name="giro_autom_off">Cuando te respondan tendrás tú que girar los personajes que no cumplan con la característica.</string>
     <string name="giro_autom_on">Cuando te respondan los personajes que no cumplan con la característica giraran automaticamente.</string>
-    <string name="clic_personaje">Haz clic sobre el personaje a adivinar.</string>
+    <string name="clic_personaje">Tocá el personaje que querés adivinar.</string>
 
     <string name="cancelar">Cancelar</string>
     <string name="estadisticas">Estadísticas</string>
