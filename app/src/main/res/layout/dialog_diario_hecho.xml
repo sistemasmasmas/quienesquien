@@ -9,10 +9,16 @@
         android:layout_height="wrap_content"
         android:layout_centerInParent="true"
         android:background="@drawable/button_selector_blanco"
-        android:gravity="center_horizontal"
-        android:minWidth="380dp"
-        android:orientation="vertical"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
         android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:minWidth="300dp"
+        android:orientation="vertical">
 
         <TextView
             android:id="@+id/tvDiarioTitulo"
@@ -73,5 +79,40 @@
                 android:textColor="@android:color/white"
                 android:textSize="18sp" />
         </LinearLayout>
+    </LinearLayout>
+
+    <!-- Estadísticas del Personaje del día, al estilo Wordle -->
+    <LinearLayout
+        android:id="@+id/llEstadDiario"
+        android:layout_width="260dp"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="18dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvEstadDiarioTitulo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/diario_est_titulo"
+            android:textColor="#A569BD"
+            android:textSize="18sp" />
+
+        <TextView
+            android:id="@+id/tvEstadDiarioNumeros"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:gravity="center"
+            android:textColor="#555555"
+            android:textSize="14sp" />
+
+        <LinearLayout
+            android:id="@+id/llHistograma"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:orientation="vertical" />
+    </LinearLayout>
     </LinearLayout>
 </RelativeLayout>

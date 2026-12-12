@@ -395,4 +395,22 @@ Costs %1$d coins.</string>
     <string name="guia_modo_asistido">👆 I tap them (with help)</string>
     <string name="guia_modo_clasico">🃏 Like the board game (no help)</string>
     <string name="guia_modo_nota">You can change it anytime in Options ⚙️</string>
+    <string name="titulo_1">Rookie detective</string>
+    <string name="titulo_2">Apprentice</string>
+    <string name="titulo_3">Investigator</string>
+    <string name="titulo_4">Sleuth</string>
+    <string name="titulo_5">Inspector</string>
+    <string name="titulo_6">Star detective</string>
+    <string name="titulo_7">Master detective</string>
+    <string name="titulo_8">Sherlock</string>
+    <string name="titulo_9">Legend</string>
+    <string name="nivel_etiqueta">%1$s · Level %2$d</string>
+    <string name="xp_ganada">+%1$d XP · %2$s</string>
+    <string name="nivel_subiste">🎉 You reached level %1$d!\nYou are now %2$s</string>
+    <string name="diario_est_titulo">📊 Your stats</string>
+    <string name="diario_est_numeros">Played %1$d · Won %2$d%% · Streak %3$d (best %4$d)</string>
+    <string name="revancha">🔁 Rematch!</string>
+    <string name="revancha_aceptar">✅ Accept rematch!</string>
+    <string name="revancha_rival_pide">🔁 Your rival wants a rematch!</string>
+    <string name="revancha_esperando">🔁 Rematch requested. Waiting for your rival to accept…</string>
 </resources>

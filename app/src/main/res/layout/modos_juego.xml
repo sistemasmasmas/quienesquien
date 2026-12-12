@@ -208,10 +208,33 @@
                 android:id="@+id/tvSubtituloJuego"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="6dp"
                 android:text="@string/subtitulo_juego"
                 android:textColor="#555555"
                 android:textSize="18sp" />
+
+            <!-- Nivel y título del jugador, con barrita de progreso -->
+            <TextView
+                android:id="@+id/tvNivelMenu"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textColor="#A569BD"
+                android:textSize="15sp" />
+
+            <FrameLayout
+                android:id="@+id/pistaNivelMenu"
+                android:layout_width="140dp"
+                android:layout_height="6dp"
+                android:layout_marginBottom="6dp"
+                android:layout_marginTop="2dp"
+                android:background="#22000000">
+
+                <View
+                    android:id="@+id/barraNivelMenu"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:background="#A569BD" />
+            </FrameLayout>
 
             <GridLayout
                 android:id="@+id/gridCaras"

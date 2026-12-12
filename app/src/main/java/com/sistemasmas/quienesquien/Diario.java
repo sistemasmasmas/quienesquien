@@ -102,4 +102,85 @@ public final class Diario {
         i.putExtra(android.content.Intent.EXTRA_TEXT, textoCompartir(c, n));
         c.startActivity(android.content.Intent.createChooser(i, c.getString(R.string.online_compartir)));
     }
+
+    // ---- Estadísticas (al estilo Wordle) ----
+
+    /** Grupos del gráfico: en cuántas preguntas lo adivinaste. */
+    public static final String[] GRUPOS = {"≤3", "4", "5", "6", "7", "8", "9", "10+"};
+
+    public static int grupo(int preguntas) {
+        if (preguntas <= 3) return 0;
+        if (preguntas >= 10) return 7;
+        return preguntas - 3;
+    }
+
+    public static class Estad {
+        public int jugados, ganados, racha, mejorRacha;
+        public int[] reparto = new int[GRUPOS.length];
+    }
+
+    public static Estad estadisticas(Context c) {
+        Estad e = new Estad();
+        int hoy = numeroDeHoy();
+        int seguidos = 0;
+        for (int n = 1; n <= hoy; n++) {
+            int r = resultado(c, n);
+            if (r < 0) {
+                if (n < hoy) seguidos = 0;   // hoy todavía se puede jugar
+                continue;
+            }
+            e.jugados++;
+            if (r < 100) {
+                e.ganados++;
+                e.reparto[grupo(r)]++;
+                seguidos++;
+            } else {
+                seguidos = 0;
+            }
+            e.mejorRacha = Math.max(e.mejorRacha, seguidos);
+        }
+        e.racha = seguidos;
+        return e;
+    }
+
+    /** Arma las barras del gráfico dentro de "caja"; resalta la de hoy. */
+    public static void dibujarReparto(Context c, android.widget.LinearLayout caja, android.graphics.Typeface fuente) {
+        caja.removeAllViews();
+        Estad e = estadisticas(c);
+        int hoy = resultado(c, numeroDeHoy());
+        int grupoHoy = hoy >= 0 && hoy < 100 ? grupo(hoy) : -1;
+        int max = 1;
+        for (int v : e.reparto) max = Math.max(max, v);
+        float d = c.getResources().getDisplayMetrics().density;
+        int anchoMax = (int) (190 * d);
+        for (int g = 0; g < GRUPOS.length; g++) {
+            android.widget.LinearLayout fila = new android.widget.LinearLayout(c);
+            fila.setOrientation(android.widget.LinearLayout.HORIZONTAL);
+            fila.setGravity(android.view.Gravity.CENTER_VERTICAL);
+            android.widget.TextView et = new android.widget.TextView(c);
+            et.setText(GRUPOS[g]);
+            et.setTextColor(0xFF555555);
+            et.setTextSize(13);
+            et.setWidth((int) (34 * d));
+            if (fuente != null) et.setTypeface(fuente);
+            fila.addView(et);
+            android.widget.TextView barra = new android.widget.TextView(c);
+            barra.setText(String.valueOf(e.reparto[g]));
+            barra.setTextColor(0xFFFFFFFF);
+            barra.setTextSize(12);
+            barra.setGravity(android.view.Gravity.END | android.view.Gravity.CENTER_VERTICAL);
+            barra.setPadding(0, 0, (int) (6 * d), 0);
+            if (fuente != null) barra.setTypeface(fuente);
+            android.graphics.drawable.GradientDrawable fondo = new android.graphics.drawable.GradientDrawable();
+            fondo.setColor(g == grupoHoy ? 0xFF2ECC71 : 0xFFA569BD);
+            fondo.setCornerRadius(5 * d);
+            barra.setBackground(fondo);
+            int ancho = (int) (22 * d) + (anchoMax - (int) (22 * d)) * e.reparto[g] / max;
+            android.widget.LinearLayout.LayoutParams lp = new android.widget.LinearLayout.LayoutParams(ancho, (int) (17 * d));
+            lp.topMargin = (int) (2 * d);
+            lp.bottomMargin = (int) (2 * d);
+            fila.addView(barra, lp);
+            caja.addView(fila);
+        }
+    }
 }

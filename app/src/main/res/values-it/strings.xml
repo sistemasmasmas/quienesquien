@@ -383,4 +383,22 @@ Costa %1$d monete.</string>
     <string name="guia_modo_asistido">👆 Le tocco io (con aiuto)</string>
     <string name="guia_modo_clasico">🃏 Come il gioco da tavolo (senza aiuto)</string>
     <string name="guia_modo_nota">Puoi cambiarlo quando vuoi nelle Opzioni ⚙️</string>
+    <string name="titulo_1">Detective novellino</string>
+    <string name="titulo_2">Apprendista</string>
+    <string name="titulo_3">Investigatore</string>
+    <string name="titulo_4">Segugio</string>
+    <string name="titulo_5">Ispettore</string>
+    <string name="titulo_6">Detective stella</string>
+    <string name="titulo_7">Gran detective</string>
+    <string name="titulo_8">Sherlock</string>
+    <string name="titulo_9">Leggenda</string>
+    <string name="nivel_etiqueta">%1$s · Livello %2$d</string>
+    <string name="xp_ganada">+%1$d XP · %2$s</string>
+    <string name="nivel_subiste">🎉 Sei salito al livello %1$d!\nOra sei %2$s</string>
+    <string name="diario_est_titulo">📊 Le tue statistiche</string>
+    <string name="diario_est_numeros">Giocati %1$d · Vinti %2$d%% · Serie %3$d (migliore %4$d)</string>
+    <string name="revancha">🔁 Rivincita!</string>
+    <string name="revancha_aceptar">✅ Accetto la rivincita!</string>
+    <string name="revancha_rival_pide">🔁 Il tuo avversario vuole la rivincita!</string>
+    <string name="revancha_esperando">🔁 Rivincita chiesta. In attesa che l\'avversario accetti…</string>
 </resources>

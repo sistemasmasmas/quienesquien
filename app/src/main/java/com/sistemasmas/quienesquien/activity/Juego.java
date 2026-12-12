@@ -249,6 +249,7 @@ public class Juego extends Activity {
 
     //MONEDAS Y SALVAVIDAS
     private boolean monedasEntregadas = false;
+    private com.sistemasmas.quienesquien.Nivel.Subida subidaNivel;
     private int monedasGanadas = 0;
     private boolean usoSalvavidas = false;
     private boolean misionRegistrada = false;
@@ -344,6 +345,7 @@ public class Juego extends Activity {
         yo = getIntent().getIntExtra(EXTRA_YO, 1);
         if (sala == null) online = false;
         if (!diario) crearContadorRival();
+        if (online) crearReacciones();
         TableroPropio.setForzarOriginal(online);
         TableroPropio.iniciar(this);
         // Tablero clásico o 24 personajes sorteados (en el online la semilla la elige quien crea la sala)
@@ -2378,6 +2380,12 @@ public class Juego extends Activity {
         if (monedasGanadas > 0) {
             textoEst = textoEst + "\n" + getString(R.string.monedas_ganadas, monedasGanadas, Monedas.saldo(this));
         }
+        if (subidaNivel == null) {
+            subidaNivel = com.sistemasmas.quienesquien.Nivel.sumar(this,
+                    com.sistemasmas.quienesquien.Nivel.xpPartida(gano, online, diario, dificultad, preguntasHechas));
+        }
+        final String lineaXp = getString(R.string.xp_ganada, subidaNivel.xpGanada,
+                com.sistemasmas.quienesquien.Nivel.etiqueta(this));
         for (Logros.Logro l : logrosNuevos) {
             textoEst = textoEst + "\n" + getString(R.string.logro_resultado, getString(l.titulo));
         }
@@ -2390,6 +2398,7 @@ public class Juego extends Activity {
             }
         }
         if (!avisoMisiones.isEmpty()) textoEst = textoEst + "\n" + avisoMisiones;
+        textoEst = textoEst + "\n" + lineaXp;
         tvEstadisticas.setText(textoEst);
         tvEstadisticas.setTypeface(type);
         tvRecord.setTypeface(type);
@@ -2444,6 +2453,17 @@ public class Juego extends Activity {
         }
 
 
+        if (online) {
+            botonRevancha = btnContinuarVideo;
+            btnContinuarVideo.setVisibility(View.VISIBLE);
+            btnContinuarVideo.setText(getString(revanchaRival != null ? R.string.revancha_aceptar : R.string.revancha));
+            btnContinuarVideo.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    pedirRevancha(view);
+                }
+            });
+        }
         if (diario) {
             btnJugarDeNuevo.setText(getString(R.string.compartir_emoji));
             // El otro botón del cartel pasa a ser "Inicio"
@@ -2454,6 +2474,7 @@ public class Juego extends Activity {
                 public void onClick(View view) {
                     Intent menu = new Intent(Juego.this, ModosDeJuego.class);
                     menu.putExtra("modo_de_juego", 1);
+                    menu.putExtra(ModosDeJuego.EXTRA_VER_DIARIO, true);
                     startActivity(menu);
                     overridePendingTransition(R.anim.slide_out_back, R.anim.slide_in_back);
                     Juego.this.finish();
@@ -2494,6 +2515,18 @@ public class Juego extends Activity {
         });
 
         dialogResultado.show();
+        if (subidaNivel != null && subidaNivel.subio()) {
+            final int nv = subidaNivel.nivelDespues;
+            new Handler().postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    if (isFinishing()) return;
+                    if (sonidos != EstadoSonido.SOUND_OFF) soundPool.play(sonidoGanar, 1, 1, 2, 0, 1.25f);
+                    com.sistemasmas.quienesquien.Guia.mostrar(Juego.this, "nivel_" + nv,
+                            getString(R.string.nivel_subiste, nv, com.sistemasmas.quienesquien.Nivel.titulo(Juego.this, nv)), type);
+                }
+            }, 2600);
+        }
         final int totalMonedas = monedasGanadas + monedasMisiones;
         if (totalMonedas > 0) {
             monedasMisiones = 0;
@@ -2745,6 +2778,163 @@ public class Juego extends Activity {
                 com.sistemasmas.quienesquien.Guia.mostrar(Juego.this, clave, getString(texto), type, objetivos);
             }
         }, demora);
+    }
+
+    // ---- Online: reacciones rápidas y revancha ----
+    private static final String[] REACCIONES = {"😂", "😱", "😤", "🤔", "👏", "😎"};
+    private long ultimaReaccion = 0;
+    private String revanchaRival = null;
+    private boolean pidiendoRevancha = false;
+    private Button botonRevancha;
+
+    private void crearReacciones() {
+        final float d = getResources().getDisplayMetrics().density;
+        final android.widget.LinearLayout fila = new android.widget.LinearLayout(this);
+        fila.setOrientation(android.widget.LinearLayout.HORIZONTAL);
+        fila.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        final android.widget.LinearLayout bandeja = new android.widget.LinearLayout(this);
+        bandeja.setOrientation(android.widget.LinearLayout.HORIZONTAL);
+        android.graphics.drawable.GradientDrawable fb = new android.graphics.drawable.GradientDrawable();
+        fb.setColor(0xEEFFFFFF);
+        fb.setCornerRadius(30 * d);
+        bandeja.setBackground(fb);
+        bandeja.setPadding((int) (6 * d), 0, (int) (6 * d), 0);
+        bandeja.setVisibility(View.GONE);
+        for (int k = 0; k < REACCIONES.length; k++) {
+            final int idx = k;
+            TextView e = new TextView(this);
+            e.setText(REACCIONES[k]);
+            e.setTextSize(26);
+            e.setPadding((int) (6 * d), (int) (2 * d), (int) (6 * d), (int) (2 * d));
+            e.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    bandeja.setVisibility(View.GONE);
+                    long ahora = System.currentTimeMillis();
+                    if (ahora - ultimaReaccion < 1500) return;   // sin spam
+                    ultimaReaccion = ahora;
+                    OnlineSala.enviar(sala, yo, "reaccion", idx);
+                    mostrarReaccion(idx, false);
+                }
+            });
+            bandeja.addView(e);
+        }
+        TextView abrir = new TextView(this);
+        abrir.setText("😀");
+        abrir.setTextSize(24);
+        abrir.setGravity(android.view.Gravity.CENTER);
+        android.graphics.drawable.GradientDrawable fa = new android.graphics.drawable.GradientDrawable();
+        fa.setColor(0xCC37474F);
+        fa.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+        abrir.setBackground(fa);
+        abrir.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                bandeja.setVisibility(bandeja.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE);
+            }
+        });
+        android.widget.LinearLayout.LayoutParams lpB = new android.widget.LinearLayout.LayoutParams(
+                android.view.ViewGroup.LayoutParams.WRAP_CONTENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
+        lpB.rightMargin = (int) (6 * d);
+        fila.addView(bandeja, lpB);
+        fila.addView(abrir, new android.widget.LinearLayout.LayoutParams((int) (46 * d), (int) (46 * d)));
+        android.widget.FrameLayout.LayoutParams lp = new android.widget.FrameLayout.LayoutParams(
+                android.view.ViewGroup.LayoutParams.WRAP_CONTENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
+                android.view.Gravity.TOP | android.view.Gravity.END);
+        lp.topMargin = (int) (4 * d);
+        lp.rightMargin = (int) (6 * d);
+        addContentView(fila, lp);
+    }
+
+    /** Emoji grande que sube y se desvanece (del rival, en el centro; el tuyo, más chico a la derecha). */
+    private void mostrarReaccion(int idx, boolean delRival) {
+        if (idx < 0 || idx >= REACCIONES.length || isFinishing()) return;
+        final float d = getResources().getDisplayMetrics().density;
+        final TextView t = new TextView(this);
+        t.setText(REACCIONES[idx]);
+        t.setTextSize(delRival ? 72 : 40);
+        android.widget.FrameLayout.LayoutParams lp = new android.widget.FrameLayout.LayoutParams(
+                android.view.ViewGroup.LayoutParams.WRAP_CONTENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
+                delRival ? android.view.Gravity.CENTER : (android.view.Gravity.END | android.view.Gravity.CENTER_VERTICAL));
+        if (!delRival) lp.rightMargin = (int) (30 * d);
+        // Encima de cualquier cartel abierto: se agrega a la ventana de arriba si hay uno
+        addContentView(t, lp);
+        t.setScaleX(0.3f);
+        t.setScaleY(0.3f);
+        t.animate().scaleX(1.2f).scaleY(1.2f).setDuration(350)
+                .setInterpolator(new android.view.animation.OvershootInterpolator(3f))
+                .withEndAction(new Runnable() {
+                    @Override
+                    public void run() {
+                        t.animate().translationY(-120 * d).alpha(0f).setStartDelay(700).setDuration(900)
+                                .withEndAction(new Runnable() {
+                                    @Override
+                                    public void run() {
+                                        if (t.getParent() instanceof android.view.ViewGroup) {
+                                            ((android.view.ViewGroup) t.getParent()).removeView(t);
+                                        }
+                                    }
+                                }).start();
+                    }
+                }).start();
+        if (delRival && sonidos != EstadoSonido.SOUND_OFF) soundPool.play(sonidoBtn, 1, 1, 1, 0, 1.3f);
+    }
+
+    private void ofrecerAceptarRevancha() {
+        if (isFinishing()) return;
+        new StyleableToast.Builder(Juego.this)
+                .text(getString(R.string.revancha_rival_pide))
+                .typeface(type)
+                .textColor(Color.WHITE)
+                .backgroundColor(ContextCompat.getColor(Juego.this, R.color.naranja))
+                .duration(LENGTH_LONG)
+                .build().show();
+        if (botonRevancha != null) {
+            botonRevancha.setText(getString(R.string.revancha_aceptar));
+            botonRevancha.setScaleX(1.2f);
+            botonRevancha.setScaleY(1.2f);
+            botonRevancha.animate().scaleX(1f).scaleY(1f).setDuration(500)
+                    .setInterpolator(new android.view.animation.OvershootInterpolator(3f)).start();
+        }
+    }
+
+    private void pedirRevancha(final View boton) {
+        if (pidiendoRevancha) return;
+        pidiendoRevancha = true;
+        boton.setEnabled(false);
+        boton.setAlpha(0.6f);
+        if (revanchaRival != null) {
+            // El rival ya la pidió: me uno a su sala
+            Intent i = new Intent(this, JuegoOnline.class);
+            i.putExtra(JuegoOnline.EXTRA_CODIGO, revanchaRival);
+            startActivity(i);
+            overridePendingTransition(R.anim.slide_in, R.anim.slide_out);
+            finish();
+            return;
+        }
+        final long tableroNuevo = getIntent().getLongExtra(EXTRA_TABLERO, -1) < 0 ? -1
+                : (new java.util.Random().nextLong() & 0x7fffffffffffL);
+        OnlineSala.crear(ModoFichas.AUTOMATICO, tableroNuevo, getString(R.string.online_sin_conexion), new OnlineSala.Resultado() {
+            @Override
+            public void ok(String codigo) {
+                if (isFinishing()) return;
+                OnlineSala.enviar(sala, yo, "revancha", Integer.parseInt(codigo));
+                Intent i = new Intent(Juego.this, JuegoOnline.class);
+                i.putExtra(JuegoOnline.EXTRA_ESPERAR, codigo);
+                i.putExtra(JuegoOnline.EXTRA_TABLERO_REVANCHA, tableroNuevo);
+                startActivity(i);
+                overridePendingTransition(R.anim.slide_in, R.anim.slide_out);
+                finish();
+            }
+
+            @Override
+            public void error(String mensaje) {
+                pidiendoRevancha = false;
+                boton.setEnabled(true);
+                boton.setAlpha(1f);
+                Toast.makeText(Juego.this, mensaje, Toast.LENGTH_LONG).show();
+            }
+        });
     }
 
     // ---- Cuántas caras le quedan al rival (para meter presión): texto + barrita que se consume ----
@@ -3009,6 +3199,11 @@ public class Juego extends Activity {
                         resultado = 0;
                     }
                     resultado();
+                } else if ("reaccion".equals(tipo)) {
+                    mostrarReaccion(v, true);
+                } else if ("revancha".equals(tipo)) {
+                    revanchaRival = String.format(java.util.Locale.ROOT, "%04d", v);
+                    ofrecerAceptarRevancha();
                 } else if ("abandono".equals(tipo)) {
                     if (finOnline) return;
                     finOnline = true;

@@ -135,6 +135,13 @@ public class JuegoOnline extends Activity {
         if (getIntent().getBooleanExtra(EXTRA_MUNDO, false)) {
             buscarEnElMundo();
         }
+        // Revancha: ya se creó la sala, queda esperando que el rival acepte
+        String revancha = getIntent().getStringExtra(EXTRA_ESPERAR);
+        if (revancha != null) {
+            tablero = getIntent().getLongExtra(EXTRA_TABLERO_REVANCHA, -1);
+            salaCreada(revancha);
+            tvEstado.setText(getString(R.string.revancha_esperando));
+        }
         // Llegó desde un link de desafío: se une directo a la sala
         String delLink = getIntent().getStringExtra(EXTRA_CODIGO);
         if (delLink != null && delLink.length() == 4) {
@@ -180,6 +187,7 @@ public class JuegoOnline extends Activity {
 
     public static final String EXTRA_MUNDO = "mundo";
     public static final String EXTRA_CODIGO = "codigo";
+    public static final String EXTRA_ESPERAR = "esperar", EXTRA_TABLERO_REVANCHA = "tablero_revancha";
     private final android.os.Handler reloj = new android.os.Handler();
 
     // Emparejar con cualquier persona que esté buscando partida

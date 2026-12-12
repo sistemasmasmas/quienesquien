@@ -83,6 +83,19 @@ public class ModosDeJuego extends Activity {
 
     Animation animAnticipateOvershoot, animAnticipateDesdeAbajo;
     Typeface type;
+    public static final String EXTRA_VER_DIARIO = "ver_diario";
+
+    private void pintarNivel() {
+        TextView tv = (TextView) findViewById(R.id.tvNivelMenu);
+        View barra = findViewById(R.id.barraNivelMenu);
+        if (tv == null || barra == null) return;
+        tv.setText(com.sistemasmas.quienesquien.Nivel.etiqueta(this));
+        if (type != null) tv.setTypeface(type);
+        android.view.ViewGroup.LayoutParams lp = barra.getLayoutParams();
+        lp.width = (int) (140 * getResources().getDisplayMetrics().density
+                * Math.max(0.03f, com.sistemasmas.quienesquien.Nivel.progreso(this)));
+        barra.setLayoutParams(lp);
+    }
     private Dialog dialogOpciones = null;
     private Dialog dialogComoJugar = null;
     private Dialog dialogInformacion = null;
@@ -1031,6 +1044,7 @@ public class ModosDeJuego extends Activity {
         //MUSICA
         super.onResume();
         com.sistemasmas.quienesquien.Recordatorio.programar(this);
+        pintarNivel();
         // Después del primer Personaje del día se pide permiso para avisar; si no, quizás la reseña
         if (!com.sistemasmas.quienesquien.Recordatorio.pedirPermiso(this, false)) {
             com.sistemasmas.quienesquien.Resena.pedirSiCorresponde(this);
@@ -1145,6 +1159,17 @@ public class ModosDeJuego extends Activity {
         armarDiario();
         com.sistemasmas.quienesquien.Cierres.ofrecerReporte(this);
         com.sistemasmas.quienesquien.Tienda.regaloDeBienvenida(this, type);
+        if (getIntent().getBooleanExtra(EXTRA_VER_DIARIO, false)) {
+            final int hoy = com.sistemasmas.quienesquien.Diario.numeroDeHoy();
+            if (com.sistemasmas.quienesquien.Diario.jugado(this, hoy)) {
+                new android.os.Handler().postDelayed(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (!isFinishing()) dialogDiarioHecho(hoy);
+                    }
+                }, 500);
+            }
+        }
         findViewById(R.id.btnMisiones).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -1356,6 +1381,11 @@ public class ModosDeJuego extends Activity {
         man.set(java.util.Calendar.SECOND, 0);
         long min = Math.max(1, (man.getTimeInMillis() - System.currentTimeMillis()) / 60000);
         ((TextView) d.findViewById(R.id.tvDiarioProximo)).setText(getString(R.string.diario_proximo, min / 60, min % 60));
+        com.sistemasmas.quienesquien.Diario.Estad est = com.sistemasmas.quienesquien.Diario.estadisticas(this);
+        ((TextView) d.findViewById(R.id.tvEstadDiarioNumeros)).setText(getString(R.string.diario_est_numeros,
+                est.jugados, est.jugados == 0 ? 0 : Math.round(100f * est.ganados / est.jugados), est.racha, est.mejorRacha));
+        com.sistemasmas.quienesquien.Diario.dibujarReparto(this,
+                (android.widget.LinearLayout) d.findViewById(R.id.llHistograma), type);
         d.findViewById(R.id.btnDiarioCompartir).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
