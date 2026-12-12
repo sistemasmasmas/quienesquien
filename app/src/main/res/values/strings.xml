@@ -422,4 +422,5 @@ Cuesta %1$d monedas.</string>
     <string name="boton_preguntar">❓ Preguntar</string>
     <string name="boton_listo">✅ ¡Listo!</string>
     <string name="contador_preguntas">❓ Preguntas: %1$d</string>
+    <string name="tip_adivinar_elegir">👆 Tocá la ficha del personaje que creés que es. Si le errás, perdés… ¡pensalo bien!</string>
 </resources>

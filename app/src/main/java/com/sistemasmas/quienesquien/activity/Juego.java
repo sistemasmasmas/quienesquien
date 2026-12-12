@@ -474,21 +474,28 @@ public class Juego extends Activity {
                         btnOpciones.setVisibility(View.INVISIBLE);
                         btnPreguntar.setVisibility(View.INVISIBLE);
                         btnAdivinar.setText(textoAdivinar(true));
-                        new StyleableToast.Builder(Juego.this)
-                                .text(getString(R.string.toca_para_adivinar))
-                                .typeface(type)
-                                .textColor(Color.WHITE)
-                                .backgroundColor(ContextCompat.getColor(Juego.this, R.color.turquesa))
-                                .build().show();
+                        if (com.sistemasmas.quienesquien.Guia.visto(Juego.this, "adivinar_elegir")) {
+                            new StyleableToast.Builder(Juego.this)
+                                    .text(getString(R.string.toca_para_adivinar))
+                                    .typeface(type)
+                                    .textColor(Color.WHITE)
+                                    .backgroundColor(ContextCompat.getColor(Juego.this, R.color.turquesa))
+                                    .build().show();
+                        } else {
+                            consejo("adivinar_elegir", R.string.tip_adivinar_elegir, 150, tablero());
+                        }
 
                         adivinar = true;
                         actualizarBloqueo();
                         // Se puede elegir cualquier ficha que siga levantada (también al empezar,
-                        // antes de la primera pregunta)
+                        // antes de la primera pregunta). Las que se pueden tocar se mueven.
+                        java.util.List<Integer> elegibles = new java.util.ArrayList<>();
                         for (int i = 1; i < 25; i++) {
                             imagenAtras[i].setEnabled(!isBackVisible[i]);
                             imagenFrente[i].setEnabled(!isBackVisible[i]);
+                            if (!isBackVisible[i]) elegibles.add(i);
                         }
+                        marcarFichas(elegibles);
 
                     }else{
                         {
@@ -499,6 +506,7 @@ public class Juego extends Activity {
                             btnAdivinar.setText(textoAdivinar(false));
                             adivinar=false;
                             actualizarBloqueo();
+                            dejarDeMarcar();
                             for (int i = 1; i < 25; i++) {
                                 imagenAtras[i].setEnabled(false);
                                 imagenFrente[i].setEnabled(false);
@@ -820,6 +828,7 @@ public class Juego extends Activity {
         if(adivinar==false){
         //PARA DAR VUELTA LA FICHA
         if (!isBackVisible[p]) {
+            imagenFrente[p].clearAnimation();
             setRightOut[p].setTarget(imagenFrente[p]);
             setLeftIn[p].setTarget(imagenAtras[p]);
             setRightOut[p].start();
@@ -1382,17 +1391,12 @@ public class Juego extends Activity {
                 }
 
 
-                //ESPERAR 10 SEGUNDOS Y HACER VIBRAR LAS FICHAS QUE AUN NO DIERON VUELTA
-                Handler handler = new Handler();
-                handler.postDelayed(new Runnable() {
-                    public void run() {
-                        for (int k = 0; k < listaDePersonajesATachar1.size(); k++) {
-                            q = listaDePersonajesATachar1.get(k);
-                            //VIBRAR FICHAS QUE NO DIERON VUELTA
-                            imagenFrente[q].startAnimation(animVibrar);
-                        }
-                    }
-                }, 10000);
+                // Asistido: las fichas que hay que bajar se mueven desde ya
+                if (!giroAutomatico && !reconstruyendo) {
+                    java.util.List<Integer> porBajar = new java.util.ArrayList<>();
+                    for (int x : listaDePersonajesATachar1) if (x >= 1 && x <= 24 && !isBackVisible[x]) porBajar.add(x);
+                    marcarFichas(porBajar);
+                }
             }
         });
 
@@ -2635,16 +2639,11 @@ public class Juego extends Activity {
         btnNo.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                btnAdivinar.setText(textoAdivinar(false));
-                btnAdivinar.setVisibility(View.VISIBLE);
-                btnBack.setVisibility(View.VISIBLE);
-                btnMonedas.setVisibility(View.VISIBLE);
-                btnOpciones.setVisibility(View.VISIBLE);
-                btnPreguntar.setVisibility(View.VISIBLE);
-                if (clasico()) {
-                    habilitarFichasClasico();
-                }
+                // Sigue en "elegí a quién adivinar": puede tocar otra ficha o Cancelar
                 dialogAdivinar.dismiss();
+                java.util.List<Integer> elegibles = new java.util.ArrayList<>();
+                for (int i = 1; i < 25; i++) if (!isBackVisible[i]) elegibles.add(i);
+                marcarFichas(elegibles);
             }
         });
 
@@ -2676,6 +2675,7 @@ public class Juego extends Activity {
             }
         });
 
+        dejarDeMarcar();
         dialogAdivinar.show();
 
     }
@@ -3015,6 +3015,29 @@ public class Juego extends Activity {
         tvContadorPreguntas.setScaleX(1.2f);
         tvContadorPreguntas.setScaleY(1.2f);
         tvContadorPreguntas.animate().scaleX(1f).scaleY(1f).setDuration(350).start();
+    }
+
+    // ---- Fichas que se pueden tocar: se mueven un poquito para que se note ----
+    private void marcarFichas(java.util.List<Integer> fichas) {
+        dejarDeMarcar();
+        int k = 0;
+        for (int n : fichas) {
+            if (n < 1 || n > 24) continue;
+            android.view.animation.RotateAnimation r = new android.view.animation.RotateAnimation(-2.5f, 2.5f,
+                    android.view.animation.Animation.RELATIVE_TO_SELF, 0.5f,
+                    android.view.animation.Animation.RELATIVE_TO_SELF, 0.9f);
+            r.setDuration(260);
+            r.setRepeatMode(android.view.animation.Animation.REVERSE);
+            r.setRepeatCount(android.view.animation.Animation.INFINITE);
+            r.setStartOffset((k++ % 4) * 70L);
+            imagenFrente[n].startAnimation(r);
+        }
+    }
+
+    private void dejarDeMarcar() {
+        for (int i = 1; i < 25; i++) {
+            if (imagenFrente[i] != null) imagenFrente[i].clearAnimation();
+        }
     }
 
     // ---- Textos de los botones de acción ----
@@ -3487,6 +3510,7 @@ public class Juego extends Activity {
         boolean bajandoClasico = viejo == ModoFichas.CLASICO && esperandoListo;
         modoFichas = nuevo;
         giroAutomatico = nuevo == ModoFichas.AUTOMATICO;
+        if (!adivinar) dejarDeMarcar();
 
         if (nuevo == ModoFichas.CLASICO) {
             // Todo el tablero se puede tocar; si estabas bajando, termina con "¡LISTO!"
@@ -3534,14 +3558,15 @@ public class Juego extends Activity {
             }
             compararPersonajesAtacharYdadosVuelta();
         } else {
-            boolean falta = false;
+            java.util.List<Integer> porBajar = new java.util.ArrayList<>();
             for (int x : listaDePersonajesATachar1) {
                 if (x >= 1 && x <= 24 && !isBackVisible[x]) {
                     imagenAtras[x].setEnabled(true);
-                    falta = true;
+                    porBajar.add(x);
                 }
             }
-            if (!falta) compararPersonajesAtacharYdadosVuelta();
+            if (porBajar.isEmpty()) compararPersonajesAtacharYdadosVuelta();
+            else marcarFichas(porBajar);
         }
     }
 
@@ -3657,6 +3682,7 @@ public class Juego extends Activity {
     public void turnoJugador(){
         if (resultado == 2 || isFinishing()) return;
         if (24 - listaDePersonajesATachar1.size() <= 6) consejo("adivinar", R.string.tip_adivinar, 400, btnAdivinar);
+        dejarDeMarcar();
         if (adivinar) {
             // Salir del modo "elegí a quién adivinar" si había quedado activo
             for (int n = 1; n < 25; n++) {
