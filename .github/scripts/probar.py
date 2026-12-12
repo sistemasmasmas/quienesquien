@@ -300,6 +300,18 @@ def main():
         time.sleep(2)
         captura("14_online_opciones")
 
+    # Adivinar apenas empieza la partida (antes de preguntar nada)
+    reabrir()
+    if tocar(id_="tarjeta1"):
+        time.sleep(4)
+        adb("shell", "input", "tap", "1140", "717")  # ACEPTAR personaje
+        time.sleep(4)
+        if tocar(id_="btnAdivinar", intentos=2):
+            time.sleep(2)
+            adb("shell", "input", "tap", "200", "117")  # primera ficha
+            time.sleep(2)
+            captura("20_adivinar_al_empezar")
+
     # Cartelitos de la primera partida (contra la máquina)
     guias(vistas=False)
     reabrir()

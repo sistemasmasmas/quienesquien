@@ -483,16 +483,11 @@ public class Juego extends Activity {
 
                         adivinar = true;
                         actualizarBloqueo();
-                        for (int i = 0; i < listaDePersonajesValidos1.size(); i++) {
-                            q = listaDePersonajesValidos1.get(i);
-                            imagenAtras[q].setEnabled(true);
-                            imagenFrente[q].setEnabled(true);
-                        }
-                        if (clasico()) {
-                            for (int i = 1; i < 25; i++) {
-                                imagenAtras[i].setEnabled(!isBackVisible[i]);
-                                imagenFrente[i].setEnabled(!isBackVisible[i]);
-                            }
+                        // Se puede elegir cualquier ficha que siga levantada (también al empezar,
+                        // antes de la primera pregunta)
+                        for (int i = 1; i < 25; i++) {
+                            imagenAtras[i].setEnabled(!isBackVisible[i]);
+                            imagenFrente[i].setEnabled(!isBackVisible[i]);
                         }
 
                     }else{
@@ -504,10 +499,9 @@ public class Juego extends Activity {
                             btnAdivinar.setText(textoAdivinar(false));
                             adivinar=false;
                             actualizarBloqueo();
-                            for (int i = 0; i < listaDePersonajesValidos1.size(); i++) {
-                                q = listaDePersonajesValidos1.get(i);
-                                imagenAtras[q].setEnabled(false);
-                                imagenFrente[q].setEnabled(false);
+                            for (int i = 1; i < 25; i++) {
+                                imagenAtras[i].setEnabled(false);
+                                imagenFrente[i].setEnabled(false);
                             }
                             if (clasico()) {
                                 habilitarFichasClasico();
@@ -3663,10 +3657,9 @@ public class Juego extends Activity {
     public void turnoJugador(){
         if (resultado == 2 || isFinishing()) return;
         if (24 - listaDePersonajesATachar1.size() <= 6) consejo("adivinar", R.string.tip_adivinar, 400, btnAdivinar);
-        if (adivinar && listaDePersonajesValidos1 != null) {
+        if (adivinar) {
             // Salir del modo "elegí a quién adivinar" si había quedado activo
-            for (int i = 0; i < listaDePersonajesValidos1.size(); i++) {
-                int n = listaDePersonajesValidos1.get(i);
+            for (int n = 1; n < 25; n++) {
                 imagenAtras[n].setEnabled(false);
                 imagenFrente[n].setEnabled(false);
             }
