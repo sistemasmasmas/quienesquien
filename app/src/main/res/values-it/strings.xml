@@ -84,7 +84,7 @@
     <string name="dificultad_facil">Facile</string>
     <string name="dificultad_normal">Normale</string>
     <string name="dificultad_dificil">Difficile</string>
-    <string name="maquina_fallo">La macchina ha sbagliato! Non era il tuo personaggio.</string>
+    <string name="maquina_fallo">Il telefono ha sbagliato! Non era il tuo personaggio. Hai vinto! 🎉</string>
     <string name="historial">Cronologia</string>
     <string name="historial_vacio">Ancora nessuna domanda</string>
     <string name="historial_vos">Le tue domande</string>

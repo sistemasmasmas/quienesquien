@@ -96,7 +96,7 @@
     <string name="dificultad_facil">Easy</string>
     <string name="dificultad_normal">Normal</string>
     <string name="dificultad_dificil">Hard</string>
-    <string name="maquina_fallo">The machine guessed wrong! That was not your character.</string>
+    <string name="maquina_fallo">The phone guessed wrong! That wasn\'t your character. You win! 🎉</string>
     <string name="historial">History</string>
     <string name="historial_vacio">No questions yet</string>
     <string name="historial_vos">Your questions</string>

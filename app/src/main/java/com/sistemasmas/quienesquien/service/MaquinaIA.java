@@ -177,7 +177,7 @@ public final class MaquinaIA {
         double prob;
         switch (dificultad) {
             case FACIL:
-                prob = quedanMaquina == 2 ? 0.3 : 0.0;
+                prob = quedanMaquina == 2 ? 0.25 : 0.0;
                 if (quedanJugador <= 1 && quedanMaquina <= 3) prob = Math.max(prob, 0.3);
                 break;
             case DIFICIL:
@@ -186,10 +186,10 @@ public final class MaquinaIA {
                 else if (quedanJugador == 2) prob = quedanMaquina <= 3 ? 1.0 : 0.5;
                 else prob = 0.0;
                 break;
-            default: // NORMAL
-                if (quedanMaquina == 2) prob = 0.7;
-                else if (quedanJugador <= 2) prob = quedanMaquina <= 3 ? 0.5 : 0.2;
-                else if (quedanMaquina == 3) prob = 0.2;
+            default: // NORMAL (si se equivoca pierde: arriesga con 2, o si estás por ganar)
+                if (quedanMaquina == 2) prob = quedanJugador <= 2 ? 0.9 : 0.5;
+                else if (quedanJugador <= 1) prob = quedanMaquina <= 4 ? 0.8 : 0.4;
+                else if (quedanJugador == 2) prob = quedanMaquina <= 3 ? 0.5 : 0.1;
                 else prob = 0.0;
                 break;
         }

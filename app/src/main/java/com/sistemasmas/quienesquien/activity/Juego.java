@@ -1805,8 +1805,16 @@ public class Juego extends Activity {
                     resultado = 2;
                     resultado();
                 } else {
+                    // Como en el juego de mesa: si arriesga y se equivoca, pierde (ganás vos)
                     maquinaFallo(personajeRandomAAdivinar);
-                    turnoJugador();
+                    new Handler().postDelayed(new Runnable() {
+                        @Override
+                        public void run() {
+                            if (isFinishing()) return;
+                            resultado = 0;
+                            resultado();
+                        }
+                    }, 1300);
                 }
                 dialogAdivinaContrincante.dismiss();
             }
