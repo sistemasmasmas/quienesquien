@@ -727,15 +727,18 @@
             android:background="@drawable/circulo_turquesa"
             android:gravity="center"
             android:includeFontPadding="false"
-            android:lineSpacingMultiplier="0.85"
-            android:paddingBottom="8dp"
+            android:lineSpacingMultiplier="0.9"
+            android:maxLines="2"
+            android:minHeight="0dp"
+            android:minWidth="0dp"
+            android:paddingBottom="7dp"
             android:paddingLeft="0dp"
             android:paddingRight="0dp"
             android:paddingTop="0dp"
             android:text="@string/adivinar"
             android:textAllCaps="false"
             android:textColor="@android:color/white"
-            android:textSize="12sp"
+            android:textSize="11sp"
             android:visibility="visible" />
 
         <Button

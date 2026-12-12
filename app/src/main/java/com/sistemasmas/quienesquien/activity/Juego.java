@@ -3028,12 +3028,16 @@ public class Juego extends Activity {
         String emo = cancelar ? "✖" : "🎯";
         String t = emo + "\n" + getString(cancelar ? R.string.cancelar_corto : R.string.adivinar_corto);
         android.text.SpannableString sp = new android.text.SpannableString(t);
-        sp.setSpan(new android.text.style.RelativeSizeSpan(2.1f), 0, emo.length(), 0);
+        sp.setSpan(new android.text.style.RelativeSizeSpan(1.5f), 0, emo.length(), 0);
         return sp;
     }
 
     private CharSequence textoPreguntar(boolean listo) {
-        return getString(listo ? R.string.boton_listo : R.string.boton_preguntar);
+        String t = getString(listo ? R.string.boton_listo : R.string.boton_preguntar);
+        android.text.SpannableString sp = new android.text.SpannableString(t);
+        int fin = t.indexOf(' ');
+        if (fin > 0) sp.setSpan(new android.text.style.RelativeSizeSpan(0.8f), 0, fin, 0);
+        return sp;
     }
 
     /** Botones redondos del tamaño de la barra; Adivinar "late" cuando te quedan pocas caras. */
