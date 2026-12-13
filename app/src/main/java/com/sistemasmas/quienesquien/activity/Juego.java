@@ -327,7 +327,9 @@ public class Juego extends Activity {
         dificultad = MaquinaIA.getDificultad(this);
         //CARGO EL ESTADO PARA VER SI SE DAN VUELTA AUTOMATICAMENTE O MANUALMENTE
         // En el online las fichas se bajan siempre solas, así ninguno espera al otro
-        modoFichas = online ? ModoFichas.AUTOMATICO : ModoFichas.get(this);
+        // (ojo: "online" todavía no se leyó del Intent en este punto, por eso se mira el Intent directo)
+        boolean esOnline = getIntent().getBooleanExtra(EXTRA_ONLINE, false) && getIntent().getStringExtra(EXTRA_SALA) != null;
+        modoFichas = esOnline ? ModoFichas.AUTOMATICO : ModoFichas.get(this);
         if (modoFichas < 0 || modoFichas > 2) modoFichas = ModoFichas.MANUAL;
         giroAutomatico = modoFichas == ModoFichas.AUTOMATICO;
         //CARGO EL ESTADO PARA VER QUIEN EMPIEZA

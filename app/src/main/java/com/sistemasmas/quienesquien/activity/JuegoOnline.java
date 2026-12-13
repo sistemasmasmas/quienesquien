@@ -167,7 +167,7 @@ public class JuegoOnline extends Activity {
     }
 
     private String ayudaFichas() {
-        String a = ModoFichas.ayuda(this, ModoFichas.get(this));
+        String a = ModoFichas.ayuda(this, ModoFichas.AUTOMATICO); // el online es siempre automático
         return Character.toUpperCase(a.charAt(0)) + a.substring(1) + "\n" + getString(R.string.online_ayuda_fichas);
     }
 
