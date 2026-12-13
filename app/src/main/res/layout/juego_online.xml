@@ -210,7 +210,7 @@
             android:background="@drawable/button_states_verde"
             android:paddingLeft="26dp"
             android:paddingRight="26dp"
-            android:text="@string/online_compartir"
+            android:text="@string/online_invitar_link"
             android:textColor="#ffffff"
             android:textSize="20sp"
             android:visibility="gone" />

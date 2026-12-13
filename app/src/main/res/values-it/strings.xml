@@ -407,4 +407,5 @@ Costa %1$d monete.</string>
     <string name="boton_listo">✅ Pronto!</string>
     <string name="contador_preguntas">❓ Domande: %1$d</string>
     <string name="tip_adivinar_elegir">👆 Tocca la tessera del personaggio che pensi sia. Se sbagli, perdi… pensaci bene!</string>
+    <string name="online_invitar_link">📲 Invita con un link</string>
 </resources>

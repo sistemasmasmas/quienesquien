@@ -419,4 +419,5 @@ Costs %1$d coins.</string>
     <string name="boton_listo">✅ Ready!</string>
     <string name="contador_preguntas">❓ Questions: %1$d</string>
     <string name="tip_adivinar_elegir">👆 Tap the card of the character you think it is. If you\'re wrong, you lose… think it through!</string>
+    <string name="online_invitar_link">📲 Invite with a link</string>
 </resources>
