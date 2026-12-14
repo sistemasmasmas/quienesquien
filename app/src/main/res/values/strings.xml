@@ -424,4 +424,5 @@ Cuesta %1$d monedas.</string>
     <string name="contador_preguntas">❓ Preguntas: %1$d</string>
     <string name="tip_adivinar_elegir">👆 Tocá la ficha del personaje que creés que es. Si le errás, perdés… ¡pensalo bien!</string>
     <string name="online_invitar_link">📲 Invitar con un link</string>
+    <string name="online_rival_pregunto">👤 Tu rival preguntó: %1$s\nRespuesta: %2$s · ¡Te toca!</string>
 </resources>

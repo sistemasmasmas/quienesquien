@@ -1258,6 +1258,12 @@ public class Juego extends Activity {
 
         historial.agregarPregunta(true, preguntaSeleccionada, cumpleCaracteristica);
         if (reconstruyendo) return; // retomando el desafío del día: sin carteles
+        if (online && !finOnline) {
+            // Online: la pregunta le llega al rival enseguida (se le responde sola), sin esperar a que bajes tus fichas
+            OnlineSala.enviar(sala, yo, "pregunta", preguntaSeleccionada);
+            preguntaEnviada = true;
+            procesandoMiTurno = true;
+        }
         if (diario) com.sistemasmas.quienesquien.Diario.agregarPregunta(this, numeroDiario, preguntaSeleccionada);
         dialogPreguntar.dismiss();
         //MUESTRO LA RESPUESTA
@@ -2148,6 +2154,18 @@ public class Juego extends Activity {
             }
         });
 
+        if (online) {
+            // Online: la app ya sabe la respuesta, así que no hay que contestar ni esperar
+            for (int n : listaDePersonajesATacharContrincante) {
+                if (n >= 1 && n <= 24) isBackVisibleContrincante[n] = true;
+            }
+            actualizarCarasRival(true);
+            avisoOnline(getString(R.string.online_rival_pregunto, textoPregunta,
+                    getString(respuestaCorrecta ? R.string.si : R.string.no)));
+            if (sonidos != EstadoSonido.SOUND_OFF) soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+            turnoJugador();
+            return;
+        }
         dialogPregunta.show();
         consejo("responder", R.string.tip_responder, 500, personaje);
 
@@ -3283,10 +3301,22 @@ public class Juego extends Activity {
     // Terminaste tu turno (preguntaste y bajaste fichas): le llega tu pregunta al rival
     private void terminarTurnoOnline() {
         if (finOnline) return;
-        OnlineSala.enviar(sala, yo, "pregunta", preguntaSeleccionada);
+        if (!preguntaEnviada) OnlineSala.enviar(sala, yo, "pregunta", preguntaSeleccionada);
+        preguntaEnviada = false;
+        procesandoMiTurno = false;
         setMiTurno(false);
-        avisoOnline(getString(R.string.online_turno_rival));
+        if (preguntaRivalPendiente > 0) {
+            // El rival ya preguntó mientras bajabas tus fichas: se responde y sigue tu turno
+            preguntaRivalId = preguntaRivalPendiente;
+            preguntaRivalPendiente = 0;
+            dialogPreguntaContrincante();
+        } else {
+            avisoOnline(getString(R.string.online_turno_rival));
+        }
     }
+
+    private boolean preguntaEnviada = false, procesandoMiTurno = false;
+    private int preguntaRivalPendiente = 0;
 
     private void escucharEventos() {
         escuchaEventos = new com.google.firebase.database.ChildEventListener() {
@@ -3298,9 +3328,14 @@ public class Juego extends Activity {
                 if (!(de instanceof Long) || ((Long) de).intValue() == yo || isFinishing()) return;
                 int v = valor instanceof Long ? ((Long) valor).intValue() : 0;
                 if ("pregunta".equals(tipo)) {
-                    // Te pregunta el rival: respondés y después ves su tablero; luego es tu turno
-                    preguntaRivalId = v;
-                    dialogPreguntaContrincante();
+                    // Te pregunta el rival: se responde sola y enseguida es tu turno.
+                    // Si todavía estás bajando las fichas de tu pregunta, se atiende al terminar.
+                    if (procesandoMiTurno) {
+                        preguntaRivalPendiente = v;
+                    } else {
+                        preguntaRivalId = v;
+                        dialogPreguntaContrincante();
+                    }
                 } else if ("adivina".equals(tipo)) {
                     if (finOnline) return;
                     finOnline = true;
