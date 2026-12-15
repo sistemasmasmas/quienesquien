@@ -233,7 +233,7 @@ Costs %1$d coins.</string>
     <string name="tip_bajar_auto">Cards that don\'t match the answer flip down by themselves. Fewer and fewer left!</string>
     <string name="tip_bajar_asistido">Now flip down the cards that DON\'T match the answer: tap them one by one.</string>
     <string name="tip_bajar_clasico">Flip down the cards that don\'t match the answer and tap READY when you\'re done.</string>
-    <string name="tip_responder">Now the phone asks 🤖\nAnswer YES or NO by looking at your secret character (this one).</string>
+    <string name="tip_responder">Now it\'s the phone\'s turn 🤖: it asks YOU a question.\nAnswer YES or NO by looking at your secret character (this one).</string>
     <string name="tip_adivinar">Know who it is? Tap GUESS and then the card. Careful: if you\'re wrong, you lose!</string>
     <string name="online_con_quien">Who do you want to play with?</string>
     <string name="online_con_amigo">With a friend</string>
@@ -421,4 +421,12 @@ Costs %1$d coins.</string>
     <string name="tip_adivinar_elegir">👆 Tap the card of the character you think it is. If you\'re wrong, you lose… think it through!</string>
     <string name="online_invitar_link">📲 Invite with a link</string>
     <string name="online_rival_pregunto">👤 Your rival asked: %1$s\nAnswer: %2$s · Your turn!</string>
+    <string name="tip_menu_inicio">👋 Welcome! Start here: tap AGAINST THE PHONE to play your first game.</string>
+    <string name="tip_como_se_juega">🎲 How to play: you and the phone each have a secret character.\nTake turns asking yes-or-no questions.\nThe first to guess the other\'s character wins!</string>
+    <string name="tip_respuesta">The phone answered by looking at ITS secret character.\nYES means its character has that. Tap OK.</string>
+    <string name="tip_tablero_rival">🤖 This is the phone\'s board: it flipped its cards down based on your answer.</string>
+    <string name="tip_contador">Here you can see how many cards the phone has left. Guess before it does!</string>
+    <string name="tip_online_intro">🌎 Online, answers are automatic: when your rival asks, you see the question and the answer, and then it\'s your turn right away.</string>
+    <string name="opcion_guia">Show the guide again</string>
+    <string name="opcion_guia_btn">SHOW</string>
 </resources>

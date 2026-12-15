@@ -97,7 +97,7 @@ def visibles(prefijo):
     return [n for n in nodos() if n.get("resource-id", "").startswith(f"{PKG}:id/{prefijo}")]
 
 
-GUIAS = ["m_elegir", "preguntar", "d_preguntar", "d_intro", "bajar", "responder", "adivinar", "ver_tablero", "modo_fichas", "nivel_2", "nivel_3", "nivel_4", "adivinar_elegir"]
+GUIAS = ["m_elegir", "preguntar", "d_preguntar", "d_intro", "bajar", "responder", "adivinar", "ver_tablero", "modo_fichas", "nivel_2", "nivel_3", "nivel_4", "adivinar_elegir", "menu_inicio", "m_intro", "respuesta", "tablero_rival", "contador", "o_intro"]
 
 
 def guias(vistas):
@@ -315,8 +315,15 @@ def main():
     # Cartelitos de la primera partida (contra la máquina)
     guias(vistas=False)
     reabrir()
+    time.sleep(2)
+    captura("19a_guia_menu")
+    adb("shell", "input", "tap", "1140", "540")  # cerrar el cartel del menú
+    time.sleep(1.5)
     if tocar(id_="tarjeta1"):
         time.sleep(4)
+        captura("19_guia_como_se_juega")
+        adb("shell", "input", "tap", "1140", "540")  # cerrar "Así se juega"
+        time.sleep(2)
         captura("19_guia_elegir")
         adb("shell", "input", "tap", "1140", "540")  # cerrar el cartel
         time.sleep(1.5)

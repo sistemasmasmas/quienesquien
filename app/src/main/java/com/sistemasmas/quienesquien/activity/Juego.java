@@ -711,6 +711,8 @@ public class Juego extends Activity {
             return;
         }
         dialogJugador.show();
+        if (online) consejo("o_intro", R.string.tip_online_intro, 700);
+        else consejo("m_intro", R.string.tip_como_se_juega, 300);
         if (!online) consejo("m_elegir", R.string.tip_elegir, 700, personaje, dialogJugador.findViewById(R.id.btnAnterior),
                 dialogJugador.findViewById(R.id.btnSiguiente), dialogJugador.findViewById(R.id.btnAceptar));
 
@@ -1319,6 +1321,7 @@ public class Juego extends Activity {
         btnAceptar.setTypeface(type);
 
 
+        if (!online && !diario) consejo("respuesta", R.string.tip_respuesta, 400, btnAceptar);
         btnAceptar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -2267,19 +2270,40 @@ public class Juego extends Activity {
 
 
 
-        Handler handler = new Handler();
-        handler.postDelayed(new Runnable() {
+        final Runnable seguir = new Runnable() {
             public void run() {
+                if (isFinishing()) return;
                 dialogTableroContrincante.dismiss();
                 actualizarCarasRival(true);
                 if(resultado==2){
                     resultado();
                 } else {
                     turnoJugador();
+                    View contador = findViewById(R.id.lugarContador);
+                    if (!online && !diario && contador != null) {
+                        consejo("contador", R.string.tip_contador, 500, contador);
+                    }
                 }
             }
-        }, esperaRival
-        );
+        };
+        if (!online && !com.sistemasmas.quienesquien.Guia.visto(this, "tablero_rival")) {
+            // Primera vez: el tablero de la máquina se queda abierto hasta que se lea la explicación
+            new Handler().postDelayed(new Runnable() {
+                public void run() {
+                    if (isFinishing()) return;
+                    com.sistemasmas.quienesquien.Guia.elegir(Juego.this, "tablero_rival",
+                            getString(R.string.tip_tablero_rival), null, type, null, null,
+                            new com.sistemasmas.quienesquien.Guia.AlElegir() {
+                                @Override
+                                public void elegido(int opcion) {
+                                    new Handler().postDelayed(seguir, 300);
+                                }
+                            });
+                }
+            }, 1200L + 90L * cascadaRival);
+        } else {
+            new Handler().postDelayed(seguir, esperaRival);
+        }
 
         /*cerrarX.setOnClickListener(new View.OnClickListener() {
             @Override

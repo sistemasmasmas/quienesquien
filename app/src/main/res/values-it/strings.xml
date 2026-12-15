@@ -221,7 +221,7 @@ Costa %1$d monete.</string>
     <string name="tip_bajar_auto">Le tessere che non corrispondono si abbassano da sole. Ne restano sempre meno!</string>
     <string name="tip_bajar_asistido">Ora abbassa le tessere che NON corrispondono: toccale una per una.</string>
     <string name="tip_bajar_clasico">Abbassa le tessere che non corrispondono e tocca PRONTO quando hai finito.</string>
-    <string name="tip_responder">Ora chiede il telefono 🤖\nRispondi SÌ o NO guardando il tuo personaggio segreto (è questo).</string>
+    <string name="tip_responder">Ora tocca al telefono 🤖: fa una domanda A TE.\nRispondi SÌ o NO guardando il tuo personaggio segreto (è questo).</string>
     <string name="tip_adivinar">Sai chi è? Tocca INDOVINA e poi la tessera. Attento: se sbagli, perdi!</string>
     <string name="online_con_quien">Con chi vuoi giocare?</string>
     <string name="online_con_amigo">Con un amico</string>
@@ -409,4 +409,12 @@ Costa %1$d monete.</string>
     <string name="tip_adivinar_elegir">👆 Tocca la tessera del personaggio che pensi sia. Se sbagli, perdi… pensaci bene!</string>
     <string name="online_invitar_link">📲 Invita con un link</string>
     <string name="online_rival_pregunto">👤 Il tuo rivale ha chiesto: %1$s\nRisposta: %2$s · Tocca a te!</string>
+    <string name="tip_menu_inicio">👋 Benvenuto! Inizia da qui: tocca CONTRO IL TELEFONO per la tua prima partita.</string>
+    <string name="tip_como_se_juega">🎲 Come si gioca: tu e il telefono avete ognuno un personaggio segreto.\nA turno vi fate domande con risposta sì o no.\nVince chi indovina per primo il personaggio dell\'altro!</string>
+    <string name="tip_respuesta">Il telefono ha risposto guardando il SUO personaggio segreto.\nSÌ vuol dire che il suo personaggio ce l\'ha. Tocca OK.</string>
+    <string name="tip_tablero_rival">🤖 Questo è il tabellone del telefono: ha abbassato le carte in base alla tua risposta.</string>
+    <string name="tip_contador">Qui vedi quante carte restano al telefono. Indovina prima di lui!</string>
+    <string name="tip_online_intro">🌎 Online le risposte sono automatiche: quando il tuo rivale chiede, vedi la domanda e la risposta, e subito tocca a te.</string>
+    <string name="opcion_guia">Rivedi la guida</string>
+    <string name="opcion_guia_btn">VEDI</string>
 </resources>

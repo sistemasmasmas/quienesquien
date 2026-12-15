@@ -237,7 +237,7 @@ Cuesta %1$d monedas.</string>
     <string name="tip_bajar_auto">Las fichas que no cumplen con la respuesta se bajan solas. ¡Cada vez quedan menos!</string>
     <string name="tip_bajar_asistido">Ahora bajá las fichas que NO cumplen con la respuesta: tocalas una por una.</string>
     <string name="tip_bajar_clasico">Bajá las fichas que no cumplen con la respuesta y tocá LISTO cuando termines.</string>
-    <string name="tip_responder">Ahora pregunta la máquina 🤖\nRespondé SÍ o NO mirando tu personaje secreto (es este).</string>
+    <string name="tip_responder">Ahora le toca a la máquina 🤖: te hace una pregunta A VOS.\nRespondé SÍ o NO mirando tu personaje secreto (es este).</string>
     <string name="tip_adivinar">¿Ya sabés quién es? Tocá ADIVINAR y después la ficha. ¡Ojo: si le errás, perdés!</string>
     <string name="online_con_quien">¿Con quién querés jugar?</string>
     <string name="online_con_amigo">Con un amigo</string>
@@ -425,4 +425,12 @@ Cuesta %1$d monedas.</string>
     <string name="tip_adivinar_elegir">👆 Tocá la ficha del personaje que creés que es. Si le errás, perdés… ¡pensalo bien!</string>
     <string name="online_invitar_link">📲 Invitar con un link</string>
     <string name="online_rival_pregunto">👤 Tu rival preguntó: %1$s\nRespuesta: %2$s · ¡Te toca!</string>
+    <string name="tip_menu_inicio">👋 ¡Bienvenido! Empezá por acá: tocá CONTRA LA MÁQUINA para jugar tu primera partida.</string>
+    <string name="tip_como_se_juega">🎲 Así se juega: vos y la máquina tienen cada uno un personaje secreto.\nPor turnos se hacen preguntas de sí o no.\n¡Gana el primero que adivina el personaje del otro!</string>
+    <string name="tip_respuesta">La máquina te contestó mirando SU personaje secreto.\nSÍ quiere decir que su personaje tiene eso. Tocá ACEPTAR.</string>
+    <string name="tip_tablero_rival">🤖 Este es el tablero de la máquina: bajó sus fichas según tu respuesta.</string>
+    <string name="tip_contador">Acá ves cuántas fichas le quedan a la máquina. ¡Adiviná antes que ella!</string>
+    <string name="tip_online_intro">🌎 En el online las respuestas son automáticas: cuando tu rival pregunta, ves su pregunta y la respuesta, y enseguida te toca a vos.</string>
+    <string name="opcion_guia">Ver la guía de nuevo</string>
+    <string name="opcion_guia_btn">VER</string>
 </resources>

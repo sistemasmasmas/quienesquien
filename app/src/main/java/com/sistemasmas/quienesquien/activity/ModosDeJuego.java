@@ -745,6 +745,22 @@ public class ModosDeJuego extends Activity {
                 }
             }
         });
+        // Ver la guía de nuevo
+        final TextView tvGuia = (TextView) dialogOpciones.findViewById(R.id.tvGuia);
+        final Button btnGuia = (Button) dialogOpciones.findViewById(R.id.btnGuia);
+        tvGuia.setTypeface(type);
+        btnGuia.setTypeface(type);
+        btnGuia.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                com.sistemasmas.quienesquien.Guia.reiniciar(ModosDeJuego.this);
+                if (sonidos != EstadoSonido.SOUND_OFF) {
+                    soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                }
+                dialogOpciones.dismiss();
+                guiaMenu(400);
+            }
+        });
         // Sacar las opciones ocultas para que no queden huecos en la grilla
         android.view.ViewGroup grillaOp = (android.view.ViewGroup) dialogOpciones.findViewById(R.id.gridOpciones);
         for (int k = grillaOp.getChildCount() - 1; k >= 0; k--) {
@@ -1035,6 +1051,20 @@ public class ModosDeJuego extends Activity {
 
 
     @Override
+    // Primera vez en el menú: señala por dónde empezar
+    private void guiaMenu(long demora) {
+        if (com.sistemasmas.quienesquien.Guia.visto(this, "menu_inicio")) return;
+        new android.os.Handler().postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                if (isFinishing()) return;
+                View t = findViewById(R.id.tarjeta1);
+                com.sistemasmas.quienesquien.Guia.mostrar(ModosDeJuego.this, "menu_inicio",
+                        getString(R.string.tip_menu_inicio), type, t);
+            }
+        }, demora);
+    }
+
     protected void onResume() {
         if (girarCara != null) {
             manejadorCaras.removeCallbacks(girarCara);
@@ -1158,7 +1188,12 @@ public class ModosDeJuego extends Activity {
         actualizarTarjetas();
         armarDiario();
         com.sistemasmas.quienesquien.Cierres.ofrecerReporte(this);
-        com.sistemasmas.quienesquien.Tienda.regaloDeBienvenida(this, type);
+        com.sistemasmas.quienesquien.Tienda.regaloDeBienvenida(this, type, new Runnable() {
+            @Override
+            public void run() {
+                guiaMenu(900);
+            }
+        });
         if (getIntent().getBooleanExtra(EXTRA_VER_DIARIO, false)) {
             final int hoy = com.sistemasmas.quienesquien.Diario.numeroDeHoy();
             if (com.sistemasmas.quienesquien.Diario.jugado(this, hoy)) {

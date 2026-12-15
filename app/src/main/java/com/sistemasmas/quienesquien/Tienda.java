@@ -48,8 +48,16 @@ public final class Tienda {
      * con fotos, que es lo que más ganas da de probar.
      */
     public static void regaloDeBienvenida(final Activity a, Typeface fuente) {
+        regaloDeBienvenida(a, fuente, null);
+    }
+
+    /** @param alCerrar se ejecuta al cerrar el regalo (o enseguida, si ya se había visto) */
+    public static void regaloDeBienvenida(final Activity a, Typeface fuente, final Runnable alCerrar) {
         final android.content.SharedPreferences p = a.getSharedPreferences(PREFS, 0);
-        if (p.getBoolean("bono_visto", false)) return;
+        if (p.getBoolean("bono_visto", false)) {
+            if (alCerrar != null) alCerrar.run();
+            return;
+        }
         // Las monedas se dan una sola vez; el cartel se repite hasta que lo cierres
         // (si la pantalla se recrea al girar, el primer cartel se pierde)
         if (!p.getBoolean("bono_bienvenida", false)) {
@@ -97,6 +105,14 @@ public final class Tienda {
                 d.dismiss();
             }
         });
+        if (alCerrar != null) {
+            d.setOnDismissListener(new android.content.DialogInterface.OnDismissListener() {
+                @Override
+                public void onDismiss(android.content.DialogInterface di) {
+                    if (!a.isFinishing()) alCerrar.run();
+                }
+            });
+        }
         emoji.setScaleX(0f);
         emoji.setScaleY(0f);
         d.show();

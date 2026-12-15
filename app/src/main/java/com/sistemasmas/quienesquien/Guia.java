@@ -37,6 +37,11 @@ public final class Guia {
 
     private Guia() { }
 
+    /** Borra los carteles vistos: la guía vuelve a aparecer desde el principio. */
+    public static void reiniciar(Context c) {
+        c.getSharedPreferences(PREFS, 0).edit().clear().apply();
+    }
+
     public static boolean visto(Context c, String clave) {
         return c.getSharedPreferences(PREFS, 0).getBoolean(clave, false);
     }
