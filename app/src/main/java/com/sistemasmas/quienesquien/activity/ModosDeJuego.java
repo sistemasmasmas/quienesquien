@@ -1050,7 +1050,6 @@ public class ModosDeJuego extends Activity {
 
 
 
-    @Override
     // Primera vez en el menú: señala por dónde empezar
     private void guiaMenu(long demora) {
         if (com.sistemasmas.quienesquien.Guia.visto(this, "menu_inicio")) return;
@@ -1065,6 +1064,7 @@ public class ModosDeJuego extends Activity {
         }, demora);
     }
 
+    @Override
     protected void onResume() {
         if (girarCara != null) {
             manejadorCaras.removeCallbacks(girarCara);
