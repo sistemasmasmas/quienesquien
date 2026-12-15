@@ -313,8 +313,7 @@ def main():
             captura("20_adivinar_al_empezar")
 
     # Cartelitos de la primera partida (contra la máquina)
-    guias(vistas=False)
-    reabrir()
+    guias(vistas=False)  # ya abre la app: el cartel del menú aparece en esta apertura
     time.sleep(2)
     captura("19a_guia_menu")
     adb("shell", "input", "tap", "1140", "540")  # cerrar el cartel del menú
@@ -331,6 +330,17 @@ def main():
         adb("shell", "input", "tap", "1140", "717")  # ACEPTAR
         time.sleep(5)
         captura("19c_guia_siguiente")
+        # Responder a la máquina y ver los carteles del tablero rival y del contador
+        adb("shell", "input", "tap", "1880", "630")  # Entendido
+        time.sleep(1.5)
+        adb("shell", "input", "tap", "975", "730")   # NO
+        time.sleep(1.5)
+        adb("shell", "input", "tap", "1337", "730")  # SÍ (una de las dos es la correcta)
+        time.sleep(5)
+        captura("19d_guia_tablero_rival")
+        adb("shell", "input", "tap", "1200", "704")  # Entendido
+        time.sleep(4)
+        captura("19e_guia_contador")
     guias(vistas=True)
     reabrir()
 
