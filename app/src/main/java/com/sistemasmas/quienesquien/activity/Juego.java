@@ -519,22 +519,7 @@ public class Juego extends Activity {
                         }
                     }
 
-                    if(primeraVezAdivinar==true){
-                        StyleableToast st = new StyleableToast
-                                .Builder(Juego.this)
-                                .text(getResources().getString(R.string.clic_personaje))
-                                .typeface(type)
-                                .textColor(Color.WHITE)
-                                .backgroundColor(ContextCompat.getColor(Juego.this, R.color.naranja))
-                                .duration(LENGTH_LONG)
-                                .icon(R.drawable.salvavidas_icono)
-                                .spinIcon()
-                                .textBold()
-                                .alpha(255)
-                                .build();
-                        st.show();
-                        primeraVezAdivinar=false;
-                    }
+                    primeraVezAdivinar=false; // (antes: toast repetido; ahora lo explica el cartel "adivinar_elegir")
 
 
                 //PARA DETERMINAR SI REPRODUCE EL SONIDO DEL BOTON O NO
@@ -1341,7 +1326,7 @@ public class Juego extends Activity {
                 final boolean elegirModo = !online && !com.sistemasmas.quienesquien.Guia.visto(Juego.this, "modo_fichas");
                 if (elegirModo) ofrecerModoFichas();
                 if (clasico()) {
-                    if (!elegirModo) consejo("bajar", R.string.tip_bajar_clasico, 900, tablero());
+                    if (!elegirModo) { if (!com.sistemasmas.quienesquien.Guia.visto(Juego.this, "bajar")) com.sistemasmas.quienesquien.Guia.marcar(Juego.this, "clasico_listo"); consejo("bajar", R.string.tip_bajar_clasico, 900, tablero()); }
                     habilitarFichasClasico();
                     programarTurnoMaquinaClasico();
                     return;
@@ -1448,19 +1433,7 @@ public class Juego extends Activity {
                 return;
             }
             if(primeraVez==true) {
-                StyleableToast st = new StyleableToast
-                        .Builder(Juego.this)
-                        .text(getResources().getString(R.string.respondele))
-                        .typeface(type)
-                        .textColor(Color.WHITE)
-                        .backgroundColor(ContextCompat.getColor(Juego.this, R.color.naranja))
-                        .duration(LENGTH_LONG)
-                        .icon(R.drawable.salvavidas_icono)
-                        .spinIcon()
-                        .textBold()
-                        .alpha(255)
-                        .build();
-                st.show();
+                // (el "respondele" ahora lo explica el cartel de la guía "responder")
                 Handler handler = new Handler();
                 handler.postDelayed(new Runnable() {
                     public void run() {
@@ -3536,6 +3509,9 @@ public class Juego extends Activity {
                         int m = modos[i];
                         ModoFichas.set(Juego.this, m);
                         cambiarModoFichas(m);
+                        if (m == ModoFichas.CLASICO && !com.sistemasmas.quienesquien.Guia.visto(Juego.this, "bajar")) {
+                            com.sistemasmas.quienesquien.Guia.marcar(Juego.this, "clasico_listo");
+                        }
                         consejo("bajar", m == ModoFichas.CLASICO ? R.string.tip_bajar_clasico
                                 : m == ModoFichas.AUTOMATICO ? R.string.tip_bajar_auto
                                 : R.string.tip_bajar_asistido, 400, tablero());
@@ -3682,14 +3658,8 @@ public class Juego extends Activity {
         setMiTurno(false);
         if (!avisoClasicoMostrado) {
             avisoClasicoMostrado = true;
-            new StyleableToast.Builder(Juego.this)
-                    .text(getString(R.string.clasico_primera))
-                    .typeface(type)
-                    .textColor(Color.WHITE)
-                    .backgroundColor(ContextCompat.getColor(Juego.this, R.color.naranja))
-                    .duration(LENGTH_LONG)
-                    .icon(R.drawable.salvavidas_icono)
-                    .build().show();
+            // Una sola vez (si ya se vio el cartel de "bajar" del clásico, no hace falta)
+            consejo("clasico_listo", R.string.clasico_primera, 1200, btnPreguntar);
         }
     }
 

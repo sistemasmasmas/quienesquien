@@ -42,6 +42,11 @@ public final class Guia {
         c.getSharedPreferences(PREFS, 0).edit().clear().apply();
     }
 
+    /** Da un cartel por visto sin mostrarlo (cuando otro cartel ya explicó lo mismo). */
+    public static void marcar(Context c, String clave) {
+        c.getSharedPreferences(PREFS, 0).edit().putBoolean(clave, true).apply();
+    }
+
     public static boolean visto(Context c, String clave) {
         return c.getSharedPreferences(PREFS, 0).getBoolean(clave, false);
     }
