@@ -336,7 +336,7 @@ def main():
         adb("shell", "input", "tap", "975", "730")   # NO
         time.sleep(1.5)
         adb("shell", "input", "tap", "1337", "730")  # SÍ (una de las dos es la correcta)
-        time.sleep(5)
+        time.sleep(7)
         captura("19d_guia_tablero_rival")
         adb("shell", "input", "tap", "1200", "704")  # Entendido
         time.sleep(4)

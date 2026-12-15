@@ -179,11 +179,13 @@ public final class Guia {
                 }
             }
         };
+        final boolean[] avisado = {false};
         for (int k = 0; k < botones.size(); k++) {
             final int opcion = k;
             botones.get(k).setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
+                    avisado[0] = true;
                     cerrar.run();
                     if (cb != null) cb.elegido(opcion);
                 }
@@ -208,6 +210,11 @@ public final class Guia {
             @Override
             public void onDismiss(android.content.DialogInterface di) {
                 mostrando = false;
+                // Cartel de "Entendido" cerrado tocando afuera o con Atrás: igual se avisa
+                if (!avisado[0] && cb != null && opciones == null) {
+                    avisado[0] = true;
+                    cb.elegido(0);
+                }
             }
         });
 

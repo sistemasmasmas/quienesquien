@@ -2270,9 +2270,11 @@ public class Juego extends Activity {
 
 
 
+        final boolean[] siguio = {false};
         final Runnable seguir = new Runnable() {
             public void run() {
-                if (isFinishing()) return;
+                if (isFinishing() || siguio[0]) return;
+                siguio[0] = true;
                 dialogTableroContrincante.dismiss();
                 actualizarCarasRival(true);
                 if(resultado==2){
@@ -2301,6 +2303,8 @@ public class Juego extends Activity {
                             });
                 }
             }, 1200L + 90L * cascadaRival);
+            // Por las dudas (si el cartel no llegara a mostrarse), el juego sigue igual
+            new Handler().postDelayed(seguir, esperaRival + 20000L);
         } else {
             new Handler().postDelayed(seguir, esperaRival);
         }
