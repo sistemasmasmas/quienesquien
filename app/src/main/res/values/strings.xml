@@ -438,4 +438,8 @@ Cuesta %1$d monedas.</string>
     <string name="contador_vos">👤 Vos: %1$d</string>
     <string name="contador_rival">🤖 Rival: %1$d</string>
     <string name="contador_rival_online">👤 Rival: %1$d</string>
+    <string name="ganaste_titulo">¡GANASTE!</string>
+    <string name="gano_maquina_fallo">La máquina se equivocó al adivinar</string>
+    <string name="gano_rival_fallo">Tu rival se equivocó al adivinar</string>
+    <string name="gano_rival_abandono">Tu rival abandonó la partida</string>
 </resources>

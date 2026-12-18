@@ -422,4 +422,8 @@ Costa %1$d monete.</string>
     <string name="contador_vos">👤 Tu: %1$d</string>
     <string name="contador_rival">🤖 Rivale: %1$d</string>
     <string name="contador_rival_online">👤 Rivale: %1$d</string>
+    <string name="ganaste_titulo">HAI VINTO!</string>
+    <string name="gano_maquina_fallo">Il telefono ha sbagliato</string>
+    <string name="gano_rival_fallo">Il tuo rivale ha sbagliato</string>
+    <string name="gano_rival_abandono">Il tuo rivale ha abbandonato</string>
 </resources>

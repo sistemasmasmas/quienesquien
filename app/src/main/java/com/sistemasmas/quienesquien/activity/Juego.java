@@ -1689,7 +1689,11 @@ public class Juego extends Activity {
     }
 
     // La máquina adivinó mal: tacha a ese personaje para no repetirlo.
+    /** Si ganaste sin adivinar vos (el rival se equivocó o abandonó), qué decir en el cartel final. */
+    private int motivoVictoria = 0;
+
     private void maquinaFallo(Personaje p) {
+        motivoVictoria = R.string.gano_maquina_fallo;
         historial.agregarIntento(false, p.getId(), false);
         personajeContrincanteService.tacharPersonajeValidoAlResolverMal(p.getId());
         if (!listaDePersonajesATacharContrincante.contains(p.getId())) {
@@ -2449,7 +2453,16 @@ public class Juego extends Activity {
             btnContinuarVideo.setVisibility(View.VISIBLE);
             linearDialog.setBackgroundResource(R.drawable.button_selector_rosa);
         }else{
-            tvResultado.setText(getResources().getString(R.string.adivinaste));
+            if (motivoVictoria != 0) {
+                // No adivinaste vos: ganaste porque el rival se equivocó (o abandonó)
+                String titulo = getString(R.string.ganaste_titulo);
+                String motivo = getString(motivoVictoria);
+                android.text.SpannableString sp = new android.text.SpannableString(titulo + "\n" + motivo);
+                sp.setSpan(new android.text.style.RelativeSizeSpan(0.45f), titulo.length() + 1, sp.length(), 0);
+                tvResultado.setText(sp);
+            } else {
+                tvResultado.setText(getResources().getString(R.string.adivinaste));
+            }
             TableroPropio.poner(personaje, nroPersonajeContrincante);
             linearDialog.setBackgroundResource(R.drawable.button_selector_verde);
 
@@ -3413,6 +3426,7 @@ public class Juego extends Activity {
                         resultado = 2;
                     } else {
                         avisoOnline(getString(R.string.online_rival_fallo));
+                        motivoVictoria = R.string.gano_rival_fallo;
                         resultado = 0;
                     }
                     resultado();
@@ -3425,6 +3439,7 @@ public class Juego extends Activity {
                     if (finOnline) return;
                     finOnline = true;
                     avisoOnline(getString(R.string.online_rival_abandono));
+                    motivoVictoria = R.string.gano_rival_abandono;
                     resultado = 0;
                     resultado();
                 }
