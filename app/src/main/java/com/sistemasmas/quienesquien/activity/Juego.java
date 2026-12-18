@@ -2132,14 +2132,10 @@ public class Juego extends Activity {
 
         if (online) {
             // Online: la app ya sabe la respuesta, así que no hay que contestar ni esperar
-            for (int n : listaDePersonajesATacharContrincante) {
-                if (n >= 1 && n <= 24) isBackVisibleContrincante[n] = true;
-            }
-            actualizarCarasRival(true);
             avisoOnline(getString(R.string.online_rival_pregunto, textoPregunta,
                     getString(respuestaCorrecta ? R.string.si : R.string.no)));
-            if (sonidos != EstadoSonido.SOUND_OFF) soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
-            turnoJugador();
+            // Se ve un momento el tablero del rival bajando sus fichas (tocando se cierra) y después te toca
+            dialogTableroContrincante();
             return;
         }
         dialogPregunta.show();
@@ -2235,7 +2231,7 @@ public class Juego extends Activity {
                 }
             }, 400L + 90L * cascadaRival++);
         }
-        final long esperaRival = 2500L + 90L * cascadaRival;
+        final long esperaRival = (online ? 1300L : 2500L) + 90L * cascadaRival;
 
         /*if (listaDePersonajesATacharContrincante.size() == 23) {
                      resultado=2;
@@ -2261,6 +2257,16 @@ public class Juego extends Activity {
                 }
             }
         };
+        if (online) {
+            // Online: se cierra solo enseguida, o antes si tocás
+            dialogTableroContrincante.getWindow().getDecorView().setOnTouchListener(new View.OnTouchListener() {
+                @Override
+                public boolean onTouch(View v, android.view.MotionEvent e) {
+                    if (e.getAction() == android.view.MotionEvent.ACTION_UP) seguir.run();
+                    return true;
+                }
+            });
+        }
         if (!online && !com.sistemasmas.quienesquien.Guia.visto(this, "tablero_rival")) {
             // Primera vez: el tablero de la máquina se queda abierto hasta que se lea la explicación
             new Handler().postDelayed(new Runnable() {
@@ -2968,29 +2974,22 @@ public class Juego extends Activity {
         cajaCarasRival = new android.widget.LinearLayout(this);
         cajaCarasRival.setOrientation(android.widget.LinearLayout.VERTICAL);
         cajaCarasRival.setGravity(android.view.Gravity.CENTER_HORIZONTAL);
-        cajaCarasRival.setPadding((int) (12 * dn), (int) (2 * dn), (int) (12 * dn), (int) (6 * dn));
+        cajaCarasRival.setPadding((int) (12 * dn), (int) (3 * dn), (int) (12 * dn), (int) (4 * dn));
         android.graphics.drawable.GradientDrawable fondo = new android.graphics.drawable.GradientDrawable();
         fondo.setColor(0xCC37474F);
         fondo.setCornerRadius(16 * dn);
         cajaCarasRival.setBackground(fondo);
 
+        barraAncho = (int) (110 * dn);
+        // Renglón 1: lo que te queda a vos (azul). Renglón 2: lo que le queda al rival (verde → rojo).
+        tvMias = new TextView(this);
+        barraMia = new View(this);
+        cajaCarasRival.addView(renglonContador(tvMias, barraMia, dn));
         tvCarasRival = new TextView(this);
-        tvCarasRival.setTextColor(Color.WHITE);
-        tvCarasRival.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 14);
-        tvCarasRival.setGravity(android.view.Gravity.CENTER);
-        cajaCarasRival.addView(tvCarasRival);
-
-        barraAncho = (int) (150 * dn);
-        android.widget.FrameLayout pista = new android.widget.FrameLayout(this);
-        android.graphics.drawable.GradientDrawable fondoPista = new android.graphics.drawable.GradientDrawable();
-        fondoPista.setColor(0x55FFFFFF);
-        fondoPista.setCornerRadius(5 * dn);
-        pista.setBackground(fondoPista);
         barraRival = new View(this);
-        pista.addView(barraRival, new android.widget.FrameLayout.LayoutParams(barraAncho, (int) (8 * dn)));
-        android.widget.LinearLayout.LayoutParams lpPista = new android.widget.LinearLayout.LayoutParams(barraAncho, (int) (8 * dn));
-        lpPista.topMargin = (int) (2 * dn);
-        cajaCarasRival.addView(pista, lpPista);
+        android.widget.LinearLayout r2 = renglonContador(tvCarasRival, barraRival, dn);
+        ((android.widget.LinearLayout.LayoutParams) r2.getLayoutParams()).topMargin = (int) (2 * dn);
+        cajaCarasRival.addView(r2);
 
         android.widget.FrameLayout.LayoutParams lp = new android.widget.FrameLayout.LayoutParams(
                 android.view.ViewGroup.LayoutParams.WRAP_CONTENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -2999,10 +2998,85 @@ public class Juego extends Activity {
         cajaCarasRival.post(new Runnable() {
             @Override
             public void run() {
-                if (type != null) tvCarasRival.setTypeface(type);
+                if (type != null) {
+                    tvCarasRival.setTypeface(type);
+                    tvMias.setTypeface(type);
+                }
                 actualizarCarasRival(false);
+                actualizarMias(false);
             }
         });
+        // Tus fichas cambian en muchos lugares (automático, asistido, clásico): se revisa seguido
+        vigilarMias.run();
+    }
+
+    private TextView tvMias;
+    private View barraMia;
+    private int miasMostradas = 24;
+    private final Runnable vigilarMias = new Runnable() {
+        @Override
+        public void run() {
+            if (isFinishing() || tvMias == null) return;
+            actualizarMias(true);
+            new Handler().postDelayed(this, 400);
+        }
+    };
+
+    private android.widget.LinearLayout renglonContador(TextView tv, View barra, float dn) {
+        android.widget.LinearLayout r = new android.widget.LinearLayout(this);
+        r.setOrientation(android.widget.LinearLayout.HORIZONTAL);
+        r.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        tv.setTextColor(Color.WHITE);
+        tv.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 13);
+        tv.setMinWidth((int) (92 * dn));
+        tv.setSingleLine(true);
+        r.addView(tv);
+        android.widget.FrameLayout pista = new android.widget.FrameLayout(this);
+        android.graphics.drawable.GradientDrawable fondoPista = new android.graphics.drawable.GradientDrawable();
+        fondoPista.setColor(0x55FFFFFF);
+        fondoPista.setCornerRadius(5 * dn);
+        pista.setBackground(fondoPista);
+        pista.addView(barra, new android.widget.FrameLayout.LayoutParams(barraAncho, (int) (8 * dn)));
+        android.widget.LinearLayout.LayoutParams lpPista = new android.widget.LinearLayout.LayoutParams(barraAncho, (int) (8 * dn));
+        lpPista.leftMargin = (int) (6 * dn);
+        r.addView(pista, lpPista);
+        r.setLayoutParams(new android.widget.LinearLayout.LayoutParams(
+                android.view.ViewGroup.LayoutParams.WRAP_CONTENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT));
+        return r;
+    }
+
+    private void actualizarMias(boolean animar) {
+        if (tvMias == null) return;
+        int quedan = 24;
+        for (int i = 1; i < 25; i++) if (isBackVisible[i]) quedan--;
+        if (quedan == miasMostradas && animar) return;
+        tvMias.setText(getString(R.string.contador_vos, quedan));
+        final int desde = miasMostradas;
+        miasMostradas = quedan;
+        if (!animar || desde == quedan) {
+            pintarBarraEn(barraMia, quedan, 0xFF42A5F5);
+            return;
+        }
+        android.animation.ValueAnimator va = android.animation.ValueAnimator.ofFloat(desde, quedan);
+        va.setDuration(700);
+        va.setInterpolator(new android.view.animation.DecelerateInterpolator());
+        va.addUpdateListener(new android.animation.ValueAnimator.AnimatorUpdateListener() {
+            @Override
+            public void onAnimationUpdate(android.animation.ValueAnimator a) {
+                pintarBarraEn(barraMia, (float) a.getAnimatedValue(), 0xFF42A5F5);
+            }
+        });
+        va.start();
+    }
+
+    private void pintarBarraEn(View barra, float quedan, int color) {
+        android.view.ViewGroup.LayoutParams lp = barra.getLayoutParams();
+        lp.width = Math.max((int) (barraAncho * quedan / 24f), (int) (8 * getResources().getDisplayMetrics().density));
+        barra.setLayoutParams(lp);
+        android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
+        g.setColor(color);
+        g.setCornerRadius(5 * getResources().getDisplayMetrics().density);
+        barra.setBackground(g);
     }
 
     // ---- Personaje del día: en vez del rival, cuántas preguntas llevás ----
@@ -3138,8 +3212,8 @@ public class Juego extends Activity {
         int quedan = 24;
         for (int i = 1; i < 25; i++) if (isBackVisibleContrincante[i]) quedan--;
         boolean poco = quedan <= 5;
-        String txt = getString(poco ? R.string.rival_quedan_poco : R.string.rival_quedan, quedan);
-        if (online) txt = txt.replace("🤖", "👤");
+        String txt = getString(online ? R.string.contador_rival_online : R.string.contador_rival, quedan);
+        if (poco) txt += " 🔥";
         tvCarasRival.setText(txt);
         tvCarasRival.setTextColor(poco ? 0xFFFF8A80 : Color.WHITE);
         final int desde = quedanMostradas;
