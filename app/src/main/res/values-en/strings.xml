@@ -429,4 +429,6 @@ Costs %1$d coins.</string>
     <string name="tip_online_intro">🌎 Online, answers are automatic: when your rival asks, you see the question and the answer, and then it\'s your turn right away.</string>
     <string name="opcion_guia">Show the guide again</string>
     <string name="opcion_guia_btn">SHOW</string>
+    <string name="opcion_calificar">Rate the game</string>
+    <string name="opcion_calificar_btn">GO</string>
 </resources>

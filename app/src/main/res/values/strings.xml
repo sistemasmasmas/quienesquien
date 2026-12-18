@@ -433,4 +433,6 @@ Cuesta %1$d monedas.</string>
     <string name="tip_online_intro">🌎 En el online las respuestas son automáticas: cuando tu rival pregunta, ves su pregunta y la respuesta, y enseguida te toca a vos.</string>
     <string name="opcion_guia">Ver la guía de nuevo</string>
     <string name="opcion_guia_btn">VER</string>
+    <string name="opcion_calificar">Calificar el juego</string>
+    <string name="opcion_calificar_btn">IR</string>
 </resources>

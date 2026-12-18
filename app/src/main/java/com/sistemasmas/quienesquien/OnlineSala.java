@@ -41,7 +41,112 @@ public final class OnlineSala {
     private OnlineSala() { }
 
     public static DatabaseReference salas() {
+        iniciarReloj();
         return FirebaseDatabase.getInstance().getReference("salas");
+    }
+
+    // ===== Hora del servidor (el reloj de cada celular puede estar desfasado) =====
+    private static long desfase = 0;
+    private static boolean relojIniciado = false;
+
+    private static void iniciarReloj() {
+        if (relojIniciado) return;
+        relojIniciado = true;
+        FirebaseDatabase.getInstance().getReference(".info/serverTimeOffset")
+                .addValueEventListener(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(@NonNull DataSnapshot s) {
+                        Object v = s.getValue();
+                        if (v instanceof Long) desfase = (Long) v;
+                        else if (v instanceof Double) desfase = ((Double) v).longValue();
+                    }
+
+                    @Override
+                    public void onCancelled(@NonNull DatabaseError error) { }
+                });
+    }
+
+    public static long ahora() {
+        return System.currentTimeMillis() + desfase;
+    }
+
+    /** Una sala pública sigue viva si su dueño dio señales hace poco (o, en versiones viejas, si es reciente). */
+    private static boolean salaLibre(DataSnapshot c) {
+        if (!"esperando".equals(c.child("estado").getValue()) || c.child("j2").getValue() != null) return false;
+        Object latido = c.child("latido").getValue();
+        if (latido instanceof Long) return ahora() - (Long) latido < 25000L;
+        Object creada = c.child("creada").getValue();
+        return creada instanceof Long && ahora() - (Long) creada < 10 * 60 * 1000L;
+    }
+
+    private static long creada(DataSnapshot c) {
+        Object v = c.child("creada").getValue();
+        return v instanceof Long ? (Long) v : Long.MAX_VALUE;
+    }
+
+    /** Mientras esperás rival en una sala pública, avisa cada 5 s que seguís ahí. Devuelve cómo frenarlo. */
+    public static Runnable latir(final String codigo) {
+        final Handler h = new Handler(Looper.getMainLooper());
+        final boolean[] activo = {true};
+        final Runnable[] r = new Runnable[1];
+        r[0] = new Runnable() {
+            @Override
+            public void run() {
+                if (!activo[0]) return;
+                sala(codigo).child("latido").setValue(ServerValue.TIMESTAMP);
+                h.postDelayed(r[0], 5000);
+            }
+        };
+        r[0].run();
+        return new Runnable() {
+            @Override
+            public void run() {
+                activo[0] = false;
+                h.removeCallbacks(r[0]);
+            }
+        };
+    }
+
+    public interface OtraSala {
+        void encontrada(String codigo, int fichas, long tablero);
+    }
+
+    /**
+     * Estando en mi sala pública esperando: si hay otra sala pública esperando que se creó antes que la mía,
+     * me uno a esa (así dos que buscan a la vez no se quedan esperando cada uno en su sala).
+     */
+    public static void buscarOtraPublica(final String miCodigo, final OtraSala cb) {
+        salas().orderByChild("publica").equalTo(true).limitToLast(20)
+                .addListenerForSingleValueEvent(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(@NonNull DataSnapshot s) {
+                        DataSnapshot mia = s.child(miCodigo);
+                        long miCreada = mia.exists() ? creada(mia) : Long.MAX_VALUE;
+                        final java.util.List<String> antes = new java.util.ArrayList<>();
+                        for (DataSnapshot c : s.getChildren()) {
+                            if (miCodigo.equals(c.getKey()) || !salaLibre(c)) continue;
+                            long otra = creada(c);
+                            if (otra < miCreada || (otra == miCreada && c.getKey().compareTo(miCodigo) < 0)) {
+                                antes.add(c.getKey());
+                            }
+                        }
+                        if (antes.isEmpty()) return;
+                        final int[] f = {0};
+                        final long[] t = {-1};
+                        unirse(antes.get(0), "", "", "", f, t, new Resultado() {
+                            @Override
+                            public void ok(String codigo) {
+                                cb.encontrada(codigo, f[0], t[0]);
+                            }
+
+                            @Override
+                            public void error(String mensaje) { }
+                        });
+                    }
+
+                    @Override
+                    public void onCancelled(@NonNull DatabaseError error) { }
+                });
     }
 
     public static DatabaseReference sala(String codigo) {
@@ -87,7 +192,10 @@ public final class OnlineSala {
                 m.put("creada", ServerValue.TIMESTAMP);
                 m.put("fichas", fichas);
                 m.put("tablero", tablero);
-                if (publica) m.put("publica", true);
+                if (publica) {
+                    m.put("publica", true);
+                    m.put("latido", ServerValue.TIMESTAMP);
+                }
                 d.setValue(m);
                 return Transaction.success(d);
             }
@@ -208,14 +316,8 @@ public final class OnlineSala {
                         if (respondio[0]) return;
                         respondio[0] = true;
                         java.util.List<String> libres = new java.util.ArrayList<>();
-                        long ahora = System.currentTimeMillis();
                         for (DataSnapshot c : s.getChildren()) {
-                            Object est = c.child("estado").getValue();
-                            Object creada = c.child("creada").getValue();
-                            boolean reciente = creada instanceof Long && ahora - (Long) creada < 10 * 60 * 1000L;
-                            if ("esperando".equals(est) && c.child("j2").getValue() == null && reciente) {
-                                libres.add(c.getKey());
-                            }
+                            if (salaLibre(c)) libres.add(c.getKey());
                         }
                         probarUnirse(libres, 0, fichas, tablero, sinConexion, cb);
                     }

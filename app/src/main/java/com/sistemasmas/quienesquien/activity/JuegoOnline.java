@@ -206,6 +206,10 @@ public class JuegoOnline extends Activity {
                 }
                 codigoCreado = codigo;
                 info(getString(R.string.mundo_esperando));
+                // Aviso que sigo esperando y, por si otro buscó al mismo tiempo, cada 3 s me fijo si hay
+                // otra sala pública esperando desde antes que la mía
+                frenarLatido = OnlineSala.latir(codigo);
+                reloj.postDelayed(buscarOtra, 2500);
                 reloj.postDelayed(new Runnable() {
                     @Override
                     public void run() {
@@ -251,9 +255,42 @@ public class JuegoOnline extends Activity {
         });
     }
 
+    private Runnable frenarLatido = null;
+    private final Runnable buscarOtra = new Runnable() {
+        @Override
+        public void run() {
+            if (entrando || isFinishing() || codigoCreado == null) return;
+            final String mia = codigoCreado;
+            OnlineSala.buscarOtraPublica(mia, new OnlineSala.OtraSala() {
+                @Override
+                public void encontrada(String codigo, int f, long t) {
+                    if (entrando || isFinishing()) return;
+                    // Me paso a la sala del otro y borro la mía
+                    if (esperandoRival != null) OnlineSala.sala(mia).child("j2").removeEventListener(esperandoRival);
+                    esperandoRival = null;
+                    pararLatido();
+                    OnlineSala.borrar(mia);
+                    codigoCreado = null;
+                    tablero = t;
+                    empezar(codigo, 2);
+                }
+            });
+            reloj.postDelayed(this, 3000);
+        }
+    };
+
+    private void pararLatido() {
+        if (frenarLatido != null) {
+            frenarLatido.run();
+            frenarLatido = null;
+        }
+    }
+
     private void empezar(String codigo, int yo) {
         if (entrando) return;
         entrando = true;
+        pararLatido();
+        reloj.removeCallbacks(buscarOtra);
         if (esperandoRival != null && codigoCreado != null) {
             OnlineSala.sala(codigoCreado).child("j2").removeEventListener(esperandoRival);
         }
@@ -275,6 +312,8 @@ public class JuegoOnline extends Activity {
     }
 
     private void volverAlMenu() {
+        pararLatido();
+        reloj.removeCallbacks(buscarOtra);
         if (codigoCreado != null && !entrando) {
             if (esperandoRival != null) OnlineSala.sala(codigoCreado).child("j2").removeEventListener(esperandoRival);
             OnlineSala.borrar(codigoCreado);
@@ -289,6 +328,13 @@ public class JuegoOnline extends Activity {
     @Override
     public void onBackPressed() {
         volverAlMenu();
+    }
+
+    @Override
+    protected void onDestroy() {
+        pararLatido();
+        reloj.removeCallbacks(buscarOtra);
+        super.onDestroy();
     }
 
     @Override

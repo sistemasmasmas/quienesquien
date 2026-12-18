@@ -9,7 +9,7 @@ import com.google.android.play.core.review.ReviewManagerFactory;
 
 /**
  * Pide la reseña de Play (con el cartel oficial, sin salir del juego) al volver al menu
- * despues de una victoria. A partir de la 3ra victoria y como mucho una vez cada 30 dias;
+ * despues de una victoria. A partir de la 2da victoria y como mucho una vez cada 30 dias;
  * ademas Google decide si lo muestra o no.
  */
 public final class Resena {
@@ -34,7 +34,7 @@ public final class Resena {
         SharedPreferences s = p(a);
         if (!s.getBoolean("pendiente", false)) return;
         s.edit().putBoolean("pendiente", false).apply();
-        if (s.getInt("victorias", 0) < 3) return;
+        if (s.getInt("victorias", 0) < 2) return;
         long ahora = System.currentTimeMillis();
         if (ahora - s.getLong("ultima", 0) < DIAS_30) return;
         s.edit().putLong("ultima", ahora).apply();

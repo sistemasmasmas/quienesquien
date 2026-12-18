@@ -761,6 +761,28 @@ public class ModosDeJuego extends Activity {
                 guiaMenu(400);
             }
         });
+        // Calificar en Play Store (siempre disponible, además del pedido automático)
+        final TextView tvCalificar = (TextView) dialogOpciones.findViewById(R.id.tvCalificar);
+        final Button btnCalificar = (Button) dialogOpciones.findViewById(R.id.btnCalificar);
+        tvCalificar.setTypeface(type);
+        btnCalificar.setTypeface(type);
+        btnCalificar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (sonidos != EstadoSonido.SOUND_OFF) {
+                    soundPool.play(sonidoBtn, 1, 1, 1, 0, 1);
+                }
+                String paquete = com.sistemasmas.quienesquien.Enlaces.PAQUETE;
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse("market://details?id=" + paquete)));
+                } catch (Exception e) {
+                    try {
+                        startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(
+                                "https://play.google.com/store/apps/details?id=" + paquete)));
+                    } catch (Exception ignored) { }
+                }
+            }
+        });
         // Sacar las opciones ocultas para que no queden huecos en la grilla
         android.view.ViewGroup grillaOp = (android.view.ViewGroup) dialogOpciones.findViewById(R.id.gridOpciones);
         for (int k = grillaOp.getChildCount() - 1; k >= 0; k--) {
