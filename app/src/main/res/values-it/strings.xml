@@ -414,7 +414,7 @@ Costa %1$d monete.</string>
     <string name="tip_respuesta">Il telefono ha risposto guardando il SUO personaggio segreto.\nSÌ vuol dire che il suo personaggio ce l\'ha. Tocca OK.</string>
     <string name="tip_tablero_rival">🤖 Questo è il tabellone del telefono: ha abbassato le carte in base alla tua risposta.</string>
     <string name="tip_contador">Qui vedi quante carte restano al telefono. Indovina prima di lui!</string>
-    <string name="tip_online_intro">🌎 Online le risposte sono automatiche: quando il tuo rivale chiede, vedi la domanda e la risposta, e subito tocca a te.</string>
+    <string name="tip_online_intro">🌎 Online, quando chiedi, le tue carte si abbassano da sole subito. Quando il tuo rivale ti chiede, rispondi SÌ o NO guardando il tuo personaggio segreto, e poi tocca a te.</string>
     <string name="opcion_guia">Rivedi la guida</string>
     <string name="opcion_guia_btn">VEDI</string>
     <string name="opcion_calificar">Valuta il gioco</string>

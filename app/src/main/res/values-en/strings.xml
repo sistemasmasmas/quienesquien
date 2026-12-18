@@ -426,7 +426,7 @@ Costs %1$d coins.</string>
     <string name="tip_respuesta">The phone answered by looking at ITS secret character.\nYES means its character has that. Tap OK.</string>
     <string name="tip_tablero_rival">🤖 This is the phone\'s board: it flipped its cards down based on your answer.</string>
     <string name="tip_contador">Here you can see how many cards the phone has left. Guess before it does!</string>
-    <string name="tip_online_intro">🌎 Online, answers are automatic: when your rival asks, you see the question and the answer, and then it\'s your turn right away.</string>
+    <string name="tip_online_intro">🌎 Online, when you ask, your cards flip down by themselves right away. When your rival asks you, answer YES or NO by looking at your secret character, and then it\'s your turn.</string>
     <string name="opcion_guia">Show the guide again</string>
     <string name="opcion_guia_btn">SHOW</string>
     <string name="opcion_calificar">Rate the game</string>

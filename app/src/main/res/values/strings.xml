@@ -430,7 +430,7 @@ Cuesta %1$d monedas.</string>
     <string name="tip_respuesta">La máquina te contestó mirando SU personaje secreto.\nSÍ quiere decir que su personaje tiene eso. Tocá ACEPTAR.</string>
     <string name="tip_tablero_rival">🤖 Este es el tablero de la máquina: bajó sus fichas según tu respuesta.</string>
     <string name="tip_contador">Acá ves cuántas fichas le quedan a la máquina. ¡Adiviná antes que ella!</string>
-    <string name="tip_online_intro">🌎 En el online las respuestas son automáticas: cuando tu rival pregunta, ves su pregunta y la respuesta, y enseguida te toca a vos.</string>
+    <string name="tip_online_intro">🌎 En el online, cuando preguntás, tus fichas se bajan solas al instante. Cuando tu rival te pregunta, respondés SÍ o NO mirando tu personaje secreto, y después te toca a vos.</string>
     <string name="opcion_guia">Ver la guía de nuevo</string>
     <string name="opcion_guia_btn">VER</string>
     <string name="opcion_calificar">Calificar el juego</string>

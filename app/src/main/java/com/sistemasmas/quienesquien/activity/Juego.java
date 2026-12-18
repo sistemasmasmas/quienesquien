@@ -2130,14 +2130,8 @@ public class Juego extends Activity {
             }
         });
 
-        if (online) {
-            // Online: la app ya sabe la respuesta, así que no hay que contestar ni esperar
-            avisoOnline(getString(R.string.online_rival_pregunto, textoPregunta,
-                    getString(respuestaCorrecta ? R.string.si : R.string.no)));
-            // Se ve un momento el tablero del rival bajando sus fichas (tocando se cierra) y después te toca
-            dialogTableroContrincante();
-            return;
-        }
+        // Online: igual que contra la máquina, respondés vos la pregunta del rival
+        // (a él ya se le bajaron las fichas solas, porque su celular conoce la respuesta)
         dialogPregunta.show();
         consejo("responder", R.string.tip_responder, 500, personaje);
 
